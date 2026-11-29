@@ -2,7 +2,7 @@
 
 > Platform: LinkedIn, in het **Engels** (groter bereik dan alleen NL/BE).
 > Doel: bekendheid opbouwen bij warme leads, richting eerste betalende klant.
-> Ritme: dinsdag + donderdag 10:30 = Pijler 1 (kennisserie). Woensdag 11:00 wekelijks = Pijler 2 ("The Other Shift"). Woensdag 16:00, 2x per maand = Pijler 3 ("The Fork"). Maandag 9:30 wekelijks = Pijler 4 ("Myth Check", verplaatst vanaf zaterdag op 15-11-2026, zie onder).
+> Ritme: dinsdag + donderdag 10:30 = Pijler 1 (kennisserie). Woensdag 11:00 wekelijks = Pijler 2 ("The Other Shift"). Maandag 9:30 wekelijks = Pijler 4 ("Myth Check", verplaatst vanaf zaterdag op 15-11-2026, zie onder). Pijler 3 ("The Fork") is gestopt op 29-11-2026, zie die sectie.
 > Focus: bredere MKB (niet webshops — dat loopt via Instagram outreach).
 
 ---
@@ -246,7 +246,9 @@ That's most of what building a business actually looks like.
 
 ---
 
-## Pijler 3 — "The Fork" (bereik-format)
+## Pijler 3 — "The Fork" (bereik-format) — GESTOPT 29-11-2026
+
+**Gestopt (29-11-2026):** Oussama vond de serie niet meer interessant om te maken, weinig likes, en voelde als herhaling. Op Instagram was dit format al eerder stopgezet (daar nog één laatste afsluitende post die week), op LinkedIn nu ook. Topic 7 (hire vs. automate) en topic 8 (threat vs. tool) waren al uitgewerkt met beeld voor 9 en 23 dec, maar zijn geschrapt, geen decembereditie meer. Topics 9-10 uit de lijst hieronder blijven ongebruikt staan als ze ooit terugkomt, maar dat is nu niet de verwachting.
 
 **Doel:** puur bereik. Dit is het enige format specifiek gebouwd om buiten je eigen netwerk te komen via reposts en shares — niet om te onderwijzen (Pijler 1) en niet om herkenning te triggeren (Pijler 2).
 
@@ -273,8 +275,8 @@ That's most of what building a business actually looks like.
 4. Delegate vs. do it yourself — let a system handle the repeatable part → get your time back / find out it wasn't your job. Keep doing it yourself → stay the bottleneck. *(ingepland voor woensdag 7 okt 16:00, al in LinkedIn's planner gezet voordat topic 3 werd gebouwd)*
 5. Ask vs. assume — ask "is this worth automating" → it's worth it and you just saved hours / it isn't and now you know for sure. Assume it's too small → you never find out. *(ingepland voor woensdag 11 nov 16:00 — bijschrift "Finding out, in one picture.", geen hashtags, geen CTA)*
 6. Instant reply vs. "when I get to it" — a system replies instantly → the customer stays / you learn exactly where they drop off. They wait for you → they quietly go elsewhere. *(ingepland voor woensdag 25 nov 16:00 — bijschrift "Timing, in one picture.", geen hashtags, geen CTA)*
-7. Hire vs. automate — automate the repeatable work → costs stay flat as you grow. Hire for it → costs grow every time. *(klaar voor woensdag 9 dec 16:00 — bijschrift "Growing, in one picture.", geen hashtags, geen CTA)*
-8. Threat vs. tool — see AI as competition → you spend your energy resisting it. See it as a tool → you spend that energy getting ahead. *(klaar voor woensdag 23 dec 16:00 — bijschrift "Perspective, in one picture.", geen hashtags, geen CTA)*
+7. Hire vs. automate — automate the repeatable work → costs stay flat as you grow. Hire for it → costs grow every time. *(niet meer uitgevoerd, serie gestopt 29-11-2026)*
+8. Threat vs. tool — see AI as competition → you spend your energy resisting it. See it as a tool → you spend that energy getting ahead. *(niet meer uitgevoerd, serie gestopt 29-11-2026)*
 9. One hour now vs. busy forever — spend one hour fixing the process → get that hour back every week after. Stay "too busy" to fix it → stay too busy, forever.
 10. Small business vs. "automation is for big companies" — think it's only for big companies → you fall further behind. Think it's for anyone with a repeatable task → you're already ahead.
 
@@ -933,7 +935,7 @@ _Bijwerken naarmate posts geplaatst worden — aflevering afvinken, nieuwe onder
 
 **Status 2026-10-23: november compleet.** Alle vier pijlers staan voor de hele maand klaar en door Oussama bevestigd als ingepland: Automation Simplified (episode 13-20), The Other Shift (week 9-12), The Fork (topic 5-6), Myth Check (week 6-9). December nog niet opgestart.
 
-**Status 2026-11-29: december compleet (tekst).** Myth Check week 10 (ma 30 nov, gat) t/m week 14 (28 dec), The Other Shift week 13-17, The Fork topic 7-8 (bijschrift + beeldrichting) en Automation Simplified episode 21-29 (31 dec bewust overgeslagen, oudjaarsavond; kerstavond 24 dec blijft staan op Oussama's verzoek) staan allemaal klaar als tekst. Nog te doen: Oussama beoordeelt, daarna pas de bijpassende beelden bouwen voor Pijler 1 en Pijler 3 (zoals bij eerdere maanden, tekst eerst goedkeuren, dan beeld).
+**Status 2026-11-29: december compleet (tekst).** Myth Check week 10 (ma 30 nov, gat) t/m week 14 (28 dec, plus week 15 voor ma 4 jan en The Other Shift week 18 voor wo 6 jan, vooruit ingepland), The Other Shift week 13-17 en Automation Simplified episode 21-29 (31 dec bewust overgeslagen, oudjaarsavond; kerstavond 24 dec blijft staan op Oussama's verzoek) staan allemaal klaar als tekst. Pijler 3 (The Fork) is gestopt, zie die sectie. Nog te doen: Oussama beoordeelt Automation Simplified, daarna pas de bijpassende beelden bouwen (zoals bij eerdere maanden, tekst eerst goedkeuren, dan beeld).
 
 **Eenmalige losse post, za 24 okt 9:30, buiten alle pijlers om:** actualiteiten-post over AI-ontslagen bij grote bedrijven versus banengroei bij kleine bedrijven, op Oussama's verzoek ("iets wat schuurt, actueel, los van elke serie"). Feitencheck uitgevoerd op 2026-10-23: Barclays 5.000 banen (22-10, "AI-driven efficiency push" in de pers, al nuanceerde de CEO zelf dat AI maar een deel van de reden is), FICO 15% (okt, SEC-filing noemt AI-product-ontwikkeling), U.S. Chamber "Empowering Small Business"-rapport (2-10-2026): "47% say AI is creating jobs today" / "6% say it is enabling headcount reductions" (rapport specificeert zelf niet de exacte steekproefbasis). Ingepland door Oussama.
 ```
