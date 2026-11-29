@@ -1,0 +1,150 @@
+{
+ "demo": "nee",
+ "kleurenset": "creme",
+ "hook": "I got 199 no's before the first yes. Nobody shows you this.",
+ "stappen": [
+  {
+   "doe": "wacht",
+   "s": 14.0
+  }
+ ],
+ "muziek_mix": [
+  {
+   "bron": "motivational-beat-526517.mp3",
+   "van": 0.6,
+   "op": 0.0,
+   "tot": 9.2,
+   "doel": -20,
+   "fi": 0.01,
+   "fo": 0.25
+  },
+  {
+   "bron": "motivational-beat-526517.mp3",
+   "van": 10.7,
+   "op": 10.1,
+   "tot": 15.0,
+   "doel": -17,
+   "fi": 0.005,
+   "fo": 0.9
+  }
+ ],
+ "geluid": [
+  {
+   "s": "plop",
+   "t": 0.3,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 1.124,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 1.426,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 1.651,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 1.838,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.0,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.145,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.278,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.4,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.515,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.622,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.724,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.821,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 2.913,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 3.002,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 3.087,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 3.169,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 3.248,
+   "vol": 0.3
+  },
+  {
+   "s": "klok",
+   "van": 3.33,
+   "tot": 9.2,
+   "elke": 0.045,
+   "vol": 0.35
+  },
+  {
+   "s": "chime",
+   "t": 10.1,
+   "vol": 0.5
+  },
+  {
+   "s": "ding",
+   "t": 10.15,
+   "hz": 1568,
+   "vol": 0.4
+  },
+  {
+   "s": "swoosh",
+   "t": 11.2,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 13.0
+  }
+ ]
+}
