@@ -85,7 +85,7 @@ def volledige_caption(caption, hashtags, soort):
         return caption.strip()
     if soort == "vondst":  # weekendstory: geen caption, alleen het beeld plaatsen
         return "Story: geen caption nodig. Plaats het beeld en zet eventueel de bron als linksticker erbij."
-    if soort in ("advertentie", "openbaar"):  # advertentie eindigt op "Follow for more", bouwen-in-het-openbaar op een vraag: geen DM-afsluiter
+    if soort in ("advertentie", "openbaar") or "Follow @insightance.ai" in caption:  # eigen volg-oproep (29-11): geen DM-afsluiter erbij  # advertentie eindigt op "Follow for more", bouwen-in-het-openbaar op een vraag: geen DM-afsluiter
         return f"{caption.strip()}\n\n{' '.join(hashtags)}".strip()
     caption = caption.replace(AFSLUITER, "").replace(OUDE_AFSLUITER, "").strip()  # staat de afsluiter er al in, dan niet dubbel
     caption = caption.removesuffix(SCHEIDING).strip()
