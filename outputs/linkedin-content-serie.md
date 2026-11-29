@@ -927,6 +927,38 @@ Episode 29 of "Automation Simplified" ⚡
 
 ---
 
+Episode 30 en 31 zijn de eerste week van januari 2027, vooruit ingepland (29-11) omdat Oussama dat weekend met Oud en Nieuw zelf geen tijd verwacht te hebben.
+
+**Episode 30 — Resolutions vs. systems — klaar om te posten, dinsdag 5 jan 2027**
+
+```
+Most new year's resolutions about "getting organized" don't survive February.
+
+Not because people don't mean it, but because motivation fades and nothing else was built to replace it. A resolution depends on remembering to care today, an automation doesn't depend on anyone remembering anything. Example: "I'll reply to every lead within an hour" is a resolution, a system that sends an instant reply the moment a lead comes in doesn't need January 1st to keep working in June.
+
+The businesses still running their "new year" changes by summer usually built a system, not a resolution.
+
+Episode 30 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 31 — What's actually worth automating out of your business this year — klaar om te posten, donderdag 7 jan 2027**
+
+```
+What's actually worth automating out of your business this year?
+
+Not everything, just the one task that quietly ate the most hours in the one you just finished. Most owners can name it immediately when asked, they just never got around to fixing it. Example: if chasing late payments took up more Monday mornings than anything else last year, that's the one worth fixing first, not the five smaller annoyances competing for attention.
+
+Looking back at last year, what's the one task you'd genuinely like to never do again?
+
+Episode 31 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
 **Let op de openingszin:** werkt zowel als vraag-hook (ep. 1, 2) als als herkenbare uitspraak (zie Pijler 2 voorbeelden) — zolang hij zelfstandig overeind blijft vóór de afkap.
 
 ---
