@@ -125,13 +125,15 @@ document.querySelectorAll(".kop").forEach((el) => {
   KOP[id] = [...el.querySelectorAll(".w")].map((w, i) => [w, tijden[Math.min(i, tijden.length - 1)] - 0.05]);
 });
 
+// hook staat vanaf het eerste beeld helemaal in beeld (30-11, Oussama): leesbaar zonder geluid, ook voor snelle scrollers
+KOP.s1 = KOP.s1.map(([w]) => [w, -1]);
 function scene(id, t) {
   const [a, e] = SC[id], el = $(id), aan = t >= a && t < e;
   el.style.opacity = aan ? 1 : 0;
   // snelle cut met een klein zoompje, daarna kruipt de camera langzaam naar voren
   const p = uit(k(t, a, 0.22));
   el.style.transform = `scale(${(1.06 - 0.06 * p) * (1 + 0.025 * k(t, a, Math.min(e, 22) - a))})`;
-  (KOP[id] || []).concat(id === "s8" ? KOP.s9 : []).forEach(([w, ta]) => pop(w, t, Math.max(a, ta), 0.6, 0.22));
+  (KOP[id] || []).concat(id === "s8" ? KOP.s9 : []).forEach(([w, ta]) => pop(w, t, ta < 0 ? -1 : Math.max(a, ta), 0.6, 0.22));
   return aan;
 }
 
@@ -167,7 +169,7 @@ function zet(t) {
   $("flits").style.opacity = cut !== undefined ? 0.12 * (1 - (t - cut) / 0.07) : 0;
 
   // 1: de vijf losse berichtjes pingen één voor één binnen, meter staat op 100%
-  DRUP.forEach((_, i) => bel($(`d1_${i}`), t, 0.15 + i * 0.32, 1));
+  DRUP.forEach((_, i) => bel($(`d1_${i}`), t, 0.03 + i * 0.3, 1));
   meterZet("m1", t, 100);  // vanaf het eerste beeld vol (geen rode 0%)
   // 2: zelfde chat; op "39%" klapt de meter naar 61% (stempel)
   DRUP.forEach((_, i) => { $(`d2_${i}`).style.opacity = 1; });
@@ -180,8 +182,8 @@ function zet(t) {
   pop($("l3"), t, 5.5, 0.9, 0.25);
 
   // 4: links één compleet bericht op "One message", rechts vijf stukjes op "bit by bit"
-  bel($("een4"), t, 7.7, 1); pop($("la4"), t, 7.8, 0.8, 0.2);
-  DRUP.forEach((_, i) => bel($(`d4_${i}`), t, 8.55 + i * 0.13, 1)); pop($("lb4"), t, 8.6, 0.8, 0.2);
+  bel($("een4"), t, 7.7, 1); pop($("la4"), t, 6.7, 0.8, 0.2);
+  DRUP.forEach((_, i) => bel($(`d4_${i}`), t, 8.55 + i * 0.13, 1)); pop($("lb4"), t, 6.8, 0.8, 0.2);
 
   // 5: beide balken groeien even hoog, op "39% worse" zakt de rechter naar 61 (klap)
   const groei = uit(k(t, 9.7, 0.45)), zak = uit(k(t, 10.65, 0.4));
