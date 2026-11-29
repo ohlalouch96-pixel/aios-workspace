@@ -1,0 +1,25 @@
+{
+ "demo": "dommer",
+ "kleurenset": "zwart",
+ "hook": "Stop chatting with ChatGPT like this. It gets 39% dumber.",
+ "stappen": [{"doe": "wacht", "s": 21.05}],
+ "stem": ".tmp/instagram/dommer_stem.wav",
+ "muziek_mix": [{"bron": "hype-624631.mp3", "van": 12.0, "op": 0.0, "tot": 22.05, "doel": -36, "fi": 0.3, "fo": 0.8}],
+ "geluid": [
+  {"s": "swoosh", "t": 2.15, "klein": true}, {"s": "swoosh", "t": 4.0, "klein": true}, {"s": "swoosh", "t": 6.65, "klein": true},
+  {"s": "swoosh", "t": 9.6, "klein": true}, {"s": "swoosh", "t": 12.15, "klein": true}, {"s": "swoosh", "t": 15.15, "klein": true},
+  {"s": "swoosh", "t": 17.0, "klein": true}, {"s": "swoosh", "t": 17.85, "klein": true}, {"s": "swoosh", "t": 19.05, "klein": true},
+  {"s": "plop", "t": 0.15, "vol": 0.35}, {"s": "plop", "t": 0.47, "vol": 0.35}, {"s": "plop", "t": 0.79, "vol": 0.35}, {"s": "plop", "t": 1.11, "vol": 0.35}, {"s": "plop", "t": 1.43, "vol": 0.35},
+  {"s": "stempel", "t": 2.55, "vol": 0.8},
+  {"s": "klok", "van": 4.2, "tot": 5.35, "elke": 0.08, "vol": 0.45},
+  {"s": "plop", "t": 7.7, "vol": 0.45},
+  {"s": "plop", "t": 8.55, "vol": 0.3}, {"s": "plop", "t": 8.68, "vol": 0.3}, {"s": "plop", "t": 8.81, "vol": 0.3}, {"s": "plop", "t": 8.94, "vol": 0.3}, {"s": "plop", "t": 9.07, "vol": 0.3},
+  {"s": "klap", "t": 10.65, "vol": 0.8},
+  {"s": "plop", "t": 12.3, "vol": 0.3}, {"s": "plop", "t": 12.55, "vol": 0.3}, {"s": "plop", "t": 12.95, "vol": 0.35}, {"s": "plop", "t": 13.75, "vol": 0.3}, {"s": "plop", "t": 14.1, "vol": 0.35},
+  {"s": "klap", "t": 14.2, "vol": 0.6},
+  {"s": "plop", "t": 15.3, "vol": 0.35}, {"s": "plop", "t": 15.85, "vol": 0.35}, {"s": "check", "t": 16.25, "vol": 0.5},
+  {"s": "klik", "t": 17.7, "vol": 0.8},
+  {"s": "chime", "t": 18.35, "vol": 0.3},
+  {"s": "klik", "t": 21.05, "vol": 0.8}, {"s": "ding", "t": 21.2, "hz": 1568, "vol": 0.45}
+ ]
+}

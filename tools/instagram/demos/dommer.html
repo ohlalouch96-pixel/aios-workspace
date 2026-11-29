@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reel: Stop chatting with ChatGPT like this</title>
+<style>
+/* Verticale reel 1080x1920 (29-11, proef goedgekeurd door Oussama). Uitlegvideo 2 in de stijl van de "hormoonvideo":
+   donker, strak, Eric spreekt alles in. Bron: Laban e.a., "LLMs Get Lost In Multi-Turn Conversation" (Microsoft Research +
+   Salesforce, arXiv 2505.06120): 15 modellen, gemiddeld 39% slechter als de opdracht in stukjes komt.
+   Tijden komen uit het GEMETEN stemspoor (spraakblokken, RMS < -45 dB per 50 ms), niet uit de ElevenLabs-woordtijden.
+   Alle beweging per frame in zet(t) (opname_demo.py stuurt de klok). Logo vast onderaan (1500). */
+@font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; color: #fff;
+  background: radial-gradient(ellipse 70% 45% at 50% 55%, #1a2340 0%, #0a0d16 70%); }
+em { font-style: normal; }
+.sc { position: absolute; inset: 0; opacity: 0; transform-origin: 540px 900px; }
+.kop { position: absolute; left: 90px; width: 900px; top: 260px; text-align: center; font: 800 72px/1.38 Inter; letter-spacing: -.03em; }
+.kop.groot { font-size: 92px; top: 230px; }
+.kop .w { display: inline-block; opacity: 0; }
+.kop b { display: inline-block; background: #fff; color: #0a0d16; padding: 0 14px 6px; border-radius: 8px; font-weight: 900; }
+.kop b.rood { background: #E5322D; color: #fff; }
+.blok { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+.chat { width: 780px; background: #12172a; border: 2px solid #26304f; border-radius: 36px; padding: 32px 36px; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+.chat::after { content: ""; display: block; clear: both; }
+.bub { display: inline-block; font: 600 34px/1.35 Inter; padding: 16px 24px; border-radius: 28px; }
+.ik { background: #2b6cff; float: right; clear: both; border-bottom-right-radius: 8px; margin-top: 18px; max-width: 86%; }
+.ai { background: #1d2440; float: left; clear: both; border-bottom-left-radius: 8px; margin-top: 18px; max-width: 86%; }
+.kopje { font: 800 30px Inter; letter-spacing: .12em; color: #8FA3C2; padding: 0 6px 14px; border-bottom: 2px solid #26304f; margin-bottom: 6px; display: flex; justify-content: space-between; }
+.label { font: 700 28px Inter; letter-spacing: .14em; color: #8FA3C2; }
+.meter { width: 780px; display: flex; align-items: center; gap: 24px; font: 800 34px Inter; font-variant-numeric: tabular-nums; }
+.meter .bak { flex: 1; height: 34px; border-radius: 17px; background: #26304f; overflow: hidden; }
+.meter .bak i { display: block; height: 100%; border-radius: 17px; }
+.modellen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; width: 880px; }
+.modellen div { aspect-ratio: 1; border-radius: 22px; background: #12172a; border: 2px solid #26304f; display: grid; place-items: center; text-align: center;
+  font: 800 24px/1.2 Inter; color: #7FA8FF; padding: 8px; opacity: 0; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: 920px; }
+.split .chat { width: auto; padding: 26px 24px; }
+.split .chat .bub { font-size: 28px; padding: 12px 18px; margin-top: 12px; }
+.staaf { display: flex; gap: 120px; align-items: flex-end; height: 560px; }
+.staaf > div { width: 220px; border-radius: 24px 24px 8px 8px; position: relative; height: 0; }
+.staaf span { position: absolute; top: -90px; left: 0; right: 0; text-align: center; font: 900 64px Inter; font-variant-numeric: tabular-nums; }
+.staaf em { position: absolute; top: calc(100% + 20px); left: -40px; right: -40px; text-align: center; font: 700 30px Inter; color: #8FA3C2; }
+.fout { padding: 0 6px; border-radius: 6px; }
+.badge { font: 800 34px Inter; padding: 14px 28px; border-radius: 40px; opacity: 0; }
+.badge.goed { background: rgba(47,158,107,.2); color: #4ADE80; border: 2px solid #2F9E6B; }
+.badge.slecht { background: rgba(229,50,45,.2); color: #FF6B63; border: 2px solid #E5322D; }
+.newchat { font: 800 40px Inter; padding: 22px 40px; border-radius: 22px; background: #fff; color: #0a0d16; box-shadow: 0 0 0 10px rgba(255,255,255,.15); opacity: 0; }
+.cursor { display: inline-block; width: 4px; height: 40px; background: #7FA8FF; vertical-align: -8px; margin-left: 8px; }
+.profiel { width: 820px; background: #12172a; border: 2px solid #26304f; border-radius: 40px; padding: 44px; display: flex; flex-direction: column; align-items: center; gap: 22px; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+.av { width: 180px; height: 180px; border-radius: 50%; background: #17345F; display: grid; place-items: center; box-shadow: 0 0 0 6px #0a0d16, 0 0 0 10px #7FA8FF; }
+.knop { position: relative; font: 800 46px Inter; padding: 24px 0; width: 560px; text-align: center; border-radius: 22px; background: #2b6cff; color: #fff; }
+.ring { position: absolute; inset: -10px; border-radius: 30px; border: 6px solid #7FA8FF; opacity: 0; }
+.hand { position: absolute; font-size: 90px; opacity: 0; }
+#logo { position: absolute; left: 0; width: 1080px; top: 1500px; display: flex; justify-content: center; opacity: .9; }
+#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="scherm" style="display:none"><div id="camera"><div id="desk"></div></div></div>
+<div id="scenes"></div>
+<div id="logo"></div>
+<div id="flits"></div>
+
+<script src="_demo.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const k = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const uit = (p) => 1 - Math.pow(1 - p, 3);
+const veer = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos(p * 9.5);
+const pop = (el, t, a, van = 0.55, d = 0.28) => { const p = veer(k(t, a, d)); el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${van + (1 - van) * p})`; };
+const LOGO = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#fff"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#9DBBE3" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="#9DBBE3"/><circle cx="36" cy="8" r="2.8" fill="#9DBBE3"/></svg>`;
+$("logo").innerHTML = LOGO(76);
+
+// scènes (start, eind) op het gemeten stemspoor; SPRAAK = gesproken blokken [begin, eind, aantal woorden] voor de kopwoorden
+const SC = { s1: [0, 2.15], s2: [2.15, 4.0], s3: [4.0, 6.65], s4: [6.65, 9.6], s5: [9.6, 12.15], s6: [12.15, 15.15], s7: [15.15, 17.0],
+             s8: [17.0, 17.85], s9: [17.85, 19.05], s10: [19.05, 99] };
+const SPRAAK = { s1: [[0.05, 1.9, 5]], s2: [[2.25, 3.6, 3]], s3: [[4.1, 6.25, 5]], s4: [[6.75, 7.45, 2], [7.7, 8.4, 1], [8.55, 9.15, 4]],
+                 s5: [[9.7, 11.0, 3]], s6: [[12.25, 13.25, 4], [13.7, 14.75, 5]], s7: [[15.25, 16.6, 6]], s8: [[17.1, 17.7, 2]],
+                 s9: [[17.9, 18.65, 3]], s10: [[19.15, 19.75, 2], [19.9, 21.25, 7]] };
+const DRUP = ["Write a post", "for my bakery", "oh, it's called Golden Crust", "keep it short", "make it funny"];
+const bubs = (lijst, id) => lijst.map(([w, t], i) => `<div class="bub ${w}" id="${id}_${i}">${t}</div>`).join("");
+const KOPJE = `<div class="kopje"><span>ChatGPT</span><span style="color:#FFC93C">1 TASK · 5 MESSAGES</span></div>`;
+const meter = (id) => `<div class="meter"><span style="color:#8FA3C2;font-size:26px;letter-spacing:.1em;line-height:1.2">ANSWER<br>QUALITY</span><div class="bak"><i id="${id}b"></i></div><span id="${id}n" style="width:110px;text-align:right">100%</span></div>`;
+const MODELLEN = ["GPT-4o", "GPT-4o mini", "GPT-4.1", "o3", "Claude 3.7 Sonnet", "Claude 3 Haiku", "Gemini 2.5 Pro", "Gemini 2.5 Flash",
+                  "Llama 4 Scout", "Llama 3.3 70B", "Llama 3.1 8B", "DeepSeek R1", "Phi-4", "OLMo 2", "Command A"];
+const SUNRISE = (id) => `<span class="fout" id="${id}">Sunrise Bakery</span>`;
+const PROFIEL = `<div class="profiel" id="pr10"><div class="av">${LOGO(110)}</div>
+  <div style="font:800 52px Inter">insightance.ai</div><div style="font:600 34px Inter;color:#8FA3C2">AI without the hype ⚡</div>
+  <div class="knop" id="kn10"><span id="kt10">Follow</span><div class="ring" id="ri10"></div></div></div>`;
+
+const SCENE = {
+  s1: ["Stop chatting with ChatGPT |like this.|", 1, `<div class="chat">${KOPJE}${bubs(DRUP.map((t) => ["ik", t]), "d1")}</div>${meter("m1")}`],
+  s2: ["It gets |39% dumber.|", 1, `<div class="chat">${KOPJE}${bubs(DRUP.map((t) => ["ik", t]), "d2")}</div>${meter("m2")}`],
+  s3: ["Microsoft tested |15| AI models.", 0, `<div class="modellen" id="mo3">${MODELLEN.map((m) => `<div>${m}</div>`).join("")}</div><div class="label" id="l3" style="opacity:0">MICROSOFT RESEARCH · 200,000+ CHATS</div>`],
+  s4: ["Same task. ~ |One message,| or bit by bit.", 0, `<div class="split"><div class="chat"><div class="bub ik" id="een4" style="opacity:0">Write a short, funny post for my bakery, Golden Crust.</div></div>
+       <div class="chat">${bubs(DRUP.map((t) => ["ik", t]), "d4")}</div></div>
+       <div class="split" style="font:800 30px Inter;text-align:center"><div style="color:#4ADE80;opacity:0" id="la4">ONE MESSAGE</div><div style="color:#FFC93C;opacity:0" id="lb4">BIT BY BIT</div></div>`],
+  s5: ["Bit by bit: |39% worse.|", 0, `<div class="label">ANSWER QUALITY</div><div style="height:100px"></div><div class="staaf">
+       <div id="g5" style="background:#4ADE80"><span id="gn5" style="color:#4ADE80">100</span><em>One message<br><b style="display:inline-block;margin-top:10px;width:120px;height:44px;border-radius:12px;background:#2b6cff"></b></em></div>
+       <div id="r5" style="background:#7FA8FF"><span id="rn5" style="color:#7FA8FF">100</span><em>Bit by bit<br>${'<b style="display:block;margin:8px auto 0;width:110px;height:16px;border-radius:6px;background:#2b6cff"></b>'.repeat(5)}</em></div></div>`],
+  s6: ["It guesses too early. Then |sticks| to its guess.", 0, `<div class="chat">${bubs([["ik", "Write a post"], ["ik", "for my bakery"], ["ai", `🥖 Fresh bread at ${SUNRISE("sa6")}!`],
+       ["ik", "oh, it's called Golden Crust"], ["ai", `Sure! 🥖 Come by ${SUNRISE("sb6")} today!`]], "c6")}</div><div class="badge slecht" id="bg6">✕ Stuck on its first guess</div>`],
+  s7: ["So give it everything in |one message.|", 0, `<div class="chat">${bubs([["ik", "Write a short, funny post for my bakery, Golden Crust."], ["ai", "Golden Crust: we knead you. 🥐 Fresh every morning."]], "c7")}</div>
+       <div class="badge goed" id="bg7">✓ Right name. Short. Funny.</div>`],
+  s8: ["Already |stuck?|", 0, `<div class="chat" style="opacity:.55">${bubs([["ik", "no, Golden Crust!"], ["ai", `${SUNRISE("s8f")} it is! 🥖`], ["ik", "GOLDEN. CRUST."]], "c8")}</div>
+       <div class="newchat" id="nc8">+ New chat</div>`],
+  s9: ["Start a |new chat.|", 0, `<div class="chat" id="ch9" style="height:420px;display:grid;place-items:center"><div style="font:700 44px Inter;color:#8FA3C2">What can I help with?<span class="cursor" id="cu9"></span></div></div>
+       <div class="badge goed" id="bg9">✓ Clean slate. Everything in one go.</div>`],
+  s10: ["Follow now, or you might never see this |again.|", 0, PROFIEL],
+};
+$("scenes").innerHTML = Object.entries(SCENE).map(([id, [kop, groot, inhoud]]) =>
+  `<div class="sc" id="${id}"><div class="kop${groot ? " groot" : ""}" data-k="${kop}"${id === "s4" ? ' style="font-size:66px"' : ""}></div><div class="blok">${inhoud}</div>${id === "s8" || id === "s10" ? `<div class="hand" id="h_${id}">👆</div>` : ""}</div>`).join("");
+// Sunrise Bakery in s8 staat er al rood (de AI zit nog vast)
+$("s8f").style.cssText = "background:rgba(229,50,45,.25);color:#FF6B63";
+
+// kop: woorden met |...| = gemarkeerd; elk woord plopt op zijn spreekmoment binnen het blok
+const KOP = {};
+document.querySelectorAll(".kop").forEach((el) => {
+  const id = el.closest(".sc").id, delen = el.dataset.k.split(/(\|[^|]+\|)/).filter(Boolean);
+  const woorden = [];
+  delen.forEach((d) => { if (d.startsWith("|")) woorden.push({ w: d.slice(1, -1), b: 1 }); else d.trim().split(/\s+/).filter(Boolean).forEach((w) => woorden.push(w === "~" ? { br: 1 } : { w, b: 0 })); });
+  el.innerHTML = woorden.map((x) => x.br ? "<br>" : `<span class="w">${x.b ? `<b${x.w.includes("39%") ? ' class="rood"' : ""}>${x.w}</b>` : x.w}</span>`).join(" ");
+  const tijden = []; SPRAAK[id].forEach(([a, e, n]) => { for (let i = 0; i < n; i++) tijden.push(a + (e - a) * i / n); });
+  KOP[id] = [...el.querySelectorAll(".w")].map((w, i) => [w, tijden[Math.min(i, tijden.length - 1)] - 0.05]);
+});
+
+function scene(id, t) {
+  const [a, e] = SC[id], el = $(id), aan = t >= a && t < e;
+  el.style.opacity = aan ? 1 : 0;
+  // snelle cut met een klein zoompje, daarna kruipt de camera langzaam naar voren
+  const p = uit(k(t, a, 0.22));
+  el.style.transform = `scale(${(1.06 - 0.06 * p) * (1 + 0.025 * k(t, a, Math.min(e, 22) - a))})`;
+  (KOP[id] || []).forEach(([w, ta]) => pop(w, t, Math.max(a, ta), 0.6, 0.22));
+  return aan;
+}
+
+// elke scène: het blok onder de kop zo groot mogelijk (max 1,3x) en verticaal gecentreerd tussen kop en logo (zoals video 1)
+const DOEL = { s8: [540, 1300], s10: [540, 1100] };
+function schik() {
+  document.querySelectorAll(".sc").forEach((sc) => {
+    const blok = sc.querySelector(".blok"), kop = sc.querySelector(".kop");
+    sc.style.opacity = 1; sc.style.transform = "none";
+    sc.querySelectorAll(".w, .profiel, .newchat").forEach((w) => { w.style.opacity = 1; w.style.transform = "none"; });
+    if (sc.id === "s5") { blok.style.top = "520px"; sc.style.opacity = 0; return; }  // staafscène: vaste plek (Oussama: prima zo)
+    const kb = kop.getBoundingClientRect().bottom + 70, ondergrens = 1440;
+    blok.style.top = "0px"; blok.style.transform = "none";
+    const h = blok.getBoundingClientRect().height, ruimte = ondergrens - kb;
+    const breed = Math.max(...[...blok.children].map((c) => c.getBoundingClientRect().width));
+    const schaal = Math.min(1.3, ruimte / h, 960 / breed);
+    blok.style.transformOrigin = "50% 0"; blok.style.top = `${kb + (ruimte - h * schaal) / 2}px`; blok.style.transform = `scale(${schaal})`;
+    const knop = sc.id === "s8" ? $("nc8") : sc.id === "s10" ? $("kn10") : null;  // midden van de knop waar de hand op tikt
+    if (knop) { const r = knop.getBoundingClientRect(); DOEL[sc.id] = [r.left + r.width / 2, r.top + r.height / 2]; }
+    sc.style.opacity = 0;
+  });
+}
+
+const bel = (el, t, a, kant) => { const p = uit(k(t, a, 0.22)); el.style.opacity = t >= a ? p : 0; el.style.transform = `translate(${(1 - p) * 60 * kant}px, ${(1 - p) * 20}px)`; };
+function meterZet(id, t, val) {
+  const kleur = val < 99 ? "#FF6B63" : "#7FA8FF";
+  $(id + "b").style.width = `${val}%`; $(id + "b").style.background = kleur;
+  $(id + "n").textContent = `${Math.round(val)}%`; $(id + "n").style.color = kleur;
+}
+function zet(t) {
+  Object.keys(SC).forEach((id) => scene(id, t));
+  const cut = Object.values(SC).map((x) => x[0]).filter((x) => x > 0).find((x) => t >= x && t < x + 0.07);
+  $("flits").style.opacity = cut !== undefined ? 0.12 * (1 - (t - cut) / 0.07) : 0;
+
+  // 1: de vijf losse berichtjes pingen één voor één binnen, meter staat op 100%
+  DRUP.forEach((_, i) => bel($(`d1_${i}`), t, 0.15 + i * 0.32, 1));
+  meterZet("m1", t, 100);  // vanaf het eerste beeld vol (geen rode 0%)
+  // 2: zelfde chat; op "39%" klapt de meter naar 61% (stempel)
+  DRUP.forEach((_, i) => { $(`d2_${i}`).style.opacity = 1; });
+  const val2 = 100 - 39 * uit(k(t, 2.55, 0.45)); meterZet("m2", t, val2);
+  const schud2 = t >= 2.55 && t < 2.85 ? Math.sin(t * 90) * 10 * (1 - (t - 2.55) / 0.3) : 0;
+  $("m2b").parentElement.parentElement.style.translate = `${schud2}px 0`;
+
+  // 3: 15 modellen verschijnen één voor één, dan het bronlabel
+  [...$("mo3").children].forEach((c, i) => pop(c, t, 4.2 + i * 0.08, 0.5, 0.25));
+  pop($("l3"), t, 5.5, 0.9, 0.25);
+
+  // 4: links één compleet bericht op "One message", rechts vijf stukjes op "bit by bit"
+  bel($("een4"), t, 7.7, 1); pop($("la4"), t, 7.8, 0.8, 0.2);
+  DRUP.forEach((_, i) => bel($(`d4_${i}`), t, 8.55 + i * 0.13, 1)); pop($("lb4"), t, 8.6, 0.8, 0.2);
+
+  // 5: beide balken groeien even hoog, op "39% worse" zakt de rechter naar 61 (klap)
+  const groei = uit(k(t, 9.7, 0.45)), zak = uit(k(t, 10.65, 0.4));
+  $("g5").style.height = `${500 * groei}px`; $("gn5").style.opacity = groei;
+  $("r5").style.height = `${500 * groei - 195 * zak}px`; $("rn5").style.opacity = groei;
+  $("rn5").textContent = Math.round(100 - 39 * zak);
+  const rood = t >= 10.65;
+  $("r5").style.background = rood ? "#FF6B63" : "#7FA8FF"; $("r5").style.boxShadow = rood ? "0 0 60px rgba(229,50,45,.5)" : "none";
+  $("rn5").style.color = rood ? "#FF6B63" : "#7FA8FF";
+
+  // 6: de AI gokt te vroeg ("Sunrise Bakery") en blijft erbij, ook na de correctie
+  [[0, 12.3, 1], [1, 12.55, 1], [2, 12.95, -1], [3, 13.75, 1], [4, 14.1, -1]].forEach(([i, a, kant]) => bel($(`c6_${i}`), t, a, kant));
+  const fout6 = t >= 14.2;
+  ["sa6", "sb6"].forEach((id) => { $(id).style.background = fout6 ? "rgba(229,50,45,.25)" : "transparent"; $(id).style.color = fout6 ? "#FF6B63" : "inherit";
+    $(id).style.boxShadow = fout6 ? "0 0 30px rgba(229,50,45,.5)" : "none"; });
+  const schud6 = fout6 && t < 14.5 ? Math.sin(t * 90) * 12 * (1 - (t - 14.2) / 0.3) : 0;
+  $("c6_4").style.translate = `${schud6}px 0`;
+  pop($("bg6"), t, 14.4, 0.5, 0.3);
+
+  // 7: één compleet bericht, meteen een goed antwoord
+  bel($("c7_0"), t, 15.3, 1); bel($("c7_1"), t, 15.85, -1); pop($("bg7"), t, 16.25, 0.5, 0.3);
+
+  // 8: vastgelopen chat, hand tikt op "+ New chat"
+  [0, 1, 2].forEach((i) => { $(`c8_${i}`).style.opacity = 1; });
+  pop($("nc8"), t, 17.1, 0.6, 0.25);
+  const druk8 = t >= 17.68 && t < 17.85; $("nc8").style.transform = `scale(${t < 17.1 ? 0.6 : druk8 ? 0.93 : 0.6 + 0.4 * veer(k(t, 17.1, 0.25))})`;
+  const h8 = $("h_s8"), p8 = uit(k(t, 17.2, 0.4));
+  h8.style.opacity = t >= 17.2 ? 1 : 0;
+  const [x8, y8] = DOEL.s8;  // vingertop (±30 px van links) op de knop, iets rechts van het midden
+  h8.style.left = `${x8 + 60 + 120 * (1 - p8)}px`; h8.style.top = `${y8 - 10 + 380 * (1 - p8) + (druk8 ? 12 : 0)}px`;
+
+  // 9: lege nieuwe chat, knipperende cursor, groen vinkje
+  const p9 = uit(k(t, 17.9, 0.3)); $("ch9").style.opacity = p9; $("ch9").style.transform = `scale(${0.92 + 0.08 * p9})`;
+  $("cu9").style.opacity = Math.floor(t * 2.5) % 2 ? 0.15 : 1;
+  pop($("bg9"), t, 18.35, 0.5, 0.3);
+
+  // 10: profielkaart, hand tikt op Follow aan het eind van "again", knop springt om, ping-ring
+  const pp = veer(k(t, 19.1, 0.4)); $("pr10").style.transform = `translateY(${(1 - pp) * 120}px) scale(${0.9 + 0.1 * pp})`;
+  const volg = t >= 21.2, druk = t >= 21.05 && t < 21.25;
+  $("kn10").style.transform = `scale(${druk ? 0.93 : 1})`;
+  $("kn10").style.background = volg ? "#26304f" : "#2b6cff";
+  $("kt10").textContent = volg ? "Following ✓" : "Follow";
+  $("ri10").style.opacity = volg ? 1 - k(t, 21.2, 0.6) : 0; $("ri10").style.transform = `scale(${1 + 0.25 * k(t, 21.2, 0.6)})`;
+  const h = $("h_s10"), ph = uit(k(t, 20.4, 0.55)), terug = uit(k(t, 21.3, 0.35));
+  h.style.opacity = t >= 20.4 ? 1 - terug : 0;
+  const [x10, y10] = DOEL.s10;
+  h.style.left = `${x10 + 110 + 120 * (1 - ph) + 80 * terug}px`; h.style.top = `${y10 - 10 + 440 * (1 - ph) + (druk ? 12 : 0) + 260 * terug}px`;
+}
+document.fonts.ready.then(() => { schik(); zet(0); });  // meten met het echte lettertype
+animeer(25000, () => zet(window.__klok / 1000));
+window.__hook = function () {};
+zet(0);
+</script>
+</body></html>
