@@ -250,11 +250,20 @@ function zet(t) {
   pop(bg, t, fout ? 13.35 : 12.3, 0.5, 0.3);
 
   // 9: de wand gloeit op en zuigt samen tot één gloeiend stukje
+  // 29-11 (Oussama): eerst loopt de hele wand vol (klaar ±14,9 s), dan pas verschijnt het gele stukje,
+  // daarna doven de andere tegels en zoomt de camera in op het gele stukje
+  const GEEL = 15.0, ZOOM = 15.6;
   W9.forEach((tg, i) => { const r = Math.floor(i / 24), c = i % 24, a = 14.15 + (r * 0.02 + c * 0.01);
-    if (i === MIDDEN9) { tg.style.opacity = t >= 14.2 ? 1 : 0; tg.style.background = "#FFC93C"; tg.style.boxShadow = `0 0 ${20 + 60 * k(t, 15.9, 0.8)}px #FFC93C`;
-      tg.style.transform = `scale(${1 + 2.2 * uit(k(t, 15.9, 0.8))})`; return; }
-    const weg = k(t, 15.6 + ruis(i) * 0.6, 0.35);
+    if (i === MIDDEN9) { const pg = veer(k(t, GEEL, 0.35));
+      tg.style.background = t >= GEEL ? "#FFC93C" : "#7FA8FF";
+      tg.style.opacity = t >= GEEL ? 1 : (t >= a ? 0.1 + 0.5 * ruis(i) : 0);
+      tg.style.boxShadow = t >= GEEL ? `0 0 ${20 + 40 * pg + 40 * k(t, ZOOM, 0.8)}px #FFC93C` : "none";
+      tg.style.transform = `scale(${t >= GEEL ? 0.6 + 0.4 * pg + 0.25 * (1 - k(t, GEEL, 0.35)) : 1})`; return; }
+    const weg = k(t, ZOOM - 0.15 + ruis(i) * 0.25, 0.25);  // uitgedoofd vóór de zoom groot wordt
     tg.style.opacity = t >= a ? (0.1 + 0.5 * ruis(i)) * (1 - weg) : 0; });
+  const W9EL = $("w9");
+  W9EL.style.transformOrigin = `${(11.5 / 24) * 100}% ${(13.5 / 26) * 100}%`;  // midden van het gele stukje
+  W9EL.style.transform = `scale(${1 + 2.4 * uit(k(t, ZOOM + 0.1, 1.1))})`;
 
   // 10/11: profielkaart, hand tikt op Follow, knop springt om, ping-ring
   const pp = veer(k(t, 17.4, 0.4)); $("pr10").style.transform = `translateY(${(1 - pp) * 120}px) scale(${0.9 + 0.1 * pp})`;
