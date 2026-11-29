@@ -210,6 +210,32 @@ Welcome back, I guess.
 #TheOtherShift #Entrepreneurship #AIAutomation
 ```
 
+**Rest van januari (concept, toegevoegd 29-11 — Oussama beoordeelt/plant dit pas in het eerste weekend van januari 2027, niet nu):**
+
+Week 19, voor woensdag 13 jan 2027:
+```
+A client replies to an email from three weeks ago like no time has passed at all.
+Somewhere, a reminder never got sent.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
+Week 20, voor woensdag 20 jan 2027 (persoonlijke oprichters-reis-stem):
+```
+Explaining to a hospital colleague what a "workflow" is for the fourth time this month.
+They still don't fully get it. Neither did I, eighteen months ago.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
+Week 21, voor woensdag 27 jan 2027:
+```
+Starting a new spreadsheet because the old one "got complicated."
+The complication did not stay in the old one.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
 **Persoonlijke oprichters-reis-momenten (4 weken) — alle vier gepost, week 5 hierboven is de eerstvolgende:**
 
 Week 1 — opener/kickoff:
@@ -446,6 +472,41 @@ Week 15, klaar om in te plannen voor ma 4 jan 2027 (vast ingepland op Oussama's 
 Makes sense on paper, except most plans don't actually get sorted all at once, they get sorted by doing one thing and seeing what it changes. A single small automation doesn't compete with the rest of your plans, it just quietly removes one thing you'd otherwise have to plan around. Example: fixing how reminders go out doesn't wait for the rest of your year to be figured out, it just stops being a problem while you figure out everything else.
 
 New year, new plans, but is there one small thing that could just stop being a problem today? DM me.
+
+#Business #AIAutomation #MythCheck
+```
+
+**Rest van januari (concept, toegevoegd 29-11 — Oussama beoordeelt/plant dit pas in het eerste weekend van januari 2027, niet nu):**
+
+Week 16, klaar om in te plannen voor ma 11 jan 2027:
+```
+"What if the tool I pick becomes outdated or gets shut down?"
+
+Reasonable thing to worry about, and worth asking before you build anything. A well-built automation isn't glued to one tool forever, it's built around your process, with the tool doing the sending. Example: if a reminder tool shuts down tomorrow, swapping it out means redirecting where the message goes, not rebuilding the whole idea from scratch.
+
+Want to make sure whatever you build isn't locked to one tool? DM me, that's exactly how I build it.
+
+#Business #AIAutomation #MythCheck
+```
+
+Week 17, klaar om in te plannen voor ma 18 jan 2027:
+```
+"I'd rather put that money into marketing instead."
+
+Makes sense until you notice what marketing is actually feeding. More leads into a slow follow-up just means more people falling through the same gap, faster. Example: doubling your ad spend sends twice the leads to the same manual reminder process that was already dropping some of them, the leak gets bigger, not smaller.
+
+Curious whether your follow-up can actually handle more leads before you spend on getting them? DM me, let's check.
+
+#Business #AIAutomation #MythCheck
+```
+
+Week 18, klaar om in te plannen voor ma 25 jan 2027:
+```
+"This feels like something I should just figure out myself."
+
+Plenty of business owners feel that way, right up until the hours add up. Being capable of eventually figuring something out isn't the same as it being the best use of this week. Example: you could learn to build your own reminder flow over a few weekends, or have it running by Friday and spend those weekends on something only you can do.
+
+Not about whether you could, it's about whether it's worth your time right now. DM me and let's see.
 
 #Business #AIAutomation #MythCheck
 ```
@@ -981,6 +1042,98 @@ Episode 31 of "Automation Simplified" ⚡
 
 ---
 
+Episode 32 t/m 37 zijn de rest van januari 2027, concept toegevoegd 29-11. Oussama beoordeelt/plant dit pas in het eerste weekend van januari 2027, niet nu. Beelden nog niet gebouwd.
+
+**Episode 32 — Why automation sounds scarier than it actually is — klaar om te posten, dinsdag 12 jan 2027**
+
+```
+Automation sounds like a bigger word than what it actually does.
+
+Most of the time it just means one specific repeated step now happens without someone doing it by hand, nothing more dramatic than that. The word conjures images of complex systems and control rooms, the reality is usually a single reminder, confirmation, or follow-up running on its own. Example: "we automated our customer follow-up" can just mean one email now goes out on day three instead of someone remembering to send it.
+
+What's the smallest version of "automation" already running somewhere in your business?
+
+Episode 32 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 33 — What a "rule" means, and how it differs from a workflow — klaar om te posten, donderdag 14 jan 2027**
+
+```
+What does a "rule" actually mean, as opposed to a workflow?
+
+A rule is one condition with one response, if this happens, do that. A workflow is several rules chained together into a longer sequence. Example: "if someone books an appointment, send a confirmation" is a rule, add a reminder the day before and a follow-up after, and that same rule has grown into a workflow.
+
+Most businesses already have a few rules running, workflows just connect the ones that were sitting there on their own.
+
+Episode 33 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 34 — Why your busiest week is when a broken process costs the most — klaar om te posten, dinsdag 19 jan 2027**
+
+```
+Your busiest week is exactly when a broken process costs you the most.
+
+A slow week hides a lot of small problems, a gap in follow-up barely shows when there's nothing much coming in anyway. The same gap during a busy stretch means real leads slipping through at the worst possible moment. Example: a missed reminder during a quiet month is one quiet loss, the same gap during your busiest week is a dozen.
+
+Has a busy week ever shown you a gap that a quiet one had been hiding?
+
+Episode 34 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 35 — Why the order you automate things in matters — klaar om te posten, donderdag 21 jan 2027**
+
+```
+Does it matter what order you automate things in?
+
+It does, more than most people expect. Fixing the task that touches the most customers first makes every automation after it easier, because the data and the process are already cleaner by the time you get there. Example: automating your intake process first means every automation that comes after it, reminders, follow-ups, invoicing, already has accurate information to work with instead of inheriting someone's typos.
+
+Start with the task everything else depends on, not the one that's just easiest to fix.
+
+Episode 35 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 36 — Why the cheapest tool isn't always the cheapest choice — klaar om te posten, dinsdag 26 jan 2027**
+
+```
+The cheapest tool isn't always the cheapest choice.
+
+A lower price tag can hide a higher cost in hours, extra manual steps the tool doesn't quite handle, workarounds somebody has to remember, time spent fighting it instead of using it. Example: a free tool that still needs someone to manually move information between two screens every day isn't actually free, it's just charging you in time instead of money.
+
+Have you ever actually added up the hours a "free" tool costs you every week?
+
+Episode 36 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 37 — The one question to ask before choosing between two tools — klaar om te posten, donderdag 28 jan 2027**
+
+```
+What's the one question to ask before choosing between two automation tools?
+
+Not which one has more features, which one actually fits how your business already works. The tool with the longer feature list often means more setup, more to maintain, and more that can go wrong, when the simpler option would have handled your actual problem just as well. Example: a business sending one type of reminder doesn't need an all-in-one platform built for ten, it needs the simplest tool that reliably does that one thing.
+
+Pick the tool that fits the problem you actually have, not the one with the most impressive demo.
+
+Episode 37 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
 **Let op de openingszin:** werkt zowel als vraag-hook (ep. 1, 2) als als herkenbare uitspraak (zie Pijler 2 voorbeelden) — zolang hij zelfstandig overeind blijft vóór de afkap.
 
 ---
@@ -991,7 +1144,9 @@ _Bijwerken naarmate posts geplaatst worden — aflevering afvinken, nieuwe onder
 
 **Status 2026-11-29: december compleet (tekst).** Myth Check week 10 (ma 30 nov, gat) t/m week 14 (28 dec, plus week 15 voor ma 4 jan en The Other Shift week 18 voor wo 6 jan, vooruit ingepland), The Other Shift week 13-17 en Automation Simplified episode 21-29 (31 dec bewust overgeslagen, oudjaarsavond; kerstavond 24 dec blijft staan op Oussama's verzoek) staan allemaal klaar als tekst. Pijler 3 (The Fork) is gestopt, zie die sectie. Automation Simplified episode 21-31 (incl. eerste week januari) is inmiddels ook goedgekeurd, ingepland en van beeld voorzien (29-11) — december staat dus volledig klaar, inclusief alle beelden.
 
-**Alles door Oussama bevestigd als ingepland in LinkedIn's eigen planner (29-11-2026):** Myth Check t/m week 15 (4 jan), The Other Shift t/m week 18 (6 jan), Automation Simplified t/m episode 31 (7 jan). December + eerste week januari is rond. Volgende keer klaarzetten: laatste zaterdag van januari (voor februari).
+**Alles door Oussama bevestigd als ingepland in LinkedIn's eigen planner (29-11-2026):** Myth Check t/m week 15 (4 jan), The Other Shift t/m week 18 (6 jan), Automation Simplified t/m episode 31 (7 jan). December + eerste week januari is rond.
+
+**Rest van januari (week 16-18, 19-21, episode 32-37) staat al als concept klaar, maar NIET beoordeeld of ingepland.** Afspraak 29-11: Oussama plant altijd aan het eind van een maand de volgende maand (vaste "laatste zaterdag"-taak), maar omdat hij met Oud en Nieuw zelf geen tijd had, is nu alvast de eerste week van januari vooruit gemaakt. De resterende 3 weken van januari beoordelen en plannen we pas in het **eerste weekend van januari 2027**, niet eerder. Niet opnieuw voorstellen om dit te beoordelen voordat dat moment is aangebroken.
 
 **Eenmalige losse post, za 24 okt 9:30, buiten alle pijlers om:** actualiteiten-post over AI-ontslagen bij grote bedrijven versus banengroei bij kleine bedrijven, op Oussama's verzoek ("iets wat schuurt, actueel, los van elke serie"). Feitencheck uitgevoerd op 2026-10-23: Barclays 5.000 banen (22-10, "AI-driven efficiency push" in de pers, al nuanceerde de CEO zelf dat AI maar een deel van de reden is), FICO 15% (okt, SEC-filing noemt AI-product-ontwikkeling), U.S. Chamber "Empowering Small Business"-rapport (2-10-2026): "47% say AI is creating jobs today" / "6% say it is enabling headcount reductions" (rapport specificeert zelf niet de exacte steekproefbasis). Ingepland door Oussama.
 ```
