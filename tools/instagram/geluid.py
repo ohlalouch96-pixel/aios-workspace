@@ -112,6 +112,27 @@ def riser(duur=4.0):
     return ((toon + ruis) * omhul).astype(np.float32)
 
 
+def tril():
+    """Telefoon die trilt bij een melding: korte brom (±170 Hz) met een snelle rammel erin (29-11)."""
+    t = _t(0.16)
+    brom = np.sign(np.sin(2 * np.pi * 170 * t)) * 0.5 + np.sin(2 * np.pi * 170 * t) * 0.5
+    rammel = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 28 * t))
+    omhul = np.minimum(1, t / 0.01) * np.minimum(1, (0.16 - t) / 0.03)
+    return (_laag(brom, 12) * rammel * omhul * 0.22).astype(np.float32)
+
+
+def hartslag():
+    """Eén hartslag (lub-dub): twee lage dreunen kort na elkaar, voor een stilte vol spanning (29-11)."""
+    def dreun(hz, vol):
+        t = _t(0.25)
+        return np.sin(2 * np.pi * hz * t) * np.exp(-t * 18) * np.minimum(1, t / 0.006) * vol
+    a, b = dreun(58, 0.8), dreun(50, 0.6)
+    uit = np.zeros(int(0.2 * SR) + len(b), dtype=np.float32)
+    uit[:len(a)] += a
+    uit[int(0.2 * SR):] += b
+    return uit
+
+
 def klap():
     t = _t(0.6)
     return (np.sin(2 * np.pi * (55 + 40 * np.exp(-t * 18)) * t) * np.exp(-t * 7) * 0.7
@@ -188,7 +209,8 @@ def maak(regels, duur, wav):
             leg(pad(r["tot"] - r["van"]), r["van"], vol)
         else:
             maker = {"swoosh": lambda: swoosh(klein=r.get("klein", False)), "plop": plop, "ding": lambda: ding(r.get("hz", 880)),
-                     "chime": chime, "check": check, "klik": klik, "kras": kras, "stempel": stempel, "kassa": kassa, "riser": lambda: riser(r.get("duur", 4.0)), "klap": klap}[s]
+                     "chime": chime, "check": check, "klik": klik, "kras": kras, "stempel": stempel, "kassa": kassa, "riser": lambda: riser(r.get("duur", 4.0)), "klap": klap,
+                     "tril": tril, "hartslag": hartslag}[s]
             leg(maker(), r["t"], vol)
     spoor = spoor[: int(duur * SR)]
     piek = float(np.max(np.abs(spoor))) or 1.0
