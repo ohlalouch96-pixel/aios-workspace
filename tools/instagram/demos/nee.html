@@ -2,19 +2,19 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Reel: 199 no's before the first yes</title>
 <style>
-/* Verticale reel 1080x1920 (29-11, persoonlijke video B, script goedgekeurd door Oussama). Tekst + muziek, geen stem.
-   Een telefoon in lichte modus: 199 afwijzingen stromen steeds sneller binnen (teller bovenin), alles wordt grijs,
-   stilte, dan op de drop van de muziek (10,1 s) één "Tell me more! 👀" en alles kleurt weer op.
-   Hook vanaf het eerste beeld helemaal in beeld. Alle beweging per frame in zet(t) (opname_demo.py stuurt de klok).
-   Veilige zone: y 220..1440, logo op 1500. Namen zijn verzonnen. */
+/* Verticale reel 1080x1920 (29-11, persoonlijke video B). Tekst + muziek, geen stem.
+   v2 (Oussama): hookblokken rood/groen met meer ruimte, logo in de websitekleuren (#17345F + #3D6AA8), tellen korter
+   (±5,5 s) en spannender (telefoon zoomt in en trilt), de YES veel groter (buiten de telefoon, met een uitbarsting),
+   slot: "Keep sending. Follow along." boven, logo + @insightance.ai onderaan.
+   Muziek: drop op 6,3 s (nummer vanaf 4,4 s). Alle beweging per frame in zet(t). Namen zijn verzonnen. */
 @font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; background: #F4F1EC; }
-.kop { position: absolute; left: 90px; width: 900px; text-align: center; font: 800 70px/1.36 Inter; letter-spacing: -.03em; color: #1B1F27; }
-.kop b { display: inline-block; padding: 0 14px 6px; border-radius: 10px; font-weight: 900; background: #1B1F27; color: #fff; }
-.kop .sub { display: block; font-size: 46px; font-weight: 700; color: #6B7280; margin-top: 6px; }
-#tel { position: absolute; left: 225px; top: 600px; width: 630px; height: 830px; border-radius: 64px; background: #fff; border: 12px solid #15171c;
-  box-shadow: 0 40px 100px rgba(20,24,33,.25); overflow: hidden; }
+.kop { position: absolute; left: 80px; width: 920px; text-align: center; font: 800 70px/1.72 Inter; letter-spacing: -.03em; color: #1B1F27; }
+.kop b { display: inline-block; padding: 0 16px 6px; border-radius: 12px; font-weight: 900; color: #fff; line-height: 1.25; }
+.kop .sub { display: block; font-size: 46px; font-weight: 700; color: #6B7280; margin-top: 4px; line-height: 1.3; }
+#tel { position: absolute; left: 225px; top: 620px; width: 630px; height: 810px; border-radius: 64px; background: #fff; border: 12px solid #15171c;
+  box-shadow: 0 40px 100px rgba(20,24,33,.25); overflow: hidden; transform-origin: 50% 40%; }
 #tel .notch { position: absolute; left: 50%; top: 14px; width: 150px; height: 34px; margin-left: -75px; border-radius: 20px; background: #15171c; z-index: 5; }
 #teller { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font: 900 76px Inter; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: #9CA3AF; z-index: 4; }
 #tellerlabel { position: absolute; left: 0; right: 0; top: 160px; text-align: center; font: 700 22px Inter; letter-spacing: .18em; color: #9CA3AF; z-index: 4; }
@@ -26,23 +26,31 @@ body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans
 .melding .nm span { font: 600 20px Inter; color: #9CA3AF; }
 .melding .bd { font: 600 27px Inter; color: #4B5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
 .melding .bd.seen { color: #9CA3AF; font-style: italic; }
-#ja { position: absolute; left: 24px; right: 24px; top: 230px; height: 150px; border-radius: 30px; background: #fff; border: 4px solid #22C55E;
-  display: flex; align-items: center; gap: 22px; padding: 0 26px; opacity: 0; z-index: 6; box-shadow: 0 0 0 10px rgba(34,197,94,.15), 0 30px 60px rgba(22,101,52,.25); }
-#ja .ic { width: 80px; height: 80px; border-radius: 22px; background: linear-gradient(135deg, #22C55E, #16A34A); display: grid; place-items: center; font: 800 34px Inter; color: #fff; }
-#ja .nm { font: 800 32px Inter; color: #111827; } #ja .bd { font: 800 40px Inter; color: #15803D; margin-top: 4px; }
-#slot { position: absolute; left: 0; width: 1080px; top: 560px; display: flex; flex-direction: column; align-items: center; gap: 30px; opacity: 0; }
-#logo { position: absolute; left: 0; width: 1080px; top: 1500px; display: flex; justify-content: center; opacity: .9; }
-#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+/* de ene ja: buiten de telefoon, zodat hij groter mag worden dan het scherm */
+#ja { position: absolute; left: 140px; width: 800px; top: 900px; height: 210px; border-radius: 40px; background: #fff; border: 6px solid #22C55E;
+  display: flex; align-items: center; gap: 28px; padding: 0 36px; opacity: 0; z-index: 6; transform-origin: 50% 50%;
+  box-shadow: 0 0 0 16px rgba(34,197,94,.18), 0 40px 90px rgba(22,101,52,.35); }
+#ja .ic { width: 116px; height: 116px; border-radius: 30px; background: linear-gradient(135deg, #22C55E, #16A34A); display: grid; place-items: center; font: 800 52px Inter; color: #fff; flex: none; }
+#ja .nm { font: 800 40px Inter; color: #111827; } #ja .bd { font: 900 64px Inter; color: #15803D; margin-top: 2px; letter-spacing: -.02em; }
+#vonk { position: absolute; left: 540px; top: 1005px; z-index: 5; }
+#vonk i { position: absolute; width: 22px; height: 22px; border-radius: 50%; opacity: 0; }
+#eind { position: absolute; inset: 0; opacity: 0; }
+#logo { position: absolute; left: 0; width: 1080px; top: 1500px; display: flex; justify-content: center; opacity: .95; }
+#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
 </style>
 </head>
 <body>
 <div class="scherm" style="display:none"><div id="camera"><div id="desk"></div></div></div>
-<div class="kop" id="k1" style="top:210px">I got <b id="b199">199 no's</b> before the <b id="bja">first yes.</b><span class="sub">Nobody shows you this.</span></div>
+<div class="kop" id="k1" style="top:200px">I got <b id="b199" style="background:#DC2626">199 no's</b> before the <b id="bja" style="background:#16A34A">first yes.</b><span class="sub">Nobody shows you this.</span></div>
 <div class="kop" id="k2" style="top:250px;opacity:0">Every founder knows <b style="background:#16A34A">this screen.</b></div>
-<div id="tel"><div class="notch"></div><div id="teller">NO #0</div><div id="tellerlabel">NO'S SO FAR</div><div id="lijst"></div>
-  <div id="ja"><div class="ic">O</div><div><div class="nm">Olivia</div><div class="bd">Tell me more! 👀</div></div></div></div>
-<div id="slot"><div id="slogo"></div><div style="font:800 56px Inter;color:#17345F">@insightance.ai</div>
-  <div class="kop" style="position:static;color:#17345F">Keep sending. <b style="background:#1F5EFF">Follow along.</b></div></div>
+<div id="tel"><div class="notch"></div><div id="teller">NO #0</div><div id="tellerlabel">NO'S SO FAR</div><div id="lijst"></div></div>
+<div id="vonk"></div>
+<div id="ja"><div class="ic">O</div><div><div class="nm">Olivia</div><div class="bd">Tell me more! 👀</div></div></div>
+<div id="eind">
+  <div class="kop" style="top:560px;color:#17345F">Keep sending.<br><b style="background:#17345F">Follow along.</b></div>
+  <div style="position:absolute;left:0;width:1080px;top:1150px;display:flex;flex-direction:column;align-items:center;gap:22px"><div id="slogo"></div>
+  <div style="font:800 54px Inter;color:#17345F">@insightance.ai</div></div>
+</div>
 <div id="logo"></div>
 <div id="flits"></div>
 
@@ -54,13 +62,13 @@ const uit = (p) => 1 - Math.pow(1 - p, 3);
 const veer = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos(p * 9.5);
 const mix = (a, b, p) => a.map((x, i) => Math.round(x + (b[i] - x) * p));
 const rgb = (c) => `rgb(${c.join(",")})`;
-const LOGO = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#17345F"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#1F5EFF" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="#1F5EFF"/><circle cx="36" cy="8" r="2.8" fill="#1F5EFF"/></svg>`;
-$("logo").innerHTML = LOGO(72); $("slogo").innerHTML = LOGO(150);
+// logo in de kleuren van de website (docs/index.html: bar #17345F, curve en stippen #3D6AA8)
+const LOGO = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#17345F"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#3D6AA8" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="#3D6AA8"/><circle cx="36" cy="8" r="2.8" fill="#3D6AA8"/></svg>`;
+$("logo").innerHTML = LOGO(76); $("slogo").innerHTML = LOGO(170);
 
-// tijdlijn (muziek vanaf 0,6 s in het nummer: drop valt op 10,1 s in de video)
-const N = 199, START = 0.3, EIND = 9.2, JA = 10.1, K2 = 11.2, SLOT = 13.0;
-// meldingen versnellen: eerst ±0,5 s ertussen, op het eind tientallen per seconde
-const T = Array.from({ length: N }, (_, i) => START + (EIND - START) * Math.pow(i / (N - 1), 0.45));
+// tijdlijn: tellen 0,25-5,6 s, stilte, JA op de drop (6,3 s), dan 'Every founder…', slot
+const N = 199, START = 0.25, EIND = 5.6, JA = 6.3, K2 = 7.9, SLOT = 9.9;
+const T = Array.from({ length: N }, (_, i) => START + (EIND - START) * Math.pow(i / (N - 1), 0.5));
 const NAMEN = ["Mark", "Sophie", "James", "Lena", "Tom", "Nina", "Chris", "Emma", "Daniel", "Sara", "Mike", "Hannah", "Ryan", "Julia", "Alex"];
 const TEKST = ["Seen", "Not interested.", "No thanks 🙏", "Seen", "We're good, thanks.", "Not right now.", "Seen", "No budget for this.",
                "We already have someone.", "Seen", "Maybe next year.", "Please remove me.", "Seen", "Not a priority.", "No."];
@@ -74,50 +82,58 @@ function vul(el, i) {
   el.querySelector(".nm b").textContent = nm;
   const bd = el.querySelector(".bd"); bd.textContent = tx === "Seen" ? "Seen ✓✓" : tx; bd.className = "bd" + (tx === "Seen" ? " seen" : "");
 }
+// uitbarsting rond de JA
+const VONK = Array.from({ length: 28 }, (_, i) => ({ a: (i / 28) * Math.PI * 2 + (i % 3) * 0.15, r: 380 + (i % 5) * 70, c: ["#22C55E", "#86EFAC", "#FACC15", "#16A34A"][i % 4] }));
+$("vonk").innerHTML = VONK.map(() => "<i></i>").join("");
 
 function zet(t) {
-  // aantal binnengekomen afwijzingen en hoe ver de nieuwste al is ingegleden
   let n = 0; while (n < N && T[n] <= t) n++;
-  const nieuw = n ? uit(k(t, T[n - 1], Math.min(0.18, (T[Math.min(n, N - 1)] - T[n - 1]) || 0.18))) : 1;
+  const nieuw = n ? uit(k(t, T[n - 1], Math.min(0.16, (T[Math.min(n, N - 1)] - T[n - 1]) || 0.16))) : 1;
+  const ja = t >= JA;
   M.forEach((el, j) => {
     const i = n - 1 - j;
     if (i < 0) { el.style.opacity = 0; return; }
     vul(el, i);
-    const y = j * H - (1 - nieuw) * H;
-    el.style.transform = `translateY(${y}px)`;
-    el.style.opacity = (j === 0 ? nieuw : 1) * (t >= JA ? 1 - 0.75 * k(t, JA, 0.3) : 1);
+    el.style.transform = `translateY(${j * H - (1 - nieuw) * H}px)`;
+    el.style.opacity = (j === 0 ? nieuw : 1) * (ja ? 1 - 0.8 * k(t, JA, 0.3) : 1);
   });
   // grauwer naarmate de nee's oplopen; bij JA in één klap fris
-  const grijs = Math.pow(n / N, 1.3) * (1 - k(t, JA, 0.25));
-  const fris = k(t, JA, 0.25);
-  document.body.style.background = rgb(mix(mix([244, 241, 236], [176, 180, 188], grijs), [236, 250, 241], fris));
+  const grijs = Math.pow(n / N, 1.3) * (1 - k(t, JA, 0.2)), fris = k(t, JA, 0.2);
+  document.body.style.background = rgb(mix(mix([244, 241, 236], [176, 180, 188], grijs), [232, 250, 239], fris));
   $("tel").style.background = rgb(mix(mix([255, 255, 255], [226, 228, 232], grijs), [255, 255, 255], fris));
   $("lijst").style.filter = `grayscale(${grijs})`;
-  // teller: NO #n, schudt licht in de snelle fase, wordt bij JA groen 'YES #1'
-  const ja = t >= JA;
+  // spanning: laatste anderhalve seconde zoomt de telefoon in en trilt steeds harder; in de stilte blijft hij strak staan
+  const op = k(t, EIND - 1.6, 1.6), stil = t >= EIND && !ja;
+  const tril = !stil && !ja ? op * op * 7 : 0;
+  const zoom = 1 + 0.07 * uit(op) + (stil ? 0.02 * k(t, EIND, JA - EIND) : 0) - (ja ? 0.07 * uit(k(t, JA, 0.3)) : 0);
+  const ps = uit(k(t, SLOT, 0.45));
+  $("tel").style.transform = `translate(${Math.sin(t * 70) * tril}px, ${Math.cos(t * 83) * tril + ps * 1500}px) scale(${zoom})`;
+  // teller
   $("teller").textContent = ja ? "YES #1" : `NO #${n}`;
   $("teller").style.color = ja ? "#16A34A" : rgb(mix([156, 163, 175], [220, 38, 38], Math.min(1, n / N)));
-  $("teller").style.transform = ja ? `scale(${0.7 + 0.3 * veer(k(t, JA, 0.4))})` : `translateX(${n > 120 && t < EIND ? Math.sin(t * 80) * 3 : 0}px)`;
+  $("teller").style.transform = ja ? `scale(${0.6 + 0.4 * veer(k(t, JA, 0.45))})` : `scale(${1 + 0.12 * op})`;
   $("tellerlabel").textContent = ja ? "THE FIRST YES" : "NO'S SO FAR";
   $("tellerlabel").style.color = ja ? "#16A34A" : "#9CA3AF";
-  // de ene ja
-  const pj = veer(k(t, JA, 0.45));
-  $("ja").style.opacity = ja ? 1 : 0; $("ja").style.transform = `translateY(${(1 - pj) * -160}px) scale(${0.85 + 0.15 * pj})`;
-  $("flits").style.opacity = ja && t < JA + 0.12 ? 0.5 * (1 - (t - JA) / 0.12) : 0;
-  // kop: hook staat er vanaf het eerste beeld; bij JA wordt 'first yes.' groen; daarna 'Every founder knows this screen.'
-  $("bja").style.background = ja ? "#16A34A" : "#1B1F27";
-  $("bja").style.transform = ja ? `scale(${1 + 0.12 * (1 - k(t, JA, 0.35))})` : "none";
+  // de JA: groot, buiten de telefoon, met overshoot en vonken
+  const pj = veer(k(t, JA, 0.5));
+  $("ja").style.opacity = ja ? 1 - k(t, SLOT, 0.25) : 0;
+  $("ja").style.transform = `translateY(${(1 - uit(k(t, JA, 0.3))) * -220 + uit(k(t, SLOT, 0.45)) * 900}px) scale(${0.4 + 0.6 * pj + 0.03 * Math.sin((t - JA) * 6) * k(t, JA + 0.5, 0.3)})`;
+  [...$("vonk").children].forEach((el, i) => { const v = VONK[i], p = uit(k(t, JA, 0.7));
+    el.style.background = v.c; el.style.opacity = ja ? 1 - k(t, JA + 0.2, 0.6) : 0;
+    el.style.transform = `translate(${Math.cos(v.a) * v.r * p - 11}px, ${Math.sin(v.a) * v.r * 0.75 * p - 11}px) scale(${1 - 0.5 * p})`; });
+  $("flits").style.opacity = ja && t < JA + 0.15 ? 0.7 * (1 - (t - JA) / 0.15) : 0;
+  // kop
+  $("bja").style.transform = ja ? `scale(${1 + 0.18 * (1 - veer(k(t, JA, 0.5)))})` : "none";
   $("k1").style.opacity = 1 - k(t, K2, 0.2);
   $("k2").style.opacity = k(t, K2, 0.2) * (1 - k(t, SLOT, 0.2));
   $("k2").style.transform = `scale(${0.9 + 0.1 * veer(k(t, K2, 0.35))})`;
-  // slot: telefoon zakt weg, logo + volgoproep
-  const ps = uit(k(t, SLOT, 0.45));
-  $("tel").style.transform = `translateY(${ps * 1500}px)`;
-  $("slot").style.opacity = k(t, SLOT + 0.15, 0.3); $("slot").style.transform = `translateY(${(1 - uit(k(t, SLOT + 0.15, 0.4))) * 60}px)`;
-  $("logo").style.opacity = 0.9 * (1 - k(t, SLOT, 0.2));
+  // slot: volgoproep boven, logo + naam onderaan
+  $("eind").style.opacity = k(t, SLOT + 0.15, 0.3);
+  $("eind").style.transform = `translateY(${(1 - uit(k(t, SLOT + 0.15, 0.4))) * 60}px)`;
+  $("logo").style.opacity = 0.95 * (1 - k(t, SLOT, 0.2));
 }
 document.fonts.ready.then(() => zet(0));
-animeer(16000, () => zet(window.__klok / 1000));
+animeer(14000, () => zet(window.__klok / 1000));
 window.__hook = function () {};
 zet(0);
 </script>
