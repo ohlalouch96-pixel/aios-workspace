@@ -95,6 +95,8 @@ def is_laatste_zaterdag(d):
 def valt_op(taak, d):
     if taak.get("vanaf") and d.isoformat() < taak["vanaf"]:
         return False
+    if d.isoformat() in taak.get("overslaan", ()):
+        return False
     if taak["dagen"] == "laatste_zaterdag":
         return is_laatste_zaterdag(d)
     return d.weekday() in taak["dagen"]

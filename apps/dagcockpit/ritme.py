@@ -26,6 +26,7 @@ CHATS = {
 # Terugkerende taken. "dagen" = set weekdagen, of "laatste_zaterdag" voor de
 # laatste zaterdag van de maand. "kort" = korte omschrijving voor de weekstrook.
 # "vanaf": "JJJJ-MM-DD" = taak telt pas vanaf die datum.
+# "overslaan": {"JJJJ-MM-DD", ...} = taak vervalt op die datums.
 # "toon_altijd": True = staat elke dag in de kaart; op dagen buiten "dagen" grijs, niet aan te vinken en telt niet mee.
 # "agenda": kortere titel voor de Agenda-tegel.
 TAKEN = [
@@ -42,7 +43,9 @@ TAKEN = [
     {"id": "accountants_belronde", "titel": "Belronde", "chat": "Accountants en administratiekantoren", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "toon_altijd": True},
     {"id": "ga4", "titel": "Websitecijfers (GA4)", "chat": "Website", "ritme": "Maandag", "dagen": {0}, "kort": "Websitecijfers", "agenda": "Websitecijfers (GA4)"},
     {"id": "instagram_klaarzetten", "titel": "Instagram-content volgende week inplannen", "chat": "Instagram-content", "ritme": "Zaterdag", "dagen": {5}, "kort": "Instagram inplannen", "vanaf": "2026-11-21", "agenda": "Instagram-content volgende week inplannen"},
-    {"id": "content_maand", "titel": "Content volgende maand klaarzetten (LinkedIn + Telegram)", "chat": "Content", "ritme": "Laatste zaterdag", "dagen": "laatste_zaterdag", "kort": "Content klaarzetten", "agenda": "LinkedIn-content volgende maand klaarzetten"},
+    {"id": "content_maand", "titel": "Content volgende maand klaarzetten (LinkedIn + Telegram)", "chat": "Content", "ritme": "Laatste zaterdag", "dagen": "laatste_zaterdag", "kort": "Content klaarzetten", "agenda": "LinkedIn-content volgende maand klaarzetten",
+     # 26-12 vervalt: januari wordt op za 9-1 ingepland (losse afspraak in de Agenda).
+     "overslaan": {"2026-12-26"}},
 ]
 
 # Volgorde waarin een dag zijn label in de weekstrook krijgt (eerste die die dag valt wint).
