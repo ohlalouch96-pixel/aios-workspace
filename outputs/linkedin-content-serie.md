@@ -202,6 +202,14 @@ January has yet to agree to the plan.
 #TheOtherShift #Entrepreneurship #AIAutomation
 ```
 
+Week 18, voor woensdag 6 jan 2027 (vast ingepland op Oussama's verzoek, 29-11, hij is zelf druk met Oud en Nieuw dat weekend):
+```
+Four hundred unread messages and a calendar that didn't pause for the holidays.
+Welcome back, I guess.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
 **Persoonlijke oprichters-reis-momenten (4 weken) — alle vier gepost, week 5 hierboven is de eerstvolgende:**
 
 Week 1 — opener/kickoff:
@@ -425,6 +433,17 @@ Week 14, klaar om in te plannen voor ma 28 dec:
 Messy records feel like a reason to wait, but they're usually the actual reason to start. A small automation often needs far less than a full clean-up, just the one piece of information it actually uses. Example: a reminder flow only needs a name, a date and a contact method, not a perfectly organized system behind it.
 
 Think your setup's too messy to work with? Send me what you've got, I'll tell you honestly. DM me.
+
+#Business #AIAutomation #MythCheck
+```
+
+Week 15, klaar om in te plannen voor ma 4 jan 2027 (vast ingepland op Oussama's verzoek, 29-11, hij is zelf druk met Oud en Nieuw dat weekend):
+```
+"I want to get my plans sorted before I add anything new."
+
+Makes sense on paper, except most plans don't actually get sorted all at once, they get sorted by doing one thing and seeing what it changes. A single small automation doesn't compete with the rest of your plans, it just quietly removes one thing you'd otherwise have to plan around. Example: fixing how reminders go out doesn't wait for the rest of your year to be figured out, it just stops being a problem while you figure out everything else.
+
+New year, new plans, but is there one small thing that could just stop being a problem today? DM me.
 
 #Business #AIAutomation #MythCheck
 ```
