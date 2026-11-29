@@ -160,6 +160,48 @@ Every business owner's least favorite trivia question.
 #TheOtherShift #Entrepreneurship #AIAutomation
 ```
 
+**December, klaar om in te plannen (week 13-17, aangevuld 29-11):**
+
+Week 13, voor woensdag 2 dec:
+```
+Three different people asking for the same quote, three different answers depending on who typed it.
+Nobody did anything wrong. Nobody wrote it down either.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
+Week 14, voor woensdag 9 dec:
+```
+A client asks "did you get my message?" four hours after sending it.
+Yes. It's sitting right next to the other eleven.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
+Week 15, voor woensdag 16 dec (persoonlijke oprichters-reis-stem):
+```
+Reviewing the year's numbers on a laptop balanced on a hospital break room table.
+Nobody tells you founder life happens in fifteen-minute windows.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
+Week 16, voor woensdag 23 dec:
+```
+Trying to remember which invoices from October actually got paid.
+The year-end spreadsheet has opinions about that.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
+Week 17, voor woensdag 30 dec:
+```
+Writing "fix this in January" on a sticky note for the third year running.
+January has yet to agree to the plan.
+
+#TheOtherShift #Entrepreneurship #AIAutomation
+```
+
 **Persoonlijke oprichters-reis-momenten (4 weken) — alle vier gepost, week 5 hierboven is de eerstvolgende:**
 
 Week 1 — opener/kickoff:
@@ -223,8 +265,8 @@ That's most of what building a business actually looks like.
 4. Delegate vs. do it yourself — let a system handle the repeatable part → get your time back / find out it wasn't your job. Keep doing it yourself → stay the bottleneck. *(ingepland voor woensdag 7 okt 16:00, al in LinkedIn's planner gezet voordat topic 3 werd gebouwd)*
 5. Ask vs. assume — ask "is this worth automating" → it's worth it and you just saved hours / it isn't and now you know for sure. Assume it's too small → you never find out. *(ingepland voor woensdag 11 nov 16:00 — bijschrift "Finding out, in one picture.", geen hashtags, geen CTA)*
 6. Instant reply vs. "when I get to it" — a system replies instantly → the customer stays / you learn exactly where they drop off. They wait for you → they quietly go elsewhere. *(ingepland voor woensdag 25 nov 16:00 — bijschrift "Timing, in one picture.", geen hashtags, geen CTA)*
-7. Hire vs. automate — automate the repeatable work → costs stay flat as you grow. Hire for it → costs grow every time.
-8. Threat vs. tool — see AI as competition → you spend your energy resisting it. See it as a tool → you spend that energy getting ahead.
+7. Hire vs. automate — automate the repeatable work → costs stay flat as you grow. Hire for it → costs grow every time. *(klaar voor woensdag 9 dec 16:00 — bijschrift "Growing, in one picture.", geen hashtags, geen CTA)*
+8. Threat vs. tool — see AI as competition → you spend your energy resisting it. See it as a tool → you spend that energy getting ahead. *(klaar voor woensdag 23 dec 16:00 — bijschrift "Perspective, in one picture.", geen hashtags, geen CTA)*
 9. One hour now vs. busy forever — spend one hour fixing the process → get that hour back every week after. Stay "too busy" to fix it → stay too busy, forever.
 10. Small business vs. "automation is for big companies" — think it's only for big companies → you fall further behind. Think it's for anyone with a repeatable task → you're already ahead.
 
@@ -326,6 +368,63 @@ Week 9, ingepland voor ma 23 nov (verplaatst vanaf za 28 nov, bevestigd door Ous
 Said by owners who still remember every customer's name, and that's exactly the point worth protecting. The paperwork around that relationship, the quote, the appointment reminder, the follow-up call, is what eats the time you'd rather spend on the actual job. Automating the admin doesn't touch the relationship, it protects the hours you have left for it.
 
 Curious which part of your week is admin instead of actual work? DM me, let's find out.
+
+#Business #AIAutomation #MythCheck
+```
+
+**Gat ontdekt (2026-11-29):** bij het klaarzetten van december bleek maandag 30 nov over het hoofd gezien, die viel namelijk ook nog in november maar lag na week 9 (23 nov) en was niet meegenomen toen "heel november staat vol" werd genoteerd. Week 10 hieronder vult dat gat, als eerste prioriteit opgepakt (2 dagen van tevoren).
+
+Week 10, klaar om in te plannen voor ma 30 nov:
+```
+"I'll lose control once this is automated."
+
+That's the fear behind almost every "not yet." You decide upfront what runs on its own and what still needs your eyes first. That never changes unless you change it. Example: a follow-up flow can send routine reminders on autopilot, but something unusual, a refund request, an angry reply, gets flagged straight to you instead of handled blindly.
+
+Curious what you'd actually keep your hands on versus hand off? DM me, we'll map it out together.
+
+#Business #AIAutomation #MythCheck
+```
+
+Week 11, klaar om in te plannen voor ma 7 dec:
+```
+"My team will think I'm trying to replace them."
+
+That worry says more about how the idea gets introduced than about automation itself. Most pushback fades fast once people see it's the repetitive, forgettable part of their job disappearing, not their role. Example: automating appointment reminders doesn't touch what your team actually does with a customer, it just removes the fifteen reminder calls nobody enjoyed making anyway.
+
+Thinking about how to introduce this without it landing wrong? DM me, happy to talk through it.
+
+#Business #AIAutomation #MythCheck
+```
+
+Week 12, klaar om in te plannen voor ma 14 dec:
+```
+"I'll deal with this once things slow down."
+
+Fair plan, except the slow season rarely actually arrives on its own. The same busy weeks keep repeating, and whatever's eating your time now stays exactly where it is until something changes it. Example: a business owner waiting for a quiet month to set up appointment reminders usually finds a new busy month instead, meanwhile still booking things by hand a year later.
+
+What would actually have to happen for "slow down" to arrive? Let's skip waiting for it, DM me.
+
+#Business #AIAutomation #MythCheck
+```
+
+Week 13, klaar om in te plannen voor ma 21 dec:
+```
+"This only works if you're already tech-savvy."
+
+That might be true for the tools you're picturing, not for what actually gets built for a small business. You describe the problem in plain language, someone else handles every technical decision behind it. Example: a business owner who still prints invoices by hand doesn't need to learn anything new to get an automatic reminder sent, they just need to approve the wording once.
+
+Worried this is over your head? It almost never is. DM me and find out.
+
+#Business #AIAutomation #MythCheck
+```
+
+Week 14, klaar om in te plannen voor ma 28 dec:
+```
+"My records are too messy to automate anything yet."
+
+Messy records feel like a reason to wait, but they're usually the actual reason to start. A small automation often needs far less than a full clean-up, just the one piece of information it actually uses. Example: a reminder flow only needs a name, a date and a contact method, not a perfectly organized system behind it.
+
+Think your setup's too messy to work with? Send me what you've got, I'll tell you honestly. DM me.
 
 #Business #AIAutomation #MythCheck
 ```
@@ -670,6 +769,143 @@ Episode 20 of "Automation Simplified" ⚡
 
 ---
 
+Episode 21 t/m 29 hieronder zijn december (toegevoegd 29-11), 31 dec bewust overgeslagen (oudjaarsavond, besluit Oussama). Beelden nog niet gebouwd, eerst tekst laten goedkeuren.
+
+**Episode 21 — Automation vs. outsourcing, the real difference — klaar om te posten, dinsdag 1 dec**
+
+```
+Is automation the same thing as outsourcing?
+
+Not really, even though the two get mixed up constantly. Outsourcing hands a task, and the judgment calls that come with it, to another person. Automation handles the repeatable step itself, the part that never actually needed a judgment call in the first place. Example: outsourcing your follow-up emails means someone else decides what to write and when, automating them means the same consistent message goes out the moment it's supposed to, with nothing handed off to anyone.
+
+Which of your repeated tasks actually needs a person's judgment, and which one's just been waiting for a system?
+
+Episode 21 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 22 — Why "good enough today" beats "perfect eventually" — klaar om te posten, donderdag 3 dec**
+
+```
+Waiting for the perfect version before launching anything rarely pays off.
+
+A simple automation running today beats a flawless one still being planned next quarter. Most of what feels unfinished gets fixed faster once real messages are actually going out and you can see what needs adjusting. Example: a basic appointment reminder sent this week teaches you more about what your customers actually need than a fully personalized version still sitting in a draft three months from now.
+
+I'd rather ship something simple on Tuesday than something perfect that never ships at all.
+
+Episode 22 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 23 — What a "trigger" actually means, in plain English — klaar om te posten, dinsdag 8 dec**
+
+```
+What does a "trigger" actually mean?
+
+It sounds technical, but it's just the moment something starts. A form gets submitted, a date arrives, an email comes in, any of those can be the trigger that kicks a workflow into motion. Example: "someone books an appointment" can be the trigger that automatically sends a confirmation, blocks the calendar slot, and queues a reminder for the day before, all from one single moment.
+
+What's one moment in your business that could already be starting something automatically?
+
+Episode 23 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 24 — The real difference between a tool and a system — klaar om te posten, donderdag 10 dec**
+
+```
+A tool and a system aren't the same thing.
+
+A tool is something you open and use, a system is something that runs whether you open it or not. Buying software doesn't automatically give you a system, using it the same way every single time without fail actually does. Example: a calendar app is a tool, a calendar app that automatically sends reminders, blocks double-bookings, and flags no-shows is a system, same software, very different result.
+
+Most businesses don't have a tool problem, they have a "nobody's using it consistently" problem.
+
+Episode 24 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 25 — Why business owners underestimate how much time admin eats — klaar om te posten, dinsdag 15 dec**
+
+```
+How much time does admin actually eat out of your week?
+
+Most owners guess somewhere around two or three hours. Actually tracking it for a week, every quote, every reminder, every "let me check and get back to you", the real number is usually closer to double that guess. Example: a handful of five-minute tasks feels like nothing in the moment, but add them up across a week and they're quietly eating an entire afternoon that never shows up on anyone's calendar.
+
+Have you ever actually timed your own admin for a week, or just estimated it?
+
+Episode 25 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 26 — Why copying a competitor's automation rarely works for you — klaar om te posten, donderdag 17 dec**
+
+```
+Copying a competitor's automation rarely works the way you'd expect.
+
+What they built was shaped around their own customers, their own products, their own process, not yours. Dropping the same setup into a different business usually means it half-fits, which quietly causes more confusion than doing nothing at all. Example: a reminder flow timed around a service that takes two weeks to deliver makes no sense for a business where the same job takes two days.
+
+The automation that works is the one built around your actual process, not someone else's screenshot.
+
+Episode 26 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 27 — What actually happens the first week after something goes live — klaar om te posten, dinsdag 22 dec**
+
+```
+What actually happens in the first week after something goes live?
+
+Most of the small issues, a wrong word, a timing that's slightly off, surface in the first few days, not months later. After that, a working automation mostly just runs, with the occasional small check-in instead of constant monitoring. Example: a reminder flow might need one wording tweak on day two and then nothing at all for the next six months.
+
+Would knowing that change how nervous you are about launching something new?
+
+Episode 27 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 28 — Why "I'll just remember to do it" doesn't scale — klaar om te posten, donderdag 24 dec (kerstavond, bewust laten staan)**
+
+```
+"I'll just remember to do it" works fine, until it doesn't.
+
+Remembering one weekly reminder for a handful of customers is easy. Remembering it for fifty customers, every week, without ever missing one, is a different task entirely, and it's usually exactly the moment the business is doing well that this starts breaking down. Example: a quiet month makes "I'll remember" look like a perfectly good system, a busy one proves it never really was.
+
+The businesses growing fastest right now aren't the ones with the best memory, they're the ones who stopped relying on it.
+
+Episode 28 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
+**Episode 29 — Why small businesses can move faster than big ones — klaar om te posten, dinsdag 29 dec**
+
+```
+Small businesses can actually move faster on automation than big companies.
+
+Fewer approval layers, no months-long procurement process, no twelve people needed to sign off on one small change. A good idea on Monday can realistically be live by Friday. Example: a small business can test a new reminder flow this week and adjust it next week, while a larger company is often still scheduling the first meeting about it a month later.
+
+Heading into a new year, what's the one small thing you could actually have running before January?
+
+Episode 29 of "Automation Simplified" ⚡
+#Entrepreneurship #AIAutomation #AutomationSimplified
+```
+
+---
+
 **Let op de openingszin:** werkt zowel als vraag-hook (ep. 1, 2) als als herkenbare uitspraak (zie Pijler 2 voorbeelden) — zolang hij zelfstandig overeind blijft vóór de afkap.
 
 ---
@@ -677,6 +913,8 @@ Episode 20 of "Automation Simplified" ⚡
 _Bijwerken naarmate posts geplaatst worden — aflevering afvinken, nieuwe onderwerpen toevoegen zodra de lijst opraakt._
 
 **Status 2026-10-23: november compleet.** Alle vier pijlers staan voor de hele maand klaar en door Oussama bevestigd als ingepland: Automation Simplified (episode 13-20), The Other Shift (week 9-12), The Fork (topic 5-6), Myth Check (week 6-9). December nog niet opgestart.
+
+**Status 2026-11-29: december compleet (tekst).** Myth Check week 10 (ma 30 nov, gat) t/m week 14 (28 dec), The Other Shift week 13-17, The Fork topic 7-8 (bijschrift + beeldrichting) en Automation Simplified episode 21-29 (31 dec bewust overgeslagen, oudjaarsavond; kerstavond 24 dec blijft staan op Oussama's verzoek) staan allemaal klaar als tekst. Nog te doen: Oussama beoordeelt, daarna pas de bijpassende beelden bouwen voor Pijler 1 en Pijler 3 (zoals bij eerdere maanden, tekst eerst goedkeuren, dan beeld).
 
 **Eenmalige losse post, za 24 okt 9:30, buiten alle pijlers om:** actualiteiten-post over AI-ontslagen bij grote bedrijven versus banengroei bij kleine bedrijven, op Oussama's verzoek ("iets wat schuurt, actueel, los van elke serie"). Feitencheck uitgevoerd op 2026-10-23: Barclays 5.000 banen (22-10, "AI-driven efficiency push" in de pers, al nuanceerde de CEO zelf dat AI maar een deel van de reden is), FICO 15% (okt, SEC-filing noemt AI-product-ontwikkeling), U.S. Chamber "Empowering Small Business"-rapport (2-10-2026): "47% say AI is creating jobs today" / "6% say it is enabling headcount reductions" (rapport specificeert zelf niet de exacte steekproefbasis). Ingepland door Oussama.
 ```
