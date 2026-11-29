@@ -790,7 +790,7 @@ Episode 20 of "Automation Simplified" ⚡
 
 ---
 
-Episode 21 t/m 29 hieronder zijn december (toegevoegd 29-11), 31 dec bewust overgeslagen (oudjaarsavond, besluit Oussama). Beelden nog niet gebouwd, eerst tekst laten goedkeuren.
+Episode 21 t/m 29 hieronder zijn december (toegevoegd 29-11), 31 dec bewust overgeslagen (oudjaarsavond, besluit Oussama). Tekst en beelden zijn goedgekeurd en ingepland (29-11); de beelden zijn gerenderd als PNG via Playwright i.p.v. de handmatige Win+Shift+S-screenshot.
 
 **Episode 21 — Automation vs. outsourcing, the real difference — klaar om te posten, dinsdag 1 dec**
 
@@ -804,6 +804,8 @@ Which of your repeated tasks actually needs a person's judgment, and which one's
 Episode 21 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
+
+**Beeld:** wit kaartje, vertakkend pad naar een persoon-icoon (oranje) en een lus-pijl (helderblauw), CAPTION "One hands it off. One just runs." Bestand: `outputs/linkedin-images/episode-21-outsourcing-vs-automation.png`
 
 ---
 
@@ -820,6 +822,8 @@ Episode 22 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
 
+**Beeld:** navy kaartje, gevuld vinkje (helderblauw) tegenover een gestippelde, lege cirkel, CAPTION "Shipped beats perfect that never ships." Bestand: `outputs/linkedin-images/episode-22-good-enough-today.png`
+
 ---
 
 **Episode 23 — What a "trigger" actually means, in plain English — klaar om te posten, dinsdag 8 dec**
@@ -834,6 +838,8 @@ What's one moment in your business that could already be starting something auto
 Episode 23 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
+
+**Beeld:** wit kaartje, rimpelcirkels vanuit één helderblauwe stip in het midden, CAPTION "One moment. Everything else follows." Bestand: `outputs/linkedin-images/episode-23-what-a-trigger-means.png`
 
 ---
 
@@ -850,6 +856,8 @@ Episode 24 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
 
+**Beeld:** navy kaartje, sleutel-icoon tegenover een helderblauwe lus-pijl, CAPTION "A tool waits. A system runs." Bestand: `outputs/linkedin-images/episode-24-tool-vs-system.png`
+
 ---
 
 **Episode 25 — Why business owners underestimate how much time admin eats — klaar om te posten, dinsdag 15 dec**
@@ -864,6 +872,8 @@ Have you ever actually timed your own admin for a week, or just estimated it?
 Episode 25 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
+
+**Beeld:** wit kaartje, taartdiagram met klein helderblauw segment tegenover de rest, CAPTION "The guess. And the real number." Bestand: `outputs/linkedin-images/episode-25-the-real-number.png`
 
 ---
 
@@ -880,6 +890,8 @@ Episode 26 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
 
+**Beeld:** navy kaartje, twee vierkanten die niet op elkaar passen (één helderblauw, licht gedraaid), CAPTION "Built for them. Not for you." Bestand: `outputs/linkedin-images/episode-26-copying-competitors.png`
+
 ---
 
 **Episode 27 — What actually happens the first week after something goes live — klaar om te posten, dinsdag 22 dec**
@@ -894,6 +906,8 @@ Would knowing that change how nervous you are about launching something new?
 Episode 27 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
+
+**Beeld:** wit kaartje, tijdlijn met actieve stippen aan het begin die uitdoven naar klein/licht, CAPTION "Most of it happens in the first few days." Bestand: `outputs/linkedin-images/episode-27-first-week-live.png`
 
 ---
 
@@ -910,6 +924,8 @@ Episode 28 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
 
+**Beeld:** navy kaartje, nette stippen in een kleine cirkel tegenover overvolle stippen in een even grote cirkel, CAPTION "Fine at five. Not at fifty." Bestand: `outputs/linkedin-images/episode-28-fine-at-five.png`
+
 ---
 
 **Episode 29 — Why small businesses can move faster than big ones — klaar om te posten, dinsdag 29 dec**
@@ -924,6 +940,8 @@ Heading into a new year, what's the one small thing you could actually have runn
 Episode 29 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
+
+**Beeld:** wit kaartje, stapel gelaagde balkjes tegenover één korte helderblauwe balk, CAPTION "Fewer layers. Faster to live." Bestand: `outputs/linkedin-images/episode-29-fewer-layers.png`
 
 ---
 
@@ -942,6 +960,8 @@ Episode 30 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
 
+**Beeld:** navy kaartje, doorgestreept kalenderblaadje ("1") tegenover een helderblauwe lus-pijl, CAPTION "Motivation fades. Systems don't." Bestand: `outputs/linkedin-images/episode-30-resolutions-vs-systems.png`
+
 ---
 
 **Episode 31 — What's actually worth automating out of your business this year — klaar om te posten, donderdag 7 jan 2027**
@@ -957,6 +977,8 @@ Episode 31 of "Automation Simplified" ⚡
 #Entrepreneurship #AIAutomation #AutomationSimplified
 ```
 
+**Beeld:** wit kaartje, grijze stippen met één uitgelichte helderblauwe stip die wordt aangewezen, CAPTION "The one task. Not all of them." Bestand: `outputs/linkedin-images/episode-31-the-one-task.png`
+
 ---
 
 **Let op de openingszin:** werkt zowel als vraag-hook (ep. 1, 2) als als herkenbare uitspraak (zie Pijler 2 voorbeelden) — zolang hij zelfstandig overeind blijft vóór de afkap.
@@ -967,7 +989,7 @@ _Bijwerken naarmate posts geplaatst worden — aflevering afvinken, nieuwe onder
 
 **Status 2026-10-23: november compleet.** Alle vier pijlers staan voor de hele maand klaar en door Oussama bevestigd als ingepland: Automation Simplified (episode 13-20), The Other Shift (week 9-12), The Fork (topic 5-6), Myth Check (week 6-9). December nog niet opgestart.
 
-**Status 2026-11-29: december compleet (tekst).** Myth Check week 10 (ma 30 nov, gat) t/m week 14 (28 dec, plus week 15 voor ma 4 jan en The Other Shift week 18 voor wo 6 jan, vooruit ingepland), The Other Shift week 13-17 en Automation Simplified episode 21-29 (31 dec bewust overgeslagen, oudjaarsavond; kerstavond 24 dec blijft staan op Oussama's verzoek) staan allemaal klaar als tekst. Pijler 3 (The Fork) is gestopt, zie die sectie. Nog te doen: Oussama beoordeelt Automation Simplified, daarna pas de bijpassende beelden bouwen (zoals bij eerdere maanden, tekst eerst goedkeuren, dan beeld).
+**Status 2026-11-29: december compleet (tekst).** Myth Check week 10 (ma 30 nov, gat) t/m week 14 (28 dec, plus week 15 voor ma 4 jan en The Other Shift week 18 voor wo 6 jan, vooruit ingepland), The Other Shift week 13-17 en Automation Simplified episode 21-29 (31 dec bewust overgeslagen, oudjaarsavond; kerstavond 24 dec blijft staan op Oussama's verzoek) staan allemaal klaar als tekst. Pijler 3 (The Fork) is gestopt, zie die sectie. Automation Simplified episode 21-31 (incl. eerste week januari) is inmiddels ook goedgekeurd, ingepland en van beeld voorzien (29-11) — december staat dus volledig klaar, inclusief alle beelden.
 
 **Eenmalige losse post, za 24 okt 9:30, buiten alle pijlers om:** actualiteiten-post over AI-ontslagen bij grote bedrijven versus banengroei bij kleine bedrijven, op Oussama's verzoek ("iets wat schuurt, actueel, los van elke serie"). Feitencheck uitgevoerd op 2026-10-23: Barclays 5.000 banen (22-10, "AI-driven efficiency push" in de pers, al nuanceerde de CEO zelf dat AI maar een deel van de reden is), FICO 15% (okt, SEC-filing noemt AI-product-ontwikkeling), U.S. Chamber "Empowering Small Business"-rapport (2-10-2026): "47% say AI is creating jobs today" / "6% say it is enabling headcount reductions" (rapport specificeert zelf niet de exacte steekproefbasis). Ingepland door Oussama.
 ```
