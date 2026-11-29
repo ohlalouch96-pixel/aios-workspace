@@ -196,6 +196,8 @@ function onderkant(t) {
 }
 function zet(t) {
   onderkant(t);
+  // logo weg tijdens 'It doesn't think like you' (eigen gloeiend stukje), terug bij 'Follow now'
+  const lw = k(t, 14.1, 0.15) * (1 - k(t, 17.35, 0.15)); $("logo").style.opacity = 0.9 * (1 - lw);
   Object.keys(SC).forEach((id) => scene(id, t));
   // flitsje op elke cut
   const cut = Object.values(SC).map((x) => x[0]).filter((x) => x > 0).find((x) => t >= x && t < x + 0.07);
@@ -264,7 +266,9 @@ function zet(t) {
   h.style.opacity = t >= 18.9 ? 1 - terug : 0;
   h.style.left = `${700 - 120 * ph + 80 * terug}px`; h.style.top = `${1500 - 440 * ph + (druk ? 12 : 0) + 260 * terug}px`;
 }
-document.fonts.ready.then(() => { zet(20); schik(); zet(0); });  // meten met het echte lettertype en volle teksten
+document.fonts.ready.then(() => { zet(20); schik(); zet(3.9);
+  // logo onder het woord 'options.' van de 100.000-scène (Oussama 29-11), en daar de hele video
+  $("logo").style.top = `${Math.round($("o2").getBoundingClientRect().bottom + 30)}px`; zet(0); });  // meten met het echte lettertype en volle teksten
 animeer(25000, () => zet(window.__klok / 1000));
 window.__hook = function () {};
 zet(0);
