@@ -1,0 +1,121 @@
+{
+ "demo": "gpt",
+ "kleurenset": "zwart",
+ "hook": "ChatGPT doesn't know your answer. It picks from 100,000 options.",
+ "stappen": [
+  {
+   "doe": "wacht",
+   "s": 19.5
+  }
+ ],
+ "stem": ".tmp/instagram/gpt_stem.wav",
+ "muziek_mix": [
+  {
+   "bron": "hype-624631.mp3",
+   "van": 12.0,
+   "op": 0.0,
+   "tot": 20.5,
+   "doel": -36,
+   "fi": 0.3,
+   "fo": 0.8
+  }
+ ],
+ "geluid": [
+  {
+   "s": "swoosh",
+   "t": 2.0,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 4.5,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 6.1,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 8.15,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 9.85,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 11.3,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 14.1,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 17.35,
+   "klein": true
+  },
+  {
+   "s": "plop",
+   "t": 0.15,
+   "vol": 0.4
+  },
+  {
+   "s": "klok",
+   "van": 3.05,
+   "tot": 3.6,
+   "elke": 0.06,
+   "vol": 0.5
+  },
+  {
+   "s": "plop",
+   "t": 5.35,
+   "vol": 0.5
+  },
+  {
+   "s": "ding",
+   "t": 7.3,
+   "hz": 1319,
+   "vol": 0.3
+  },
+  {
+   "s": "check",
+   "t": 8.2,
+   "vol": 0.5
+  },
+  {
+   "s": "klok",
+   "van": 9.95,
+   "tot": 11.1,
+   "elke": 0.07,
+   "vol": 0.45
+  },
+  {
+   "s": "klap",
+   "t": 13.35,
+   "vol": 0.8
+  },
+  {
+   "s": "chime",
+   "t": 15.95,
+   "vol": 0.35
+  },
+  {
+   "s": "klik",
+   "t": 19.55,
+   "vol": 0.8
+  },
+  {
+   "s": "ding",
+   "t": 19.7,
+   "hz": 1568,
+   "vol": 0.45
+  }
+ ]
+}
