@@ -72,10 +72,10 @@ $("logo").innerHTML = LOGO(76);
 
 // scènes (start, eind) op het gemeten stemspoor; SPRAAK = gesproken blokken [begin, eind, aantal woorden] voor de kopwoorden
 const SC = { s1: [0, 2.15], s2: [2.15, 4.0], s3: [4.0, 6.65], s4: [6.65, 9.6], s5: [9.6, 12.15], s6: [12.15, 15.15], s7: [15.15, 17.0],
-             s8: [17.0, 17.85], s9: [17.85, 19.05], s10: [19.05, 99] };
+             s8: [17.0, 19.35], s10: [19.35, 99] };  // na "stuck?" 0,3 s stilte ingevoegd in de stem (17,8 s), alles erna +0,3
 const SPRAAK = { s1: [[0.05, 1.9, 5]], s2: [[2.25, 3.6, 3]], s3: [[4.1, 6.25, 5]], s4: [[6.75, 7.45, 2], [7.7, 8.4, 1], [8.55, 9.15, 4]],
                  s5: [[9.7, 11.0, 3]], s6: [[12.25, 13.25, 4], [13.7, 14.75, 5]], s7: [[15.25, 16.6, 6]], s8: [[17.1, 17.7, 2]],
-                 s9: [[17.9, 18.65, 3]], s10: [[19.15, 19.75, 2], [19.9, 21.25, 7]] };
+                 s9: [[18.2, 18.95, 3]], s10: [[19.45, 20.05, 2], [20.2, 21.55, 7]] };
 const DRUP = ["Write a post", "for my bakery", "oh, it's called Golden Crust", "keep it short", "make it funny"];
 const bubs = (lijst, id) => lijst.map(([w, t], i) => `<div class="bub ${w}" id="${id}_${i}">${t}</div>`).join("");
 const KOPJE = `<div class="kopje"><span>ChatGPT</span><span style="color:#FFC93C">1 TASK · 5 MESSAGES</span></div>`;
@@ -101,21 +101,23 @@ const SCENE = {
        ["ik", "oh, it's called Golden Crust"], ["ai", `Sure! 🥖 Come by ${SUNRISE("sb6")} today!`]], "c6")}</div><div class="badge slecht" id="bg6">✕ Stuck on its first guess</div>`],
   s7: ["So give it everything in |one message.|", 0, `<div class="chat">${bubs([["ik", "Write a short, funny post for my bakery, Golden Crust."], ["ai", "Golden Crust: we knead you. 🥐 Fresh every morning."]], "c7")}</div>
        <div class="badge goed" id="bg7">✓ Right name. Short. Funny.</div>`],
-  s8: ["Already |stuck?|", 0, `<div class="chat" style="opacity:.55">${bubs([["ik", "no, Golden Crust!"], ["ai", `${SUNRISE("s8f")} it is! 🥖`], ["ik", "GOLDEN. CRUST."]], "c8")}</div>
-       <div class="newchat" id="nc8">+ New chat</div>`],
-  s9: ["Start a |new chat.|", 0, `<div class="chat" id="ch9" style="height:420px;display:grid;place-items:center"><div style="font:700 44px Inter;color:#8FA3C2">What can I help with?<span class="cursor" id="cu9"></span></div></div>
-       <div class="badge goed" id="bg9">✓ Clean slate. Everything in one go.</div>`],
+  // 8 (30-11, Oussama: ging te snel): één doorlopende scène. De vastgelopen chat wordt ter plekke leeg na de tik op
+  // "+ New chat"; alleen de kop wisselt van "Already stuck?" naar "Start a new chat." (tweede kop = SPRAAK s9)
+  s8: ["Already |stuck?|", 0, `<div class="chat" id="ch8" style="height:420px;position:relative"><div id="oud8" style="opacity:.55">${bubs([["ik", "no, Golden Crust!"], ["ai", `${SUNRISE("s8f")} it is! 🥖`], ["ik", "GOLDEN. CRUST."]], "c8")}</div>
+       <div id="nieuw8" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0"><div style="font:700 44px Inter;color:#8FA3C2">What can I help with?<span class="cursor" id="cu9"></span></div></div></div>
+       <div style="position:relative;width:780px;height:90px;display:flex;justify-content:center"><div class="newchat" id="nc8" style="position:absolute;top:0">+ New chat</div>
+       <div class="badge goed" id="bg9" style="position:absolute;top:8px;white-space:nowrap">✓ Clean slate. Everything in one go.</div></div>`],
   s10: ["Follow now, or you might never see this |again.|", 0, PROFIEL],
 };
 $("scenes").innerHTML = Object.entries(SCENE).map(([id, [kop, groot, inhoud]]) =>
-  `<div class="sc" id="${id}"><div class="kop${groot ? " groot" : ""}" data-k="${kop}"${id === "s4" ? ' style="font-size:66px"' : ""}></div><div class="blok">${inhoud}</div>${id === "s8" || id === "s10" ? `<div class="hand" id="h_${id}">👆</div>` : ""}</div>`).join("");
+  `<div class="sc" id="${id}"><div class="kop${groot ? " groot" : ""}" data-k="${kop}"${id === "s4" ? ' style="font-size:66px"' : ""}></div>${id === "s8" ? '<div class="kop" id="kop9" data-s="s9" data-k="Start a |new chat.|"></div>' : ""}<div class="blok">${inhoud}</div>${id === "s8" || id === "s10" ? `<div class="hand" id="h_${id}">👆</div>` : ""}</div>`).join("");
 // Sunrise Bakery in s8 staat er al rood (de AI zit nog vast)
 $("s8f").style.cssText = "background:rgba(229,50,45,.25);color:#FF6B63";
 
 // kop: woorden met |...| = gemarkeerd; elk woord plopt op zijn spreekmoment binnen het blok
 const KOP = {};
 document.querySelectorAll(".kop").forEach((el) => {
-  const id = el.closest(".sc").id, delen = el.dataset.k.split(/(\|[^|]+\|)/).filter(Boolean);
+  const id = el.dataset.s || el.closest(".sc").id, delen = el.dataset.k.split(/(\|[^|]+\|)/).filter(Boolean);
   const woorden = [];
   delen.forEach((d) => { if (d.startsWith("|")) woorden.push({ w: d.slice(1, -1), b: 1 }); else d.trim().split(/\s+/).filter(Boolean).forEach((w) => woorden.push(w === "~" ? { br: 1 } : { w, b: 0 })); });
   el.innerHTML = woorden.map((x) => x.br ? "<br>" : `<span class="w">${x.b ? `<b${x.w.includes("39%") ? ' class="rood"' : ""}>${x.w}</b>` : x.w}</span>`).join(" ");
@@ -129,7 +131,7 @@ function scene(id, t) {
   // snelle cut met een klein zoompje, daarna kruipt de camera langzaam naar voren
   const p = uit(k(t, a, 0.22));
   el.style.transform = `scale(${(1.06 - 0.06 * p) * (1 + 0.025 * k(t, a, Math.min(e, 22) - a))})`;
-  (KOP[id] || []).forEach(([w, ta]) => pop(w, t, Math.max(a, ta), 0.6, 0.22));
+  (KOP[id] || []).concat(id === "s8" ? KOP.s9 : []).forEach(([w, ta]) => pop(w, t, Math.max(a, ta), 0.6, 0.22));
   return aan;
 }
 
@@ -204,27 +206,31 @@ function zet(t) {
 
   // 8: vastgelopen chat, hand tikt op "+ New chat"
   [0, 1, 2].forEach((i) => { $(`c8_${i}`).style.opacity = 1; });
-  pop($("nc8"), t, 17.1, 0.6, 0.25);
-  const druk8 = t >= 17.68 && t < 17.85; $("nc8").style.transform = `scale(${t < 17.1 ? 0.6 : druk8 ? 0.93 : 0.6 + 0.4 * veer(k(t, 17.1, 0.25))})`;
-  const h8 = $("h_s8"), p8 = uit(k(t, 17.2, 0.4));
-  h8.style.opacity = t >= 17.2 ? 1 : 0;
+  const druk8 = t >= 17.72 && t < 17.9, knopWeg = uit(k(t, 17.95, 0.2));
+  $("nc8").style.opacity = t >= 17.1 ? 1 - knopWeg : 0;
+  $("nc8").style.transform = `scale(${t < 17.1 ? 0.6 : druk8 ? 0.93 : (0.6 + 0.4 * veer(k(t, 17.1, 0.25))) * (1 - 0.15 * knopWeg)})`;
+  const h8 = $("h_s8"), p8 = uit(k(t, 17.2, 0.4)), terug8 = uit(k(t, 17.95, 0.35));
+  h8.style.opacity = t >= 17.2 ? 1 - terug8 : 0;
   const [x8, y8] = DOEL.s8;  // vingertop (±30 px van links) op de knop, iets rechts van het midden
-  h8.style.left = `${x8 + 60 + 120 * (1 - p8)}px`; h8.style.top = `${y8 - 10 + 380 * (1 - p8) + (druk8 ? 12 : 0)}px`;
-
-  // 9: lege nieuwe chat, knipperende cursor, groen vinkje
-  const p9 = uit(k(t, 17.9, 0.3)); $("ch9").style.opacity = p9; $("ch9").style.transform = `scale(${0.92 + 0.08 * p9})`;
+  h8.style.left = `${x8 + 60 + 120 * (1 - p8) + 80 * terug8}px`; h8.style.top = `${y8 - 10 + 380 * (1 - p8) + (druk8 ? 12 : 0) + 260 * terug8}px`;
+  // na de tik: oude berichten schuiven weg, dezelfde chat wordt leeg, kop wisselt, groen vinkje op de plek van de knop
+  const leeg = uit(k(t, 17.85, 0.3));
+  $("oud8").style.opacity = 0.55 * (1 - leeg); $("oud8").style.transform = `translateY(${-60 * leeg}px)`;
+  $("nieuw8").style.opacity = uit(k(t, 18.05, 0.3));
   $("cu9").style.opacity = Math.floor(t * 2.5) % 2 ? 0.15 : 1;
-  pop($("bg9"), t, 18.35, 0.5, 0.3);
+  const wissel = k(t, 18.1, 0.12);
+  $("s8").querySelector(".kop").style.opacity = 1 - wissel; $("kop9").style.opacity = wissel;
+  pop($("bg9"), t, 18.65, 0.5, 0.3);
 
   // 10: profielkaart, hand tikt op Follow aan het eind van "again", knop springt om, ping-ring
-  const pp = veer(k(t, 19.1, 0.4)); $("pr10").style.transform = `translateY(${(1 - pp) * 120}px) scale(${0.9 + 0.1 * pp})`;
-  const volg = t >= 21.2, druk = t >= 21.05 && t < 21.25;
+  const pp = veer(k(t, 19.4, 0.4)); $("pr10").style.transform = `translateY(${(1 - pp) * 120}px) scale(${0.9 + 0.1 * pp})`;
+  const volg = t >= 21.5, druk = t >= 21.35 && t < 21.55;
   $("kn10").style.transform = `scale(${druk ? 0.93 : 1})`;
   $("kn10").style.background = volg ? "#26304f" : "#2b6cff";
   $("kt10").textContent = volg ? "Following ✓" : "Follow";
-  $("ri10").style.opacity = volg ? 1 - k(t, 21.2, 0.6) : 0; $("ri10").style.transform = `scale(${1 + 0.25 * k(t, 21.2, 0.6)})`;
-  const h = $("h_s10"), ph = uit(k(t, 20.4, 0.55)), terug = uit(k(t, 21.3, 0.35));
-  h.style.opacity = t >= 20.4 ? 1 - terug : 0;
+  $("ri10").style.opacity = volg ? 1 - k(t, 21.5, 0.6) : 0; $("ri10").style.transform = `scale(${1 + 0.25 * k(t, 21.5, 0.6)})`;
+  const h = $("h_s10"), ph = uit(k(t, 20.7, 0.55)), terug = uit(k(t, 21.6, 0.35));
+  h.style.opacity = t >= 20.7 ? 1 - terug : 0;
   const [x10, y10] = DOEL.s10;
   h.style.left = `${x10 + 110 + 120 * (1 - ph) + 80 * terug}px`; h.style.top = `${y10 - 10 + 440 * (1 - ph) + (druk ? 12 : 0) + 260 * terug}px`;
 }
