@@ -54,11 +54,13 @@ WEEKSTROOK_VOORRANG = ["content_maand", "instagram_klaarzetten", "ga4", "linkedi
 
 # LinkedIn-content die automatisch live gaat (ingepland in LinkedIn's planner).
 # Zie outputs/linkedin-content-serie.md voor de pijlers.
+# Nieuw ritme vanaf 8-12-2026 (besluit Oussama 30-11): LinkedIn in het Nederlands,
+# terug naar 2x/week, doelgroep accountants/administratiekantoren/hypotheekadviseurs.
+# De oude 4 Engelse pijlers (Automation Simplified/The Other Shift/Myth Check/The
+# Fork) zijn gestopt, niet verwijderd uit de content-serie (kan later terugkomen).
 LINKEDIN_WEKELIJKS = [
-    {"dag": 1, "tijd": "10:30", "pijler": "Automation Simplified"},
-    {"dag": 2, "tijd": "11:00", "pijler": "The Other Shift"},
-    {"dag": 3, "tijd": "10:30", "pijler": "Automation Simplified"},
-    {"dag": 0, "tijd": "09:30", "pijler": "Myth Check"},
+    {"dag": 1, "tijd": "10:30", "pijler": "Kantoreninzicht"},   # dinsdag, Post 1: uit de belgesprekken
+    {"dag": 2, "tijd": "11:00", "pijler": "Persoonlijk"},        # woensdag, Post 2: persoonlijk/vertaald
 ]
 
 # Instagram: standaard aantal ingeplande posts per dag (per dag aan te passen in de cockpit).
@@ -68,7 +70,7 @@ INSTAGRAM_STANDAARD_AANTAL = 1
 INSTAGRAM_POSTDAGEN = {0, 1, 2, 3, 4}
 
 # Korte pijlernamen voor de contenttegel.
-PIJLER_KORT = {"Automation Simplified": "Automation", "The Other Shift": "Other Shift", "Myth Check": "Myth Check", "The Fork": "The Fork"}
+PIJLER_KORT = {"Automation Simplified": "Automation", "The Other Shift": "Other Shift", "Myth Check": "Myth Check", "The Fork": "The Fork", "Kantoreninzicht": "Kantoreninzicht", "Persoonlijk": "Persoonlijk"}
 
 # The Fork: 2x per maand op woensdag 16:00, vaste datums (JJJJ-MM-DD). Aanvullen bij het klaarzetten van een nieuwe maand.
 LINKEDIN_LOS = [

@@ -1,11 +1,108 @@
 # LinkedIn Content Strategie — Insightance
 
-> Platform: LinkedIn, in het **Engels** (groter bereik dan alleen NL/BE).
-> Doel: bekendheid opbouwen bij warme leads, richting eerste betalende klant.
-> Ritme: dinsdag + donderdag 10:30 = Pijler 1 (kennisserie). Woensdag 11:00 wekelijks = Pijler 2 ("The Other Shift"). Maandag 9:30 wekelijks = Pijler 4 ("Myth Check", verplaatst vanaf zaterdag op 15-11-2026, zie onder). Pijler 3 ("The Fork") is gestopt op 29-11-2026, zie die sectie.
+> **Vanaf 8-12-2026 (besluit Oussama 30-11): LinkedIn in het Nederlands, 2x per week.**
+> Dinsdag 10:30 = Post 1, een inzicht uit de onderzoeksgesprekken (accountants/administratiekantoren, vanaf eind nov ook hypotheekadviseurs). Woensdag 11:00 = Post 2, persoonlijk of een eerder Engelse post natuurlijk vertaald (nooit woord voor woord).
+> Reden: Engelse posts, 3-4x/week, leverden weinig weergaven/likes/gesprekken op. De doelgroep is Nederlandse ondernemers, Engels voelt voor hen al snel "ver van mijn bed". LinkedIn is geen leadbron maar het visitekaartje: vertrouwen opbouwen zodra iemand na een belletje gaat opzoeken wie Oussama is.
+> De oude vier Engelse pijlers (zie onder, vanaf "Archief") zijn gestopt per 30-11-2026, niet verwijderd. Nog wel ingepland en blijft staan: alles t/m de week van 1-3 dec (zie Archief voor de laatste live posts).
+> Instagram (@insightance.ai) blijft gewoon Engels, dat is een andere doelgroep (internationale webshops) en verandert niet mee.
 > Focus: bredere MKB (niet webshops — dat loopt via Instagram outreach).
 
 ---
+
+## Nieuw: Nederlandse opzet (vanaf 8-12-2026)
+
+**Post 1 — dinsdag 10:30, onderzoeksinzicht.** Eén inzicht uit de belgesprekken met accountants-/administratiekantoren (en binnenkort hypotheekadviseurs), zie `outputs/accountants-inzichten.md`. Nooit kantoornamen noemen. Zelfde vaste regels als altijd: sterke zelfstandige eerste zin, geen gedachtestreepjes, niet AI-achtig (writing-style skill), feiten moeten kloppen, alleen een witregel tussen de hoofdonderdelen (opening/lopende alinea/afsluiter).
+
+**Post 2 — woensdag 11:00, persoonlijk of vertaald.** Een eigen persoonlijke post, of een eerder Engelse post (Myth Check of The Other Shift) die natuurlijk in het Nederlands is herschreven, niet woord voor woord. Automation Simplified wordt hiervoor niet gebruikt (te instructief/Engelstalig van opzet, past niet bij dit format).
+
+**Hashtags:** `#Accountancy #Automatisering #MKB` (voorlopige keuze, geen vaste serienaam meer zoals bij de oude pijlers).
+
+**Eerste 4 weken, klaar om in te plannen (gemaakt 30-11-2026):**
+
+Dinsdag 8 dec — Post 1:
+```
+Een kantoor had allang herinneringen ingesteld, en klanten leverden tóch pas op de valreep aan.
+
+Niet omdat de herinnering niet aankwam, maar omdat niemand overzicht had wat er per klant nog precies ontbrak. Tien herinneringen kunnen verstuurd worden, en toch gebeurt er niets, tot iemand alsnog gaat bellen. Het probleem zit niet in het aantal keer vragen, het zit in het ontbrekende overzicht waar je op moet wachten.
+
+Weet jij op dit moment, zonder te zoeken, welke klant nog wat moet aanleveren?
+
+#Accountancy #Automatisering #MKB
+```
+
+Woensdag 9 dec — Post 2 (vertaald uit The Other Shift week 14):
+```
+Een klant vraagt of ik zijn bericht wel heb gezien, vier uur nadat hij het stuurde.
+Jazeker. Het ligt daar gewoon naast de andere elf.
+
+#Accountancy #Automatisering #MKB
+```
+
+Dinsdag 15 dec — Post 1:
+```
+Een medewerker van een kantoor vertelde dat klanten zenuwachtig worden van een mail, maar binnen een paar minuten reageren op een WhatsAppje.
+
+Dezelfde vraag, maar via een ander kanaal gesteld, en opeens komt er wel antwoord. Niet omdat klanten onwillig zijn, maar omdat mail voor hen iets officieels is geworden, iets waar ze eerst even voor moeten gaan zitten. Een systeem dat meeloopt in het kanaal waar iemand toch al op reageert, haalt daardoor sneller een antwoord op dan een kanaal dat op papier het meest logisch lijkt.
+
+Via welk kanaal reageren jouw klanten eigenlijk het snelst, en stuur je daar ook het vaakst iets naartoe?
+
+#Accountancy #Automatisering #MKB
+```
+
+Woensdag 16 dec — Post 2 (vertaald uit The Other Shift week 15, persoonlijk):
+```
+De jaarcijfers doornemen op een laptop die balanceert op een tafeltje in de pauzeruimte van het ziekenhuis.
+Niemand vertelt je van tevoren dat een eigen bedrijf vooral gebeurt in kwartiertjes tussendoor.
+
+#Accountancy #Automatisering #MKB
+```
+
+Dinsdag 22 dec — Post 1:
+```
+Eén kantoor zag automatisering juist als bedreiging voor wat hem onderscheidt: het persoonlijke contact met zijn klanten.
+
+Een logische angst, en precies verkeerd om. Het najagen van stukken kost nu de tijd die eigenlijk naar dat persoonlijke contact zou moeten gaan. Automatiseer het navragen, en er blijft juist meer ruimte over voor het gesprek waar een klant een boekhouder eigenlijk voor zoekt, niet minder.
+
+Wat zou jij met een paar uur per week doen die nu opgaan aan achter mensen aanbellen?
+
+#Accountancy #Automatisering #MKB
+```
+
+Woensdag 23 dec — Post 2 (vertaald uit The Other Shift week 16):
+```
+Proberen te onthouden welke facturen van oktober nou eigenlijk betaald zijn.
+Het jaareindoverzicht denkt daar zelf ook iets van.
+
+#Accountancy #Automatisering #MKB
+```
+
+Dinsdag 29 dec — Post 1:
+```
+Bijna elk kantoor dat ik sprak wist dat het slimmer kon, en had er zelf nooit tijd voor gehad.
+
+De wil is er, de kennis vaak ook, alleen de uren ontbreken om het ook daadwerkelijk in te richten. Dat is precies waar een extra tool niet bij helpt, want een nieuw systeem moet ook weer iemand opzetten en onderhouden. Iemand anders die het voor je bouwt en overdraagt, lost dat probleem wél op.
+
+Als tijd niet het probleem was, wat zou je dan allang hebben opgelost?
+
+#Accountancy #Automatisering #MKB
+```
+
+Woensdag 30 dec — Post 2 (vertaald uit Myth Check week 14):
+```
+"Mijn administratie is nu te rommelig om iets te automatiseren."
+
+Een rommelige administratie voelt als een reden om te wachten, maar is meestal juist de reden om te beginnen. Een kleine automatisering heeft vaak veel minder nodig dan een complete opschoning, vaak maar dat ene gegeven dat hij daadwerkelijk gebruikt. Een herinnering versturen heeft bijvoorbeeld niet meer nodig dan een naam, een datum en een manier om iemand te bereiken, geen perfect uitgezocht systeem erachter.
+
+Denk je dat jouw situatie te rommelig is om mee te werken? Stuur me gewoon wat je hebt, dan zeg ik je eerlijk wat ervan kan.
+
+#Accountancy #Automatisering #MKB
+```
+
+**Archiefkeuze voor de rest van de al eerder klaargezette Engelse content (bewaard, niet gebruikt):** Myth Check week 11/12/13/15/16/17/18 en The Other Shift week 17/19/20/21 blijven ongebruikt in het Engelse archief hieronder staan voor eventueel later. Automation Simplified episode 23 t/m 37 wordt niet meer vertaald (zie boven, past niet bij Post 2).
+
+---
+
+## Archief — de vier Engelse pijlers (gestopt 30-11-2026, bewaard voor eventueel later)
 
 ## Gouden regel: de eerste zin moet raak zijn
 
