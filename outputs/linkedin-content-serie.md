@@ -13,11 +13,11 @@
 
 **Post 1 — dinsdag 10:30, onderzoeksinzicht.** Eén inzicht uit de belgesprekken met accountants-/administratiekantoren (en binnenkort hypotheekadviseurs), zie `outputs/accountants-inzichten.md`. Nooit kantoornamen noemen. Zelfde vaste regels als altijd: sterke zelfstandige eerste zin, geen gedachtestreepjes, niet AI-achtig (writing-style skill), feiten moeten kloppen, alleen een witregel tussen de hoofdonderdelen (opening/lopende alinea/afsluiter).
 
-**Post 2 — woensdag 11:00, persoonlijk of vertaald.** Een eigen persoonlijke post, of een eerder Engelse post (Myth Check of The Other Shift) die natuurlijk in het Nederlands is herschreven, niet woord voor woord. Automation Simplified wordt hiervoor niet gebruikt (te instructief/Engelstalig van opzet, past niet bij dit format).
+**Post 2 — woensdag 11:00, persoonlijk of vertaald.** Een eigen persoonlijke post, of een eerder Engelse post (Myth Check of The Other Shift) die als eigen idee herschreven wordt, nooit een vertaling van de grap/structuur (correctie Oussama 30-11: de eerste poging voelde "raar" als letterlijke vertaling — nieuwe eigen hoek, wel informatief, mag een andere invalshoek zijn dan het origineel). Automation Simplified wordt hiervoor niet gebruikt (te instructief/Engelstalig van opzet, past niet bij dit format).
 
-**Hashtags:** `#Accountancy #Automatisering #MKB` (voorlopige keuze, geen vaste serienaam meer zoals bij de oude pijlers).
+**Geen vaste hashtags (correctie Oussama 30-11):** niet steeds dezelfde `#Accountancy #Automatisering #MKB` herhalen, dat voelt generiek. Hashtags werken op LinkedIn toch al minder dan op Instagram. Alleen een hashtag toevoegen als er een echt passende, specifieke is, anders gewoon weglaten.
 
-**Eerste 4 weken, klaar om in te plannen (gemaakt 30-11-2026):**
+**Eerste 4 weken + 1 losse bonus, klaar om in te plannen (gemaakt + herzien 30-11-2026):**
 
 Dinsdag 8 dec — Post 1:
 ```
@@ -26,16 +26,15 @@ Een kantoor had allang herinneringen ingesteld, en klanten leverden tóch pas op
 Niet omdat de herinnering niet aankwam, maar omdat niemand overzicht had wat er per klant nog precies ontbrak. Tien herinneringen kunnen verstuurd worden, en toch gebeurt er niets, tot iemand alsnog gaat bellen. Het probleem zit niet in het aantal keer vragen, het zit in het ontbrekende overzicht waar je op moet wachten.
 
 Weet jij op dit moment, zonder te zoeken, welke klant nog wat moet aanleveren?
-
-#Accountancy #Automatisering #MKB
 ```
 
-Woensdag 9 dec — Post 2 (vertaald uit The Other Shift week 14):
+Woensdag 9 dec — Post 2 (herzien, eigen hoek i.p.v. vertaling):
 ```
-Een klant vraagt of ik zijn bericht wel heb gezien, vier uur nadat hij het stuurde.
-Jazeker. Het ligt daar gewoon naast de andere elf.
+Een boekhouder zei me laatst recht in mijn gezicht: "dat is dan zeker de verkooptruc."
 
-#Accountancy #Automatisering #MKB
+Hij had gelijk om wantrouwend te zijn, bijna elk telefoontje begint zo. Maar zodra duidelijk wordt dat ik niets verkoop en gewoon wil weten wat er echt speelt, gaat het gesprek opeens ergens anders over. Binnen een paar minuten vertelde hij precies waar hij tegenaan loopt, zonder dat ik er meer dan drie vragen voor nodig had.
+
+Soms is gewoon eerlijk vragen het beste verkoopgesprek dat er niet is.
 ```
 
 Dinsdag 15 dec — Post 1:
@@ -45,35 +44,33 @@ Een medewerker van een kantoor vertelde dat klanten zenuwachtig worden van een m
 Dezelfde vraag, maar via een ander kanaal gesteld, en opeens komt er wel antwoord. Niet omdat klanten onwillig zijn, maar omdat mail voor hen iets officieels is geworden, iets waar ze eerst even voor moeten gaan zitten. Een systeem dat meeloopt in het kanaal waar iemand toch al op reageert, haalt daardoor sneller een antwoord op dan een kanaal dat op papier het meest logisch lijkt.
 
 Via welk kanaal reageren jouw klanten eigenlijk het snelst, en stuur je daar ook het vaakst iets naartoe?
-
-#Accountancy #Automatisering #MKB
 ```
 
-Woensdag 16 dec — Post 2 (vertaald uit The Other Shift week 15, persoonlijk):
+Woensdag 16 dec — Post 2 (herzien, eigen hoek i.p.v. vertaling):
 ```
-De jaarcijfers doornemen op een laptop die balanceert op een tafeltje in de pauzeruimte van het ziekenhuis.
-Niemand vertelt je van tevoren dat een eigen bedrijf vooral gebeurt in kwartiertjes tussendoor.
+Twee van de kantoren die ik belde werken al met AI, zonder dat ik er ooit naar had gevraagd.
 
-#Accountancy #Automatisering #MKB
+Het ene kantoor laat facturen automatisch inlezen, het andere heeft eigen AI-agents laten bouwen met hulp van IT'ers. Geen van beide noemde zichzelf vooruitstrevend, het voelde gewoon als een logische volgende stap. De markt beweegt sneller dan ik had verwacht, en wie nu nog alles met de hand doet, vergelijkt zich straks met kantoren die allang iets anders doen.
+
+Werkt jouw kantoor hier al mee, of sta je nog aan de zijlijn te kijken?
 ```
 
-Dinsdag 22 dec — Post 1:
+Dinsdag 22 dec — Post 1 (opening aangescherpt met een echt citaat):
 ```
-Eén kantoor zag automatisering juist als bedreiging voor wat hem onderscheidt: het persoonlijke contact met zijn klanten.
+Een boekhouder zei het hardop: "als iemand alles zelf kan doen, heeft hij mij niet per se nodig."
 
-Een logische angst, en precies verkeerd om. Het najagen van stukken kost nu de tijd die eigenlijk naar dat persoonlijke contact zou moeten gaan. Automatiseer het navragen, en er blijft juist meer ruimte over voor het gesprek waar een klant een boekhouder eigenlijk voor zoekt, niet minder.
+Een logische angst, en precies verkeerd om. Het najagen van stukken kost nu de tijd die eigenlijk naar het persoonlijke contact zou moeten gaan waar hij het over had. Automatiseer het navragen, en er blijft juist meer ruimte over voor het gesprek waar een klant een boekhouder eigenlijk voor zoekt, niet minder.
 
 Wat zou jij met een paar uur per week doen die nu opgaan aan achter mensen aanbellen?
-
-#Accountancy #Automatisering #MKB
 ```
 
-Woensdag 23 dec — Post 2 (vertaald uit The Other Shift week 16):
+Woensdag 23 dec — Post 2 (herzien, eigen hoek i.p.v. vertaling):
 ```
-Proberen te onthouden welke facturen van oktober nou eigenlijk betaald zijn.
-Het jaareindoverzicht denkt daar zelf ook iets van.
+Bel je de receptie en vraag je zomaar naar de eigenaar, dan krijg je bijna altijd nee te horen.
 
-#Accountancy #Automatisering #MKB
+Vraag je naar iemand bij naam en vraag je om twee minuten, dan verandert het gesprek volledig. Het klinkt als een kleinigheid, maar het verschil tussen "mag ik de eigenaar spreken" en "zou ik heel even met [naam] mogen schakelen" bepaalt vaak of een telefoontje er überhaupt doorkomt. Precies hetzelfde patroon zie ik terug bij e-mails: een algemene vraag wordt genegeerd, een specifieke met een naam erbij krijgt antwoord.
+
+Hoeveel van je eigen berichten zijn eigenlijk te algemeen om serieus genomen te worden?
 ```
 
 Dinsdag 29 dec — Post 1:
@@ -83,22 +80,27 @@ Bijna elk kantoor dat ik sprak wist dat het slimmer kon, en had er zelf nooit ti
 De wil is er, de kennis vaak ook, alleen de uren ontbreken om het ook daadwerkelijk in te richten. Dat is precies waar een extra tool niet bij helpt, want een nieuw systeem moet ook weer iemand opzetten en onderhouden. Iemand anders die het voor je bouwt en overdraagt, lost dat probleem wél op.
 
 Als tijd niet het probleem was, wat zou je dan allang hebben opgelost?
-
-#Accountancy #Automatisering #MKB
 ```
 
-Woensdag 30 dec — Post 2 (vertaald uit Myth Check week 14):
+Woensdag 30 dec — Post 2 (herzien, eigen hoek i.p.v. vertaling, jaarafsluiter):
 ```
-"Mijn administratie is nu te rommelig om iets te automatiseren."
+Twintig gesprekken verder weet ik één ding heel zeker: bijna niemand belde terug omdat ik iets goed verkocht had.
 
-Een rommelige administratie voelt als een reden om te wachten, maar is meestal juist de reden om te beginnen. Een kleine automatisering heeft vaak veel minder nodig dan een complete opschoning, vaak maar dat ene gegeven dat hij daadwerkelijk gebruikt. Een herinnering versturen heeft bijvoorbeeld niet meer nodig dan een naam, een datum en een manier om iemand te bereiken, geen perfect uitgezocht systeem erachter.
+Ze belden terug omdat ik gewoon luisterde, niet doorverkocht na een nee, en deed wat ik beloofde. Een paar kantoren zeiden het ronduit: ze hangen normaal op bij een verkoopgesprek, maar bleven nu toch aan de lijn. Dat is het hele recept geweest dit jaar, niet knalharder verkopen, maar gewoon oprecht nieuwsgierig zijn naar wat er echt speelt.
 
-Denk je dat jouw situatie te rommelig is om mee te werken? Stuur me gewoon wat je hebt, dan zeg ik je eerlijk wat ervan kan.
-
-#Accountancy #Automatisering #MKB
+Wat heb jij dit jaar geleerd dat niks met harder werken te maken had?
 ```
 
-**Archiefkeuze voor de rest van de al eerder klaargezette Engelse content (bewaard, niet gebruikt):** Myth Check week 11/12/13/15/16/17/18 en The Other Shift week 17/19/20/21 blijven ongebruikt in het Engelse archief hieronder staan voor eventueel later. Automation Simplified episode 23 t/m 37 wordt niet meer vertaald (zie boven, past niet bij Post 2).
+Losse bonus, nog geen datum (ander onderwerp, nog niet gebruikt in de belinzichten):
+```
+Een boekhouder zei het terloops: "als je daar vijftig facturen van hebt, ben je best lang bezig."
+
+Het ging over bankmutaties die niet automatisch matchen met facturen, een betalingskorting hier, een deelbetaling daar, en dan moet iemand het met de hand uitzoeken. Bij dit kantoor kost dat alleen al zo'n twee uur per week, puur speurwerk tussen bedragen die bijna, maar niet helemaal, gelijk zijn.
+
+Hoeveel uur per week gaat er bij jou op aan bedragen die net niet matchen?
+```
+
+**Archiefkeuze voor de rest van de al eerder klaargezette Engelse content (bewaard, niet gebruikt):** Myth Check week 11/12/13/15/16/17/18 en The Other Shift week 17/19/20/21 blijven ongebruikt in het Engelse archief hieronder staan voor eventueel later. Automation Simplified episode 23 t/m 37 wordt niet meer vertaald (zie boven, past niet bij Post 2). De Nederlandse Post 2's hierboven zijn inmiddels eigen content geworden, niet meer gebonden aan welke Engelse post ze ooit inspireerde.
 
 ---
 
