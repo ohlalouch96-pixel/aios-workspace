@@ -15,7 +15,6 @@ ALLE_DAGEN = {0, 1, 2, 3, 4, 5, 6}
 CHATS = {
     "LinkedIn": "blauw",
     "Instagram": "paars",
-    "Webshops": "blauw",
     "Installatiebedrijven en makelaars": "oranje",
     "Accountants en administratiekantoren": "blauw",
     "Website": "paars",
@@ -29,18 +28,20 @@ CHATS = {
 # "overslaan": {"JJJJ-MM-DD", ...} = taak vervalt op die datums.
 # "toon_altijd": True = staat elke dag in de kaart; op dagen buiten "dagen" grijs, niet aan te vinken en telt niet mee.
 # "agenda": kortere titel voor de Agenda-tegel.
+# "optioneel": True = telt alleen mee in de voortgang (tegel, cirkel, weekstrook) als hij is afgevinkt.
 TAKEN = [
     # linkedin_verversen/connecties/followups gepauzeerd 23-11: outreach (connectieverzoeken +
     # berichten opvolgen) staat op een lager pitje, weinig reacties, focus nu op de accountants-
     # /administratiekantoren-coldcaller. LinkedIn-posten (linkedin_check + LINKEDIN_WEKELIJKS)
     # loopt gewoon door. Terugzetten zodra outreach weer wordt opgepakt.
     {"id": "linkedin_check", "titel": "Posts evalueren", "chat": "LinkedIn", "ritme": "Donderdag", "dagen": {3}, "kort": "LinkedIn-check", "agenda": "LinkedIn-posts evalueren"},
-    {"id": "webshop_followups", "titel": "Follow-ups versturen", "chat": "Webshops", "ritme": "Dagelijks", "dagen": ALLE_DAGEN},
+    # webshop_followups verwijderd 30-11: webshops afgebouwd, geen follow-ups meer.
     {"id": "instagram_post", "titel": "Post plaatsen / plannen", "chat": "Instagram", "ritme": "Dagelijks", "dagen": ALLE_DAGEN},
     {"id": "instagram_kwartier", "titel": "Kwartiertje reageren", "chat": "Instagram", "ritme": "Dagelijks", "dagen": ALLE_DAGEN},
     # ondernemers_followups verwijderd 24-11: geen follow-ups meer naar installatiebedrijven/makelaars.
-    {"id": "belronde", "titel": "Belronde", "chat": "Installatiebedrijven en makelaars", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "kort": "Belronde", "toon_altijd": True},
-    {"id": "accountants_belronde", "titel": "Belronde", "chat": "Accountants en administratiekantoren", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "toon_altijd": True},
+    # Belrondes optioneel sinds 30-11: tellen alleen mee in de voortgang als ze afgevinkt zijn.
+    {"id": "belronde", "titel": "Belronde", "chat": "Installatiebedrijven en makelaars", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "kort": "Belronde", "toon_altijd": True, "optioneel": True},
+    {"id": "accountants_belronde", "titel": "Belronde", "chat": "Accountants en administratiekantoren", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "toon_altijd": True, "optioneel": True},
     {"id": "ga4", "titel": "Websitecijfers (GA4)", "chat": "Website", "ritme": "Maandag", "dagen": {0}, "kort": "Websitecijfers", "agenda": "Websitecijfers (GA4)"},
     {"id": "instagram_klaarzetten", "titel": "Instagram-content volgende week inplannen", "chat": "Instagram-content", "ritme": "Zaterdag", "dagen": {5}, "kort": "Instagram inplannen", "vanaf": "2026-11-21", "agenda": "Instagram-content volgende week inplannen"},
     {"id": "content_maand", "titel": "Content volgende maand klaarzetten (LinkedIn + Telegram)", "chat": "Content", "ritme": "Laatste zaterdag", "dagen": "laatste_zaterdag", "kort": "Content klaarzetten", "agenda": "LinkedIn-content volgende maand klaarzetten",

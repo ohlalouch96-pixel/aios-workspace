@@ -139,9 +139,12 @@ def taken_van_vandaag(conn, vandaag):
             while not valt_op(t, d):
                 d += timedelta(days=1)
             label = f"weer op {DAGEN_KORT[d.weekday()]}"
+        klaar = t["id"] in vinkjes and not uit
         per_chat.setdefault(t["chat"], []).append({
             "sleutel": t["id"], "titel": t["titel"], "ritme": label,
-            "klaar": t["id"] in vinkjes and not uit, "soort": "vast", "achterstand": False, "uit": uit,
+            "klaar": klaar, "soort": "vast", "achterstand": False, "uit": uit,
+            # telt = meetellen in de voortgang; optionele taken alleen als ze afgevinkt zijn (30-11).
+            "telt": not uit and (klaar or not t.get("optioneel")),
         })
     rijen = conn.execute("""
         SELECT * FROM dagcockpit_taken
@@ -157,7 +160,7 @@ def taken_van_vandaag(conn, vandaag):
         per_chat.setdefault("Algemeen", []).append({
             "sleutel": f"t{r['id']}", "id": r["id"], "titel": r["titel"],
             "ritme": f"Van {kort(d)}" if achter else "Vandaag",
-            "klaar": r["klaar_op"] is not None, "soort": "eenmalig", "achterstand": achter,
+            "klaar": r["klaar_op"] is not None, "soort": "eenmalig", "achterstand": achter, "telt": True,
         })
     return per_chat
 
@@ -176,8 +179,10 @@ def weekstrook(conn, vandaag):
                 label = hit["kort"]
                 break
         eenmalig = conn.execute("SELECT klaar_op FROM dagcockpit_taken WHERE datum=?", (iso,)).fetchall()
-        totaal = len(vast) + len(eenmalig)
-        klaar = conn.execute("SELECT COUNT(*) FROM dagcockpit_vinkjes WHERE datum=?", (iso,)).fetchone()[0]
+        gevinkt = {r["taak_id"] for r in conn.execute("SELECT taak_id FROM dagcockpit_vinkjes WHERE datum=?", (iso,))}
+        tellend = [t for t in vast if not t.get("optioneel") or t["id"] in gevinkt]
+        totaal = len(tellend) + len(eenmalig)
+        klaar = sum(1 for t in tellend if t["id"] in gevinkt)
         klaar += sum(1 for r in eenmalig if r["klaar_op"])
         dagen.append({
             "kop": f"{DAGEN_KORT[i].upper()} {d.day}", "label": label,
@@ -372,7 +377,7 @@ def index():
         vandaag = date.today()
     conn = _db()
     per_chat = taken_van_vandaag(conn, vandaag)
-    alle = [t for lst in per_chat.values() for t in lst if not t.get("uit")]
+    alle = [t for lst in per_chat.values() for t in lst if t.get("telt")]
     klaar = sum(1 for t in alle if t["klaar"])
     kaarten = [{"chat": c, "kleur": ritme.CHATS.get(c, "grijs"), "taken": per_chat[c]}
                for c in per_chat if per_chat[c] and c not in ("Content", "Algemeen", "Instagram-content")]
@@ -712,7 +717,7 @@ nav.menu{gap:8px;padding:14px 14px}.menu .link{min-height:28px}.menuknop{min-hei
         </div>
 {% endmacro %}
 {% macro takenkaart(k) %}
-      {% set actief = k.taken|rejectattr('uit')|list %}{% set af = actief|selectattr('klaar')|list|length %}
+      {% set actief = k.taken|selectattr('telt')|list %}{% set af = actief|selectattr('klaar')|list|length %}
       <section class="kaart nk">
         <div class="kaartkop"><h2>{{ icoon(k.chat) }}<span>{{ k.chat|replace('administratiekantoren', 'administratie&shy;kantoren')|replace('Installatiebedrijven', 'Installatie&shy;bedrijven')|safe }}</span></h2>
           {% if not (actief and af == actief|length) %}<span class="teller">{{ af }}/{{ actief|length }}</span>{% endif %}
