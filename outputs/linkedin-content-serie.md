@@ -11,6 +11,8 @@
 
 ## Nieuw: Nederlandse opzet (vanaf 8-12-2026)
 
+**Januari nog te doen (besluit Oussama 30-11):** posts met een nieuwjaars-hoek (automatiseren/opnieuw beginnen). Niet nu al bedenken, pas dichter bij de tijd oppakken. Het archief hieronder heeft al passend materiaal om vanuit te werken: Myth Check week 15-18 (plannen op orde/tool-risico/marketing-budget/rommelige administratie) en The Other Shift week 17-18 ("fix this in January"-briefje, 400 ongelezen berichten na de feestdagen), plus Automation Simplified episode 30-31 (resoluties vs. systemen, wat is het waard om te automatiseren). Zelfde regel als bij Post 2 in december: géén letterlijke vertaling, eigen pakkende hoek met een citaat/detail waar mogelijk.
+
 **Post 1 — dinsdag 10:30, onderzoeksinzicht.** Eén inzicht uit de belgesprekken met accountants-/administratiekantoren (en binnenkort hypotheekadviseurs), zie `outputs/accountants-inzichten.md`. Nooit kantoornamen noemen. Zelfde vaste regels als altijd: sterke zelfstandige eerste zin, geen gedachtestreepjes, niet AI-achtig (writing-style skill), feiten moeten kloppen, alleen een witregel tussen de hoofdonderdelen (opening/lopende alinea/afsluiter).
 
 **Post 2 — woensdag 11:00, persoonlijk of vertaald.** Een eigen persoonlijke post, of een eerder Engelse post (Myth Check of The Other Shift) die als eigen idee herschreven wordt, nooit een vertaling van de grap/structuur (correctie Oussama 30-11: de eerste poging voelde "raar" als letterlijke vertaling — nieuwe eigen hoek, wel informatief, mag een andere invalshoek zijn dan het origineel). Automation Simplified wordt hiervoor niet gebruikt (te instructief/Engelstalig van opzet, past niet bij dit format).
