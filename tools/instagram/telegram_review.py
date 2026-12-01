@@ -148,7 +148,7 @@ def stuur(bot, conn, post_id):
 
 
 PER_DAG = 2  # sinds 24-11 twee posts per werkdag (was 1 om 14:00): één beeldpost en één reel, nooit twee reels op een dag
-TIJD_BEELD, TIJD_REEL = "14:00", "19:00"  # 24-11: 14:00 = lunch VK + ochtend VS; 19:00 = avond NL/VK + lunch VS (11:00 mist de VS)
+TIJD_BEELD, TIJD_REEL = "11:30", "19:00"  # 01-12: beeldpost naar 11:30 (Oussama: 14:00 voelde te laat, nu ochtend al zichtbaar); 19:00 = avond NL/VK + lunch VS
 REELS = {"tekst_reel", "demo_reel", "stem_video"}
 DAGEN = ["ma", "di", "wo", "do", "vr", "za", "zo"]
 MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
@@ -221,7 +221,7 @@ def terugblik(conn, maandag):
 def weekplanning(conn, vandaag=None, bewaar=True):
     """Voorstel voor de komende week (ma t/m vr, PER_DAG posts per dag: beeldpost om TIJD_BEELD, reel om TIJD_REEL).
     Regels (Oussama 24-11), steeds tussen twee posts die direct na elkaar komen, ook over het weekend heen
-    (vrijdag 19:00 -> maandag 14:00) en met de vooraf vastgezette posts:
+    (vrijdag 19:00 -> maandag 11:30) en met de vooraf vastgezette posts:
       - nooit dezelfde kleur en nooit allebei blauwig;
       - nooit hetzelfde soort onderwerp (serie/soort) of dezelfde dienst;
       - nooit twee reels op één dag.
@@ -240,7 +240,7 @@ def weekplanning(conn, vandaag=None, bewaar=True):
     std_tijd = lambda r: vaste.get(r[0]) or (TIJD_REEL if is_reel(r) else TIJD_BEELD)  # noqa: E731
     over = [r for r in rijen if r[4] not in vol]  # door Oussama zelf op een volle dag gezet: blijft daar
     week = {d.isoformat() for d in dagen}
-    vast = [r for r in over if r[4] in week]  # vooraf op een dag van deze week gezet (bv. robotvideo di 1-12 14:00)
+    vast = [r for r in over if r[4] in week]  # vooraf op een dag van deze week gezet (bv. robotvideo di 1-12 11:30)
     later = max(week) if week else ""
     over = [r for r in over if r not in vast and not (r[4] and r[4] > later)]  # al op een latere week gezet: daar laten (25-11)
     random.shuffle(over)  # lekker door elkaar (24-11)
@@ -256,7 +256,7 @@ def weekplanning(conn, vandaag=None, bewaar=True):
             t = TIJD_BEELD if t == TIJD_REEL else TIJD_REEL
         bezet[(date.fromisoformat(r[4]), t)] = r
 
-    # de laatste post vóór deze week (meestal vrijdag 19:00): maandag 14:00 moet daar ook van verschillen
+    # de laatste post vóór deze week (meestal vrijdag 19:00): maandag 11:30 moet daar ook van verschillen
     vorige = conn.execute(f"SELECT {kol} FROM instagram_posts WHERE gepland_op < ? AND status != 'overgeslagen' "
                           "AND soort NOT IN ('advertentie', 'story', 'vondst') ORDER BY gepland_op DESC", (maandag.isoformat(),)).fetchall()
     vorige = max((r for r in vorige if r[4] == vorige[0][4]), key=std_tijd) if vorige else None
