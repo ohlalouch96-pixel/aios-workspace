@@ -151,6 +151,7 @@
 ## AVG: verwerkersovereenkomst regelen
 
 **Status:** Geparkeerd sinds 2026-10-04
+**Trigger om op te pakken:** zodra een klant ja zegt (besloten 06-12-2026), dan meteen regelen vóór de levering.
 **Waarom geparkeerd:** Kwam naar voren bij de privacyvraag in de FAQ van het website-redesign. Nu geen tijd, wel nodig.
 **Wat er moet gebeuren:**
 1. Sjabloon verwerkersovereenkomst maken (startpunt: gratis model van Nederland ICT). Hierin staan welke gegevens Insightance verwerkt, hoe ze beveiligd zijn en welke sub-verwerkers worden ingeschakeld (Hetzner, Anthropic/Claude, eventueel OpenAI).
@@ -190,7 +191,7 @@ Fase 1 af: agent maakt carrousels, kaarten, tekst-reels, demo-reels, actualiteit
 
 ---
 
-## Niche-idee: VvE-beheerders
+## Niche-idee VvE-beheer
 
 **Status:** Geparkeerd sinds 2026-11-24, geen trigger-datum
 **Waar komt het vandaan:** Een onderzoeksgesprek met een administratiekantoor (24-11) waarvan de eigenaar verder gaat in VvE-beheer.
