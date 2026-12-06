@@ -70,6 +70,15 @@
 
 ---
 
+## Website-metamorfose: "wow"-site
+
+**Status:** Geparkeerd (besloten 06-12-2026), oppakken eind december 2026 / begin januari 2027. Nu eerst de eerste betalende klant (demo's voor lauwe/warme leads).
+**Waarom nu niet:** weinig bezoek (GA4), een nieuwe site levert geen extra klikken of klant op; huidige site is goed genoeg.
+**Wens:** bezoeker moet bij openen denken "wow". Licht en duidelijk, kleuren grofweg zoals nu, maar veel minder tekst: compacter, beeld vertelt het verhaal.
+**Start:** Oussama stuurt screenshots van voorbeeldsites als richting. Daarna eerst voorbeeld/testpagina, docs/ pas na akkoord.
+
+---
+
 ## SEO-gesprek: Insightance beter vindbaar op Google
 
 **Status:** Gepland, na ~2 weken data in Search Console (vanaf ~28-11-2026)
