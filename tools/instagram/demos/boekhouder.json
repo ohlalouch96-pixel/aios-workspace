@@ -1,0 +1,172 @@
+{
+ "demo": "boekhouder",
+ "kleurenset": "zwart",
+ "hook": "Your accountant won't say it. You're the problem every December.",
+ "stappen": [
+  {
+   "doe": "wacht",
+   "s": 14.65
+  }
+ ],
+ "stem": ".tmp/instagram/boekhouder_stem.wav",
+ "muziek_mix": [
+  {
+   "bron": "hype-624631.mp3",
+   "van": 12.0,
+   "op": 0.0,
+   "tot": 15.8,
+   "doel": -36,
+   "fi": 0.3,
+   "fo": 0.8
+  }
+ ],
+ "geluid": [
+  {
+   "s": "swoosh",
+   "t": 1.1,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 2.85,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 5.65,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 7.2,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 8.15,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 10.0,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 11.35,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 12.95,
+   "klein": true
+  },
+  {
+   "s": "stempel",
+   "t": 1.6,
+   "vol": 0.8
+  },
+  {
+   "s": "tril",
+   "t": 2.95,
+   "vol": 0.5
+  },
+  {
+   "s": "tril",
+   "t": 3.25,
+   "vol": 0.5
+  },
+  {
+   "s": "klap",
+   "t": 3.8,
+   "vol": 0.6
+  },
+  {
+   "s": "plop",
+   "t": 5.9,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 6.12,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 6.34,
+   "vol": 0.35
+  },
+  {
+   "s": "plop",
+   "t": 6.56,
+   "vol": 0.35
+  },
+  {
+   "s": "plop",
+   "t": 6.78,
+   "vol": 0.3
+  },
+  {
+   "s": "klik",
+   "t": 7.75,
+   "vol": 0.9
+  },
+  {
+   "s": "check",
+   "t": 8.65,
+   "vol": 0.45
+  },
+  {
+   "s": "check",
+   "t": 9.2,
+   "vol": 0.45
+  },
+  {
+   "s": "chime",
+   "t": 9.6,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 10.05,
+   "vol": 0.35
+  },
+  {
+   "s": "check",
+   "t": 11.75,
+   "vol": 0.4
+  },
+  {
+   "s": "check",
+   "t": 11.95,
+   "vol": 0.4
+  },
+  {
+   "s": "stempel",
+   "t": 12.4,
+   "vol": 0.7
+  },
+  {
+   "s": "klik",
+   "t": 14.65,
+   "vol": 0.8
+  },
+  {
+   "s": "ding",
+   "t": 14.8,
+   "hz": 1568,
+   "vol": 0.45
+  },
+  {
+   "s": "ding",
+   "t": 4.95,
+   "hz": 1047,
+   "vol": 0.4
+  },
+  {
+   "s": "swoosh",
+   "t": 4.85,
+   "klein": true
+  }
+ ]
+}

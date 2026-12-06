@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reel: Your accountant won't say it</title>
+<style>
+/* Verticale reel 1080x1920 (06-12, proef 3 goedgekeurd door Oussama). Uitlegvideo 3 in dezelfde donkere stijl als dommer.html:
+   Eric spreekt alles in, ±15 s. Hook (83): "Your accountant won't say it. You're the problem every December."
+   Bewust GEEN kerstsfeer in beeld of muziek (Oussama 06-12: kerstliedje/lampjes niet leuk). Fictief, geen klantnamen.
+   Tijden uit het GEMETEN stemspoor (.tmp/instagram/boekhouder_stem.wav: stiltes ingekort tot 0,24 s, tempo 1,08, 4 zinnen eruit geknipt).
+   Alle beweging per frame in zet(t) (opname_demo.py stuurt de klok). Logo vast onderaan (1500). */
+@font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; color: #fff;
+  background: radial-gradient(ellipse 70% 45% at 50% 55%, #1a2340 0%, #0a0d16 70%); }
+.sc { position: absolute; inset: 0; opacity: 0; transform-origin: 540px 900px; }
+.kop { position: absolute; left: 90px; width: 900px; top: 260px; text-align: center; font: 800 72px/1.38 Inter; letter-spacing: -.03em; }
+.kop.groot { font-size: 92px; top: 230px; }
+.kop .w { display: inline-block; opacity: 0; }
+.kop b { display: inline-block; background: #fff; color: #0a0d16; padding: 0 14px 6px; border-radius: 8px; font-weight: 900; }
+.kop b.rood { background: #E5322D; color: #fff; }
+.kop b.groen { background: #2F9E6B; color: #fff; }
+.blok { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+.kaart { width: 780px; background: #12172a; border: 2px solid #26304f; border-radius: 36px; padding: 34px 40px; box-shadow: 0 40px 100px rgba(0,0,0,.6); position: relative; overflow: hidden; }
+.label { font: 700 28px Inter; letter-spacing: .14em; color: #8FA3C2; }
+.rij { display: flex; justify-content: space-between; align-items: center; padding: 20px 4px; border-bottom: 2px solid #1d2440; font: 600 36px Inter; }
+.rij:last-child { border-bottom: 0; }
+.tag { font: 800 26px Inter; padding: 8px 18px; border-radius: 30px; display: inline-block; }
+.mis { background: rgba(229,50,45,.18); color: #FF6B63; }
+.ok { background: rgba(47,158,107,.2); color: #4ADE80; }
+.stempel { font: 900 76px Inter; color: #FF4A43; border: 10px solid #FF4A43; border-radius: 20px; padding: 10px 34px; letter-spacing: .02em; box-shadow: 0 0 40px rgba(229,50,45,.4); opacity: 0; white-space: nowrap; }
+.stempel.groen { color: #4ADE80; border-color: #4ADE80; box-shadow: 0 0 40px rgba(74,222,128,.35); }
+.melding { width: 820px; background: rgba(30,36,62,.95); border: 2px solid #2d3760; border-radius: 34px; padding: 26px 32px; display: flex; gap: 24px; align-items: center; box-shadow: 0 30px 80px rgba(0,0,0,.6); opacity: 0; }
+.melding .ic { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; font-size: 46px; flex: none; }
+.melding b { font: 800 32px Inter; display: block; } .melding span { font: 500 28px Inter; color: #A9B6D0; }
+.tel { width: 560px; height: 900px; border-radius: 70px; background: #000; border: 12px solid #2a3150; box-shadow: 0 40px 100px rgba(0,0,0,.7); position: relative; overflow: hidden; display: grid; place-items: center; }
+.bon { width: 300px; background: #F4F1E8; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.5); color: #555; font: 600 26px/1.7 Inter; padding: 26px; }
+.bon::before { content: "RECEIPT"; display: block; font: 900 30px Inter; color: #222; letter-spacing: .1em; margin-bottom: 10px; }
+.kader { position: absolute; inset: 160px 70px 230px; border: 4px solid rgba(255,255,255,.7); border-radius: 18px; }
+.sluiter { position: absolute; bottom: 60px; left: 50%; margin-left: -55px; width: 110px; height: 110px; border-radius: 50%; border: 8px solid #fff; }
+.sluiter i { position: absolute; inset: 8px; border-radius: 50%; background: #fff; }
+.scan { position: absolute; left: 0; right: 0; height: 70px; background: linear-gradient(180deg, transparent, rgba(127,168,255,.28), transparent); border-bottom: 3px solid #7FA8FF; opacity: 0; }
+.badge { font: 800 34px Inter; padding: 14px 28px; border-radius: 40px; opacity: 0; }
+.badge.goed { background: rgba(47,158,107,.2); color: #4ADE80; border: 2px solid #2F9E6B; }
+.profiel { width: 820px; background: #12172a; border: 2px solid #26304f; border-radius: 40px; padding: 44px; display: flex; flex-direction: column; align-items: center; gap: 22px; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+.av { width: 180px; height: 180px; border-radius: 50%; background: #17345F; display: grid; place-items: center; box-shadow: 0 0 0 6px #0a0d16, 0 0 0 10px #7FA8FF; }
+.knop { position: relative; font: 800 46px Inter; padding: 24px 0; width: 560px; text-align: center; border-radius: 22px; background: #2b6cff; color: #fff; }
+.ring { position: absolute; inset: -10px; border-radius: 30px; border: 6px solid #7FA8FF; opacity: 0; }
+.hand { position: absolute; font-size: 90px; opacity: 0; }
+#logo { position: absolute; left: 0; width: 1080px; top: 1500px; display: flex; justify-content: center; opacity: .9; }
+#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="scherm" style="display:none"><div id="camera"><div id="desk"></div></div></div>
+<div id="scenes"></div>
+<div id="logo"></div>
+<div id="flits"></div>
+
+<script src="_demo.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const k = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const uit = (p) => 1 - Math.pow(1 - p, 3);
+const veer = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos(p * 9.5);
+const pop = (el, t, a, van = 0.55, d = 0.28) => { const p = veer(k(t, a, d)); el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${van + (1 - van) * p})`; };
+const LOGO = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#fff"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#9DBBE3" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="#9DBBE3"/><circle cx="36" cy="8" r="2.8" fill="#9DBBE3"/></svg>`;
+$("logo").innerHTML = LOGO(76);
+
+// gemeten spraakblokken (s): 0-1.0 hook | 1.15-1.85 "You're the problem" | 2.05-2.75 "every December" | 2.9-3.6 "So they chase you"
+// 3.75-4.7 "Reminder number four" | 4.9-5.45 "The fix?" (06-12 teruggezet als bruggetje, Oussama) | 5.7-7.05 "An AI that checks what's missing" | 7.25-7.95 "Snap a photo" | 8.15-9.8 "It's read, sorted and filed"
+// 10.0-11.2 "Your accountant gets Christmas back" | 11.4-12.8 "And you stop being the problem" | 13.0-14.9 volgregel
+const SC = { s1: [0, 1.1], s2: [1.1, 2.85], s3: [2.85, 4.85], sf: [4.85, 5.65], s4: [5.65, 7.2], s5: [7.2, 8.15], s6: [8.15, 10.0], s7: [10.0, 11.35], s8: [11.35, 12.95], s10: [12.95, 99] };
+const SPRAAK = { s1: [[0.05, 0.95, 4]], s2: [[1.15, 1.85, 3], [2.05, 2.75, 2]], s3: [[2.9, 3.6, 3]], s3b: [[3.75, 4.7, 2]], sf: [[4.9, 5.45, 2]], s4: [[5.7, 7.05, 6]],
+                 s5: [[7.25, 8.0, 3]], s6: [[8.3, 9.85, 4]], s7: [[10.05, 11.25, 5]], s8: [[11.4, 12.8, 5]], s10: [[13.0, 14.9, 8]] };
+const DOSSIER = (id, groen) => `<div class="kaart" id="${id}"><div class="label" style="margin-bottom:10px">CLIENT FILE · YEAR-END 2026</div>
+   <div class="rij"><span>Client</span><b>You</b></div>
+   <div class="rij"><span>Receipts</span><span class="tag ${groen ? "ok" : "mis"}" id="${id}r">${groen ? "✓ all in" : "37 missing"}</span></div>
+   <div class="rij"><span>Bank statements</span><span class="tag ${groen ? "ok" : "mis"}" id="${id}b">${groen ? "✓ in" : "missing"}</span></div>
+   <div class="rij"><span>Reminders sent</span><b>${groen ? "0" : "4"}</b></div></div>`;
+const MELD = (id, ic, kl, t, s) => `<div class="melding" id="${id}"><div class="ic" style="background:${kl}">${ic}</div><div><b>${t}</b><span>${s}</span></div></div>`;
+const CHECK = [["Bank statements", 1], ["Sales invoices", 1], ["Purchase receipts", 0], ["Car costs", 0], ["Insurance", 1]];
+const LIJST = (id) => `<div class="kaart" id="${id}"><div class="label" style="margin-bottom:10px;display:flex;justify-content:space-between"><span>YEAR-END CHECK</span><span style="color:#7FA8FF">AI ✦</span></div>
+   ${CHECK.map(([t], i) => `<div class="rij"><span>${t}</span><span class="tag" id="${id}_${i}"></span></div>`).join("")}<div class="scan" id="${id}s"></div></div>`;
+const PROFIEL = `<div class="profiel" id="pr10"><div class="av">${LOGO(110)}</div>
+  <div style="font:800 52px Inter">insightance.ai</div><div style="font:600 34px Inter;color:#8FA3C2">AI without the hype ⚡</div>
+  <div class="knop" id="kn10"><span id="kt10">Follow</span><div class="ring" id="ri10"></div></div></div>`;
+
+const SCENE = {
+  s1: ["Your accountant won't |say it.|", 1, `<div id="emo1" style="font-size:300px;line-height:1">🤐</div>`],
+  s2: ["You're the |problem| every December.", 0, `${DOSSIER("d2", 0)}<div class="stempel" id="st2" style="margin-top:-80px">THE PROBLEM</div>`],
+  s3: ["So they |chase you.|", 0, `${MELD("m3a", "✉️", "#2b6cff", "Your accountant", "Still missing: 37 receipts")}${MELD("m3b", "📞", "#2F9E6B", "Missed call (2)", "Your accountant")}${MELD("m3c", "⚠️", "#E5322D", "Reminder #4", "URGENT: deadline is Friday")}`],
+  sf: ["The |fix?|", 1, `<div id="emof" style="font-size:280px;line-height:1">💡</div>`],
+  s4: ["An AI that checks what's |missing.|", 0, LIJST("l4")],
+  s5: ["Snap a |photo.|", 1, `<div class="tel"><div class="bon" id="bon5">Fuel ........ 64.20<br>Parking ..... 12.00<br>Total ....... 76.20</div><div class="kader" id="ka5"></div><div class="sluiter" id="sl5"><i></i></div></div>`],
+  s6: ["Read, sorted and |filed.|", 0, `${LIJST("l6")}<div class="badge goed" id="bg6">✓ Year-end complete</div>`],
+  s7: ["Your accountant gets |Christmas| back.", 0, `<div class="kaart" id="oo7"><div class="label" style="margin-bottom:14px">AUTO-REPLY</div><div style="font:800 46px Inter;margin-bottom:12px">Out of office ✈️</div>
+       <div style="font:500 34px/1.5 Inter;color:#A9B6D0">All year-end files are in. I'm offline until January 4.</div></div><div class="badge goed" id="bg7">✓ 0 files missing</div>`],
+  s8: ["And you stop being |the problem.|", 0, `${DOSSIER("d8", 0)}<div class="stempel groen" id="st8" style="margin-top:-80px">SORTED ✓</div>`],
+  s10: ["Follow for automations that give you your |time back.|", 0, PROFIEL],
+};
+$("scenes").innerHTML = Object.entries(SCENE).map(([id, [kop, groot, inhoud]]) =>
+  `<div class="sc" id="${id}"><div class="kop${groot ? " groot" : ""}" data-k="${kop}"></div>${id === "s3" ? '<div class="kop" id="kop3b" data-s="s3b" data-k="Reminder |number four.|"></div>' : ""}<div class="blok">${inhoud}</div>${id === "s10" ? '<div class="hand" id="h_s10">👆</div>' : ""}</div>`).join("");
+
+// kop: woorden met |...| = gemarkeerd; elk woord plopt op zijn spreekmoment
+const KOP = {};
+document.querySelectorAll(".kop").forEach((el) => {
+  const id = el.dataset.s || el.closest(".sc").id, delen = el.dataset.k.split(/(\|[^|]+\|)/).filter(Boolean);
+  const woorden = [];
+  delen.forEach((d) => { if (d.startsWith("|")) woorden.push({ w: d.slice(1, -1), b: 1 }); else d.trim().split(/\s+/).filter(Boolean).forEach((w) => woorden.push(w === "~" ? { br: 1 } : { w, b: 0 })); });
+  const kl = (w) => (/problem\b|number four/.test(w) && id !== "s8" ? ' class="rood"' : /filed/.test(w) ? ' class="groen"' : "");
+  el.innerHTML = woorden.map((x) => x.br ? "<br>" : `<span class="w">${x.b ? `<b${kl(x.w)}>${x.w}</b>` : x.w}</span>`).join(" ");
+  const tijden = []; SPRAAK[id].forEach(([a, e, n]) => { for (let i = 0; i < n; i++) tijden.push(a + (e - a) * i / n); });
+  KOP[id] = [...el.querySelectorAll(".w")].map((w, i) => [w, tijden[Math.min(i, tijden.length - 1)] - 0.05]);
+});
+KOP.s1 = KOP.s1.map(([w]) => [w, -1]);  // hook vanaf het eerste beeld leesbaar (zoals #32)
+
+function scene(id, t) {
+  const [a, e] = SC[id], el = $(id), aan = t >= a && t < e;
+  el.style.opacity = aan ? 1 : 0;
+  const p = uit(k(t, a, 0.22));
+  el.style.transform = `scale(${(1.06 - 0.06 * p) * (1 + 0.025 * k(t, a, Math.min(e, 16) - a))})`;
+  (KOP[id] || []).concat(id === "s3" ? KOP.s3b : []).forEach(([w, ta]) => pop(w, t, ta < 0 ? -1 : Math.max(a, ta), 0.6, 0.22));
+  return aan;
+}
+
+const DOEL = { s10: [540, 1100] };
+function schik() {
+  document.querySelectorAll(".sc").forEach((sc) => {
+    const blok = sc.querySelector(".blok"), kop = sc.querySelector(".kop");
+    sc.style.opacity = 1; sc.style.transform = "none";
+    sc.querySelectorAll(".w, .profiel, .melding, .stempel, .badge").forEach((w) => { w.style.opacity = 1; w.style.transform = "none"; });
+    const kb = kop.getBoundingClientRect().bottom + 70, ondergrens = 1440;
+    blok.style.top = "0px"; blok.style.transform = "none";
+    const h = blok.getBoundingClientRect().height, ruimte = ondergrens - kb;
+    const breed = Math.max(...[...blok.children].map((c) => c.getBoundingClientRect().width));
+    const schaal = Math.min(1.3, ruimte / h, 960 / breed);
+    blok.style.transformOrigin = "50% 0"; blok.style.top = `${kb + (ruimte - h * schaal) / 2}px`; blok.style.transform = `scale(${schaal})`;
+    if (sc.id === "s10") { const r = $("kn10").getBoundingClientRect(); DOEL.s10 = [r.left + r.width / 2, r.top + r.height / 2]; }
+    sc.style.opacity = 0;
+  });
+}
+
+const schuif = (el, t, a, van = 80) => { const p = uit(k(t, a, 0.25)); el.style.opacity = t >= a ? p : 0; el.style.transform = `translateY(${(1 - p) * -van}px)`; };
+const schud = (t, a, sterk = 12) => (t >= a && t < a + 0.3 ? Math.sin(t * 90) * sterk * (1 - (t - a) / 0.3) : 0);
+function stempel(el, t, a) {  // valt van groot naar normaal, schuin, met een klap
+  const p = uit(k(t, a, 0.16));
+  el.style.opacity = t >= a ? p : 0; el.style.transform = `rotate(-9deg) scale(${2.2 - 1.2 * p})`;
+}
+function tagZet(el, ok, zichtbaar) {
+  el.style.opacity = zichtbaar ? 1 : 0;
+  el.className = "tag " + (ok ? "ok" : "mis"); el.textContent = ok ? "✓ in" : "missing";
+}
+function zet(t) {
+  Object.keys(SC).forEach((id) => scene(id, t));
+  const cut = Object.values(SC).map((x) => x[0]).filter((x) => x > 0).find((x) => t >= x && t < x + 0.07);
+  $("flits").style.opacity = cut !== undefined ? 0.12 * (1 - (t - cut) / 0.07) : 0;
+
+  // fix: lampje gloeit op
+  $("emof").style.transform = `scale(${0.7 + 0.3 * veer(k(t, 4.85, 0.35))})`; $("emof").style.filter = `drop-shadow(0 0 ${40 + 20 * Math.sin(t * 8)}px rgba(255,201,60,.6))`;
+
+  // 1: zwijgende emoji, wiebelt zachtjes
+  $("emo1").style.transform = `rotate(${Math.sin(t * 6) * 4}deg) scale(${1 + 0.03 * Math.sin(t * 9)})`;
+
+  // 2: dossier "You", op "problem" klapt de rode stempel erop
+  const sp2 = schud(t, 1.6); $("d2").style.translate = `${sp2}px 0`;
+  stempel($("st2"), t, 1.5);
+
+  // 3: meldingen vallen binnen; op "Reminder number four" wordt de oude stapel dof en de rode trilt
+  schuif($("m3a"), t, 2.95); schuif($("m3b"), t, 3.25);
+  pop($("m3c"), t, 3.8, 0.6, 0.25);
+  const dof = 1 - 0.5 * uit(k(t, 3.8, 0.25));
+  if (t >= 3.8) { $("m3a").style.opacity = dof; $("m3b").style.opacity = dof; }
+  $("m3c").style.translate = `${schud(t, 3.95, 14)}px 0`;
+  $("m3c").style.borderColor = "#E5322D"; $("m3c").style.boxShadow = t >= 3.8 ? "0 0 50px rgba(229,50,45,.45)" : "none";
+  const w3 = k(t, 3.7, 0.12);
+  $("s3").querySelector(".kop").style.opacity = 1 - w3; $("kop3b").style.opacity = w3;
+
+  // 4: AI-scanlijn loopt de lijst langs, elke rij krijgt zijn label (in of missing)
+  const scanP = k(t, 5.8, 1.1);
+  $("l4s").style.opacity = t >= 5.8 && t < 7 ? 1 : 0; $("l4s").style.top = `${90 + scanP * 440}px`;
+  CHECK.forEach(([, ok], i) => { const a = 5.9 + i * 0.22; tagZet($(`l4_${i}`), ok, t >= a); if (t >= a) pop($(`l4_${i}`), t, a, 0.5, 0.2); });
+
+  // 5: camera, bonnetje komt in het kader, sluiter + flits op "photo"
+  const in5 = uit(k(t, 7.2, 0.35)); $("bon5").style.transform = `rotate(${-4 + 4 * in5}deg) scale(${1.25 - 0.1 * in5}) translateY(${(1 - in5) * 160}px)`;
+  const klik5 = t >= 7.75 && t < 7.9;
+  $("sl5").style.transform = `scale(${klik5 ? 0.85 : 1})`;
+  $("ka5").style.borderColor = t >= 7.75 ? "#4ADE80" : "rgba(255,255,255,.7)";
+  if (t >= 7.75 && t < 8) $("flits").style.opacity = 0.7 * (1 - (t - 7.75) / 0.25);
+
+  // 6: zelfde lijst, de twee rode rijen springen op groen op "read", "sorted", "filed"
+  CHECK.forEach(([, ok], i) => tagZet($(`l6_${i}`), ok, true));
+  [[2, 8.65], [3, 9.2]].forEach(([i, a]) => { tagZet($(`l6_${i}`), t >= a, true); if (t >= a) pop($(`l6_${i}`), t, a, 0.5, 0.25); });
+  pop($("bg6"), t, 9.6, 0.5, 0.3);
+
+  // 7: automatisch antwoord van de boekhouder komt binnen
+  const p7 = veer(k(t, 10.05, 0.4)); $("oo7").style.transform = `translateY(${(1 - p7) * 120}px) scale(${0.9 + 0.1 * p7})`; $("oo7").style.opacity = t >= 10.05 ? 1 : 0;
+  pop($("bg7"), t, 10.7, 0.5, 0.3);
+
+  // 8: hetzelfde dossier als in 2, rijen springen op groen, groene stempel op "problem"
+  const groen8 = t >= 11.75;
+  $("d8r").className = "tag " + (groen8 ? "ok" : "mis"); $("d8r").textContent = groen8 ? "✓ all in" : "37 missing";
+  $("d8b").className = "tag " + (t >= 11.95 ? "ok" : "mis"); $("d8b").textContent = t >= 11.95 ? "✓ in" : "missing";
+  if (groen8) pop($("d8r"), t, 11.75, 0.5, 0.25); if (t >= 11.95) pop($("d8b"), t, 11.95, 0.5, 0.25);
+  stempel($("st8"), t, 12.3); $("d8").style.translate = `${schud(t, 12.4, 8)}px 0`;
+
+  // 10: profielkaart, hand tikt op Follow aan het eind van "time back", knop springt om
+  const pp = veer(k(t, 13, 0.4)); $("pr10").style.transform = `translateY(${(1 - pp) * 120}px) scale(${0.9 + 0.1 * pp})`;
+  const T = 14.65, volg = t >= T + 0.15, druk = t >= T && t < T + 0.2;
+  $("kn10").style.transform = `scale(${druk ? 0.93 : 1})`;
+  $("kn10").style.background = volg ? "#26304f" : "#2b6cff";
+  $("kt10").textContent = volg ? "Following ✓" : "Follow";
+  $("ri10").style.opacity = volg ? 1 - k(t, T + 0.15, 0.6) : 0; $("ri10").style.transform = `scale(${1 + 0.25 * k(t, T + 0.15, 0.6)})`;
+  const h = $("h_s10"), ph = uit(k(t, T - 0.65, 0.55)), terug = uit(k(t, T + 0.25, 0.35));
+  h.style.opacity = t >= T - 0.65 ? 1 - terug : 0;
+  const [x10, y10] = DOEL.s10;
+  h.style.left = `${x10 + 110 + 120 * (1 - ph) + 80 * terug}px`; h.style.top = `${y10 - 10 + 440 * (1 - ph) + (druk ? 12 : 0) + 260 * terug}px`;
+}
+document.fonts.ready.then(() => { schik(); zet(0); });
+animeer(18000, () => zet(window.__klok / 1000));
+window.__hook = function () {};
+zet(0);
+</script>
+</body></html>
