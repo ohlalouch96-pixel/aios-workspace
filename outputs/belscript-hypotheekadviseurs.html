@@ -1,0 +1,248 @@
+<title>Belscript hypotheekadviseurs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: één leeskolom om naast de telefoon te houden; gesproken tekst valt op als blauwe "spreekblokken", uitleg blijft rustig grijs. */
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --fg:#14213a; --muted:#56627a; --line:#dbe2ec;
+  --accent:#1f5fd6; --accent-soft:#e8f0fd; --ok:#167a4a; --ok-soft:#e5f4ec; --warn:#9a6a00; --warn-soft:#fbf2dc; --no:#b33a3a; --no-soft:#fae9e9;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1522; --surface:#151f31; --fg:#e6ecf6; --muted:#9aa8bf; --line:#26344c;
+  --accent:#7aa7ff; --accent-soft:#1a2a47; --ok:#5fd09a; --ok-soft:#14302a; --warn:#e8b94a; --warn-soft:#33290f; --no:#f08585; --no-soft:#3a1c1f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1522; --surface:#151f31; --fg:#e6ecf6; --muted:#9aa8bf; --line:#26344c;
+  --accent:#7aa7ff; --accent-soft:#1a2a47; --ok:#5fd09a; --ok-soft:#14302a; --warn:#e8b94a; --warn-soft:#33290f; --no:#f08585; --no-soft:#3a1c1f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1200px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.col{display:flex;flex-direction:column;gap:40px;max-width:760px;min-width:0}
+/* Zijlijn rechts: variant "direct naar het probleem", blijft in beeld tijdens het scrollen */
+.side{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.side h2{font-size:1.2rem}
+.side .say{font-size:1rem}
+.side .step{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);font-weight:600}
+@media (min-width:1040px){.wrap{grid-template-columns:minmax(0,760px) minmax(300px,380px);justify-content:center}.side{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.35rem;display:flex;gap:12px;align-items:baseline}
+h2 .n{font-size:.85rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;font-weight:600;min-width:3.2em}
+h3{font-size:1.05rem}
+p,ul{margin:0}
+ul{padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+section{display:flex;flex-direction:column;gap:14px}
+.lead{color:var(--muted);max-width:62ch}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.say{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;font-size:1.08rem;font-weight:500}
+.say::before{content:"Zeg";display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:2px}
+.note{color:var(--muted);font-size:.95rem}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.rule div{display:flex;flex-direction:column;gap:2px}
+.rule b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.rule span{color:var(--muted);font-size:.9rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.q .tag{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.funnel{display:flex;flex-direction:column;gap:12px}
+.funnel .q:nth-child(1){margin-inline:0}
+.funnel .q:nth-child(2){margin-inline:2%}
+.funnel .q:nth-child(3){margin-inline:4%}
+.funnel .q:nth-child(4){margin-inline:6%}
+.funnel .q:nth-child(5){margin-inline:8%}
+@media (max-width:520px){.funnel .q{margin-inline:0!important}}
+.signal{background:var(--ok-soft);color:var(--ok);border-radius:6px;padding:8px 12px;font-weight:600;font-size:.95rem}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.85rem;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-no{background:var(--no-soft);color:var(--no)}
+.p-grey{background:var(--line);color:var(--muted)}
+.react{display:grid;grid-template-columns:1fr;gap:12px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+</style>
+
+<main class="wrap">
+<div class="col">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">Onderzoeksgesprek · zelfstandige hypotheekadviseurs</span>
+  <h1>Belscript hypotheekadviseurs</h1>
+  <p class="lead">Puur informatief. Je verkoopt niets en noemt geen oplossing. Je wilt weten waar adviseurs naast het adviseren tijd verliezen. De vragen werken als een trechter: eerst zo breed mogelijk, daarna steeds concreter richting wat we toetsen: klanten leveren stukken (loonstroken, werkgeversverklaring, bankafschriften, ID, taxatierapport) te laat, onvolledig of dubbel aan, en de adviseur moet erachteraan. Daarnaast: hoeveel tijd gaat er op aan klanten die bellen, mailen of appen over de stand van zaken.</p>
+</header>
+
+<section>
+  <h2><span class="n">Regel</span>Wanneer gaan we door?</h2>
+  <div class="rule">
+    <div><b>20</b><span>echte gesprekken met de eigenaar, minimaal</span></div>
+    <div><b>≥ 50%</b><span>herkent het probleem (Ja). Bij 20 gesprekken: 10 of meer</span></div>
+    <div><b>Bij 20</b><span>bespreken we samen hoe we verdergaan</span></div>
+  </div>
+  <p class="note">Bellen alleen maandag tot en met donderdag. "Niet bereikt" telt niet mee. Een medewerker die het werk zelf doet telt wel mee, met "(medewerker)" erachter. Beide varianten tellen mee: het volledige script en de korte variant rechts.</p>
+  <p class="note">Drukte: in de laatste weken voor de kerst willen veel klanten nog passeren voor 1 januari. Merk je dat iemand het druk heeft, vraag dan meteen een beter moment in januari.</p>
+</section>
+
+<hr>
+
+<section>
+  <h2><span class="n">Stap 0</span>Spreek ik met de eigenaar?</h2>
+  <p class="say">"Goedemorgen, u spreekt met Oussama Hlalouch. Spreek ik met de eigenaar?"</p>
+  <p class="note">Staat de naam van de eigenaar in de sheet, gebruik die: "Spreek ik met [naam]?" Veel zelfstandige adviseurs nemen zelf op. Is het de eigenaar, ga direct door naar stap 1.</p>
+  <p class="note"><strong>Keuzemenu of "een van onze adviseurs belt u terug"?</strong> Dan is het kantoor te groot of een keten. Ophangen en noteren als "Afgevallen (te groot)".</p>
+  <h3>Is het iemand anders</h3>
+  <p class="say">"Ik doe een kort onderzoek onder hypotheekadviseurs in de regio en wil daar graag de eigenaar even over spreken. Wanneer kan ik hem of haar het beste bereiken?"</p>
+  <ul class="note">
+    <li>Liefst bel jij zelf terug: vraag een dag, een tijd en een direct nummer of mobiel.</li>
+    <li>Biedt de ander aan dat de eigenaar jou terugbelt: prima, geef je nummer. Vraag wel: "En als ik niets hoor, wanneer kan ik het zelf nog eens proberen?"</li>
+    <li>Vertel je verhaal niet aan de receptie of een medewerker.</li>
+    <li>Noteer bij Notities: wie je sprak, het terugbelmoment en het directe nummer.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">Stap 1</span>Aankondiging en toestemming</h2>
+  <p class="say">"Ik heb een eigen bedrijf in automatisering, Insightance, en doe onderzoek naar waar hypotheekadviseurs in hun dagelijkse werk tijd verliezen. Mag ik u daar vijf korte vragen over stellen? Het duurt maximaal vijf minuten, en ik verkoop u vandaag niets."</p>
+  <p class="note">De vijf minuten noem je als belofte, niet als verzoek. Noem hier geen AI en niet wat je precies doet (mail, papierwerk, stukken): dat stuurt de antwoorden op vraag 1. Vragen ze ernaar, gebruik dan de zinnen hieronder.</p>
+  <h3>"Wat doet u precies?" / "Waar doet u dit voor?"</h3>
+  <p class="say">"Ik help ondernemers om terugkerend handwerk, zoals mail en papierwerk, minder tijd te laten kosten."</p>
+  <h3>"Wat is het onderzoek?" / "Wat wilt u dan?"</h3>
+  <p class="say">"Ik wil weten waar adviseurs tijd verliezen, zodat ik later iets kan bouwen dat echt helpt."</p>
+  <p class="note">Zeg daarna niet nog eens "ik verkoop niets", maar stel meteen vraag 1.</p>
+</section>
+
+<section>
+  <h2><span class="n">Stap 2</span>De vijf vragen</h2>
+  <p class="note">Na elke vraag: stoppen met praten en de stilte laten vallen. Wat na de stilte komt, is vaak het eerlijkste antwoord. Noem tijdens de vragen geen oplossing.</p>
+  <div class="funnel">
+    <div class="q">
+      <span class="tag">Vraag 1 · breed</span>
+      <p class="say">"Wat kost u naast het adviseren de meeste tijd of ergernis?"</p>
+      <ul class="note">
+        <li>Laat ze vrij praten, ook als het een andere kant op gaat (bijvoorbeeld geldverstrekkers, regels van de AFM, de taxateur). Een pijnpunt waar je zelf niet aan dacht, is net zo waardevol.</li>
+        <li>Noemen ze iets anders, vraag één keer door: "Hoe vaak speelt dat?" Ga daarna naar vraag 2.</li>
+      </ul>
+      <p class="signal">Noemen ze uit zichzelf het najagen van stukken of klanten die steeds bellen? Dat is het sterkste signaal. Noteer het letterlijk.</p>
+    </div>
+    <div class="q">
+      <span class="tag">Vraag 2 · hoe het nu gaat</span>
+      <p class="say">"Hoe krijgen jullie nu de stukken van klanten binnen, zoals loonstroken, de werkgeversverklaring en bankafschriften? En wie gaat erachteraan als er iets ontbreekt?"</p>
+      <p class="note">Je hoort welke middelen ze gebruiken (mail, klantportaal of uploadomgeving, WhatsApp, bellen) en of de eigenaar het najagen zelf doet. Dan voelt die de pijn het meest.</p>
+    </div>
+    <div class="q">
+      <span class="tag">Vraag 3 · concreet en recent</span>
+      <p class="say">"Als u denkt aan uw laatste paar dossiers: hoe vaak moest u nog achter stukken aan, of iets opnieuw opvragen omdat het niet klopte of verlopen was?"</p>
+      <p class="note">Vraag naar iets wat al gebeurd is, niet naar "meestal". Blijft het vaag: "Was dat bij een paar klanten, of bij bijna iedereen?" Let op woorden als "verlopen loonstrook", "onleesbare foto", "verkeerd bestand".</p>
+    </div>
+    <div class="q">
+      <span class="tag">Vraag 4 · tijd en klantcontact</span>
+      <p class="say">"Hoeveel tijd gaat daar ongeveer in zitten? En hoe vaak bellen, mailen of appen klanten tussendoor om te vragen hoe het ervoor staat?"</p>
+      <p class="note">Open laten en wachten. Alleen als ze vastlopen: "Bijvoorbeeld stress rond de datum van het financieringsvoorbehoud, avondwerk, of dossiers die blijven liggen?" Het aantal uren gaat in de kolom "Uren per week kwijt".</p>
+    </div>
+    <div class="q">
+      <span class="tag">Vraag 5 · al geprobeerd?</span>
+      <p class="say">"Hebben jullie al iets geprobeerd om dit op te lossen, zoals een klantportaal, een vaste checklist of herinneringen? Wat werkt daarvan wel en wat niet?"</p>
+      <p class="note">Werkt het goed: het probleem is kleiner. Werkt het half of gaat het nog met de hand: juist een kans. Hebben ze er al voor betaald: dan vinden ze het echt belangrijk.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">Stap 3</span>Afsluiten</h2>
+  <h3>Altijd, ook als je twijfelt</h3>
+  <p class="say">"Dank u wel, dit helpt me echt. Als ik iets bouw voor dit probleem, mag ik het u dan over een aantal weken laten zien?"</p>
+  <p class="note">Dit is de achterdeur: zeggen ze ja, dan is je volgende belletje geen koude verkoopcall meer, maar een afspraak die ze zelf hebben gemaakt. Noemden ze bij vraag 1 een ander probleem, dan bedoel je met "dit probleem" dat probleem.</p>
+  <p class="note"><strong>Bij ja: altijd de contactgegevens vragen en noteren.</strong> Zonder gegevens kun je niet opvolgen.</p>
+  <p class="say">"Fijn. Op welk nummer kan ik u dan het beste rechtstreeks bereiken? En wat is uw e-mailadres?"</p>
+  <p class="note">Vraag ook: "Is een ochtend of een middag handiger?" en zet alles in de sheet.</p>
+  <h3>Bij nee</h3>
+  <p class="say">"Helder. Hartelijk dank voor uw tijd."</p>
+</section>
+
+<hr>
+
+<section>
+  <h2><span class="n">Extra</span>Als ze iets terugvragen</h2>
+  <div class="react">
+    <div class="q">
+      <h3>"Wat doet u precies?"</h3>
+      <p class="say">"Ik help ondernemers om terugkerend handwerk, zoals mail en papierwerk, minder tijd te laten kosten."</p>
+      <p class="note">Stel daarna gewoon de volgende vraag. Niet uitweiden, geen oplossing noemen.</p>
+    </div>
+    <div class="q">
+      <h3>"Wat is het doel van dit onderzoek?"</h3>
+      <p class="say">"Ik wil weten waar adviseurs tijd verliezen, zodat ik later iets kan bouwen dat echt helpt. Vandaag verkoop ik niets."</p>
+      <p class="note">Vraagt iemand daarna "welke problemen dan?", dan is dat je opening: "Dat wil ik juist van u horen. Wat kost u naast het adviseren de meeste tijd?"</p>
+    </div>
+    <div class="q">
+      <h3>"Wat wilt u ons verkopen?"</h3>
+      <p class="say">"Echt niets vandaag. Ik wil eerst goed begrijpen waar adviseurs tegenaan lopen, voordat ik iets bouw."</p>
+    </div>
+    <div class="q">
+      <h3>"Stuur maar een mailtje."</h3>
+      <p class="say">"Dat kan. Het gaat alleen om vijf korte vragen, die zijn telefonisch sneller. Komt het later deze week beter uit?"</p>
+    </div>
+    <div class="q">
+      <h3>"Het is nu te druk, met het jaareinde."</h3>
+      <p class="say">"Dat begrijp ik. Mag ik het in januari nog eens proberen? Welke dag komt u dan het beste uit?"</p>
+      <p class="note">Terugbelmoment noteren, dan zet Claude het in je dagcockpit.</p>
+    </div>
+    <div class="q">
+      <h3>"Wij hebben al een klantportaal."</h3>
+      <p class="say">"Hoe bevalt dat? Komt alles daardoor ook echt compleet binnen, of moet iemand er toch nog achteraan?"</p>
+      <p class="note">Gaat het toch nog met de hand: dat is een signaal. Werkt het echt goed: Nee.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">Na afloop</span>Scoren en invullen</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Resultaat</th><th>Wanneer</th><th>Telt als herkend?</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill p-ok">Ja (sterk)</span></td><td>Ze noemen het najagen van stukken of het klantcontact bij vraag 1 uit zichzelf.</td><td>Ja</td></tr>
+        <tr><td><span class="pill p-ok">Ja</span></td><td>Ze herkennen het duidelijk bij vraag 3 en 4: regelmatig navragen en merkbare last of tijdverlies (grofweg 2 uur of meer per week).</td><td>Ja</td></tr>
+        <tr><td><span class="pill p-warn">Twijfel</span></td><td>"Komt voor, maar valt mee", of het loopt al redelijk.</td><td>Nee</td></tr>
+        <tr><td><span class="pill p-no">Nee</span></td><td>Het speelt niet, of ze hebben het goed opgelost.</td><td>Nee</td></tr>
+        <tr><td><span class="pill p-grey">Niet bereikt</span></td><td>Niemand gesproken die het werk doet.</td><td>Telt niet mee</td></tr>
+        <tr><td><span class="pill p-grey">Afgevallen (te groot)</span></td><td>Keuzemenu, callcenter of keten.</td><td>Telt niet mee</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Geef de uitkomst door in de chat, dan vult Claude de sheet in (tabblad hypotheek-tracker: Gebeld op, Resultaat, Uren per week kwijt, Toestemming terugbellen, Notities) en het inzichtenbestand.</p>
+</section>
+
+<section>
+  <h2><span class="n">Tips</span>Tijdens het gesprek</h2>
+  <ul>
+    <li>Laat stiltes vallen en vul ze niet zelf in.</li>
+    <li>Stel "hoe"- en "wat"-vragen, geen "waarom"-vragen.</li>
+    <li>Noem geen oplossing (portaal, herinneringen, checklist). Dan blijft het een eerlijk onderzoek.</li>
+    <li>Houd je eigen stukken kort. Zij praten, jij luistert.</li>
+    <li>Houd de belronde kort. Na een paar keer nee achter elkaar: pauze.</li>
+  </ul>
+</section>
+
+</div>
+
+<aside class="side">
+  <span class="eyebrow">Korte variant</span>
+  <h2>Direct naar het probleem</h2>
+  <span class="step">1 · Opening</span>
+  <p class="say">"Ik heb een eigen bedrijf in automatisering, Insightance, en doe onderzoek naar waar hypotheekadviseurs in hun dagelijks werk tijd verliezen. Daar zou ik graag wat vragen over willen stellen."</p>
+
+  <span class="step">2 · "Wat doe je?"</span>
+  <p class="say">"Ik help ondernemers om terugkerend handwerk, zoals mail en papierwerk, minder tijd te laten kosten, en ik wil weten waar adviseurs het meeste tijd verliezen."</p>
+
+  <span class="step">3 · "Oké, stel je vraag maar"</span>
+  <p class="say">"Ik heb de afgelopen weken veel accountants- en administratiekantoren gesproken. Wat ik daar het vaakst hoorde, is dat klantcontact en het najagen van stukken bij klanten veel tijd kost. Ik onderzoek nu of dat bij hypotheekadviseurs ook zo is. Herkent u dit, bijvoorbeeld met loonstroken of de werkgeversverklaring?"</p>
+
+  <span class="step">4 · "Ja, ik herken dit"</span>
+  <p class="say">"Hoeveel tijd kost u dat ongeveer per week?"</p>
+  <p class="say">"Als ik iets bouw voor dit probleem, mag ik het u dan over een aantal weken laten zien?"</p>
+  <p class="note">Bij ja: direct nummer en e-mailadres vragen.</p>
+</aside>
+
+</main>
