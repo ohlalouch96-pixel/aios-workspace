@@ -123,10 +123,11 @@
 **Waarom geparkeerd:** Idee geopperd, nooit opgevolgd.
 **Wat het is:** Een artikelensectie op insightance.ai, vergelijkbaar met een blog. Meer waarde voor bezoekers, autoriteit opbouwen, SEO.
 **Openstaande vraag:** Los tabblad of sectie op de hoofdpagina? Eerste stap is waarschijnlijk een simpele artikelpagina.
+**Trigger om op te pakken:** bij de website-metamorfose (nieuwe website), besloten 06-12-2026.
 
 ---
 
-## KvK-registratie
+## ~~KvK-registratie~~ (afgerond 2026-11-12)
 
 **Status:** INGESCHREVEN op 2026-11-12. KvK-nummer: 42220238. Btw-id NL005595038B50 en OB-nummer binnen op 22-11 (btw-id in websitefooter; OB alleen in .env). KOR gekozen 22-11: aanmelden 1-12, ingang 1-1-2027; Q4 2026 nihil-aangifte vóór 31-01-2027. Zie reference/administratie-en-belasting.md (cockpit > Administratie). Google Bedrijfsprofiel live sinds 14-11. Nog open: reviews MHL/FTUK (reviewlink), zakelijke rekening zodra een klant ja zegt.
 **Waarom geparkeerd:** Was volgens `context/strategy.md` gepland "zodra eerste klant in zicht" — nog niet zover.
