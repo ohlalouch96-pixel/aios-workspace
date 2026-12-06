@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reel: I didn't open my laptop for 3 days</title>
+<style>
+/* Verticale reel 1080x1920 (06-12, proef B goedgekeurd door Oussama). Ik-vorm, ECHT verhaal: tijdens zijn SEH-diensten draait
+   de Instagram-agent op de server door (08:15 posts schrijven, zaterdag week vullen, zondag planning naar Telegram); hij keurt
+   alleen goed met ✅. Robotstijl: tekst + muziek, geen stem, licht (gebroken wit) en donker (#141414) wisselen, accent oranje #FF5A1F.
+   Zilveren laptop en telefoon (3D, geen merk). Logo in vaste merkkleuren. Alle beweging per frame in zet(t). */
+@font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; background: #F4F1EA; }
+.sc { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.licht { background: radial-gradient(ellipse 80% 55% at 50% 55%, #FFFFFF 0%, #F4F1EA 75%); color: #141414; }
+.donker { background: #141414; color: #fff; }
+.kop { position: absolute; left: 80px; width: 920px; top: 250px; text-align: center; font: 900 84px/1.25 Inter; letter-spacing: -.04em; }
+.kop .w { display: inline-block; opacity: 0; }
+.kop b { display: inline-block; background: #FF5A1F; color: #fff; padding: 0 16px 6px; border-radius: 10px; }
+.donker .kop.mid { top: 760px; font-size: 120px; }
+.chip { position: absolute; left: 0; right: 0; top: 200px; text-align: center; opacity: 0; }
+.chip span { display: inline-block; font: 900 34px Inter; letter-spacing: .14em; color: #FF5A1F; border: 4px solid #FF5A1F; border-radius: 50px; padding: 10px 28px; }
+/* laptop */
+.lap { position: absolute; left: 0; top: 700px; width: 1080px; height: 760px; perspective: 2400px; }
+.iso { position: absolute; left: 230px; top: 150px; width: 620px; height: 420px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-32deg); }
+.doos { position: absolute; inset: 0; transform-style: preserve-3d; }
+.doos .f { position: absolute; }
+.doos .boven { inset: 0; border-radius: 26px; }
+.doos .voor { left: 14px; width: 592px; top: 100%; transform-origin: top; transform: rotateX(-90deg); }
+.doos .rechts { top: 14px; height: 392px; left: 100%; transform-origin: left; transform: rotateY(90deg); }
+.basis .boven { background: #A9AFB8; }
+.basis .voor { height: 22px; background: linear-gradient(#B7BDC5, #8E949D); border-radius: 0 0 10px 10px; }
+.basis .rechts { width: 22px; background: linear-gradient(90deg, #9AA0A9, #7F858E); border-radius: 0 10px 10px 0; }
+.deksel { transform: translateZ(26px); }
+.deksel .boven { background: linear-gradient(140deg, #F4F5F7 0%, #D3D7DD 40%, #E6E8EC 62%, #C2C7CE 100%); box-shadow: inset 0 0 0 3px rgba(255,255,255,.8); }
+.deksel .voor { height: 12px; background: linear-gradient(#DADDE2, #AEB4BC); }
+.deksel .rechts { width: 12px; background: linear-gradient(90deg, #C9CDD3, #A3A9B1); }
+.deksel .boven::after { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 70%); }
+.schaduw { position: absolute; left: 230px; top: 560px; width: 640px; height: 130px; border-radius: 50%; background: radial-gradient(ellipse, rgba(20,20,20,.3), rgba(20,20,20,0) 70%); filter: blur(8px); }
+.zz { position: absolute; left: 760px; top: 40px; font: 900 100px Inter; color: #FF5A1F; letter-spacing: -.05em; }
+.zz span { display: inline-block; opacity: 0; }
+/* zwevend scherm met de week */
+.scherm { position: absolute; left: 150px; top: 760px; width: 780px; background: #fff; border-radius: 44px; padding: 38px 42px 20px;
+  box-shadow: 0 60px 120px rgba(20,20,20,.16), 0 0 0 2px #ECE7DD; }
+.scherm .top { display: flex; align-items: center; justify-content: space-between; font: 800 36px Inter; margin-bottom: 10px; }
+.scherm .top small { font: 800 22px Inter; letter-spacing: .14em; color: #FF5A1F; }
+.rij { display: flex; align-items: center; gap: 22px; padding: 20px 0; border-top: 2px solid #F0ECE4; }
+.rij i { width: 70px; height: 70px; border-radius: 20px; display: grid; place-items: center; font-size: 38px; font-style: normal; flex: none; background: #FFE7D9; }
+.rij b { font: 800 30px Inter; display: block; } .rij span { font: 500 26px Inter; color: #8a857c; }
+.rij .ok { margin-left: auto; font: 800 24px Inter; color: #1C9C5A; background: #E3F5EA; border-radius: 30px; padding: 8px 16px; white-space: nowrap; }
+.melding { position: absolute; left: 110px; width: 860px; top: 520px; background: #fff; border-radius: 34px; padding: 26px 30px; display: flex; gap: 24px; align-items: center;
+  box-shadow: 0 40px 90px rgba(20,20,20,.22); opacity: 0; }
+.melding .ic { width: 88px; height: 88px; border-radius: 24px; display: grid; place-items: center; font-size: 48px; flex: none; background: #FFE7D9; }
+.melding b { font: 800 34px Inter; display: block; color: #141414; } .melding span { font: 500 28px Inter; color: #8a857c; }
+.vink { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; font: 900 50px Inter; color: #1C9C5A; opacity: 0; }
+/* zilveren telefoon */
+.tel { position: absolute; left: 270px; top: 560px; width: 540px; height: 1080px; border-radius: 86px; padding: 16px;
+  background: linear-gradient(135deg, #F2F3F5 0%, #C9CDD3 30%, #EEF0F2 55%, #AEB3BA 100%);
+  box-shadow: 0 50px 100px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.7); }
+.tel::before, .tel::after { content: ""; position: absolute; left: -7px; width: 7px; border-radius: 4px 0 0 4px; background: #B5BAC1; }
+.tel::before { top: 230px; height: 90px; } .tel::after { top: 340px; height: 90px; }
+.tel .knop-r { position: absolute; right: -7px; top: 280px; width: 7px; height: 140px; border-radius: 0 4px 4px 0; background: #B5BAC1; }
+.tel .scr { width: 100%; height: 100%; border-radius: 72px; background: #0E1013; overflow: hidden; position: relative; padding: 110px 30px 0; }
+.tel .eiland { position: absolute; left: 50%; top: 26px; width: 150px; height: 44px; margin-left: -75px; border-radius: 24px; background: #000; }
+.tel .kopbalk { display: flex; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid #22262c; margin-bottom: 26px; }
+.tel .kopbalk i { width: 64px; height: 64px; border-radius: 50%; background: #17345F; display: grid; place-items: center; font-style: normal; }
+.tel .kopbalk b { color: #fff; font: 700 28px Inter; display: block; } .tel .kopbalk span { color: #7d8590; font: 500 22px Inter; }
+.bubbel { background: #1E2329; border-radius: 26px; border-bottom-left-radius: 8px; padding: 22px 24px; color: #fff; font: 600 28px/1.4 Inter; opacity: 0; }
+.bubbel small { display: block; color: #FF8A5C; font: 800 20px Inter; letter-spacing: .1em; margin-bottom: 8px; }
+.knoppen { display: flex; gap: 14px; margin-top: 16px; opacity: 0; }
+.knoppen > div { flex: 1; text-align: center; background: #2a2f36; color: #fff; border-radius: 18px; padding: 18px 0; font: 700 26px Inter; position: relative; }
+.ring { position: absolute; inset: -8px; border-radius: 24px; border: 5px solid #4ADE80; opacity: 0; }
+.hand { position: absolute; font-size: 96px; opacity: 0; }
+.profiel { position: absolute; left: 150px; top: 760px; width: 780px; background: #fff; border-radius: 44px; padding: 50px; display: flex; flex-direction: column; align-items: center; gap: 22px; box-shadow: 0 60px 120px rgba(20,20,20,.16), 0 0 0 2px #ECE7DD; color: #141414; }
+.av { width: 190px; height: 190px; border-radius: 50%; background: #F4F1EA; display: grid; place-items: center; box-shadow: 0 0 0 6px #fff, 0 0 0 10px #FF5A1F; }
+.volg { position: relative; font: 800 46px Inter; padding: 24px 0; width: 560px; text-align: center; border-radius: 22px; background: #FF5A1F; color: #fff; margin-top: 8px; }
+.onder { position: absolute; left: 80px; right: 80px; top: 1010px; text-align: center; font: 700 46px Inter; color: #8a857c; opacity: 0; }
+.voet { position: absolute; bottom: 300px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 16px; font: 800 38px Inter; color: #141414; opacity: 0; }
+#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="scherm-dummy" style="display:none"><div id="camera"><div id="desk"></div></div></div>
+<div id="scenes"></div>
+<div id="flits"></div>
+<script src="_demo.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const k = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const uit = (p) => 1 - Math.pow(1 - p, 3);
+const veer = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos(p * 9.5);
+const pop = (el, t, a, van = 0.55, d = 0.28) => { const p = veer(k(t, a, d)); el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${van + (1 - van) * p})`; };
+const LOGO = (w, licht) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="${licht ? "#17345F" : "#fff"}"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="${licht ? "#3D6AA8" : "#9DBBE3"}" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="${licht ? "#3D6AA8" : "#9DBBE3"}"/><circle cx="36" cy="8" r="2.8" fill="${licht ? "#3D6AA8" : "#9DBBE3"}"/></svg>`;
+
+// scènes: [start, eind, licht/donker, kop]; |..| = oranje blok, ~ = regelbreuk
+const SC = {
+  s1: [0, 1.4, "licht", "I didn't open my laptop for |3 days.|"],
+  s2: [1.4, 2.3, "donker", "My business kept |running.|"],
+  s3: [2.3, 4.1, "licht", "While I worked a ~ |9-hour ER shift|"],
+  s4: [4.1, 5.8, "licht", "Saturday ~ |morning|"],
+  s5: [5.8, 7.5, "licht", "Sunday"],
+  s6: [7.5, 10.0, "donker", "All I did: |tap ✅.|"],
+  s7: [10.0, 11.5, "licht", "3 ER shifts. ~ |0 hours behind.|"],  // 06-12: valt op de drop van de muziek
+  s8: [11.5, 99, "licht", "Building it in public. ~ |Follow along.|"],
+};
+const DAGEN = [
+  ["s3", "DAY 1 · 08:15", "✍️", "Content agent", "2 new posts written", "2 posts ready to check"],
+  ["s4", "DAY 2 · 07:00", "🗂️", "Content agent", "Week filled: 10 posts", "A full week of content"],
+  ["s5", "DAY 3 · 09:00", "📲", "Telegram", "Your plan for next week", "Weekly plan on my phone"],
+];
+const LAPTOP = `<div class="lap" id="lap"><div class="schaduw" id="lsch"></div><div class="iso" id="liso"><div class="doos basis"><div class="f boven"></div><div class="f voor"></div><div class="f rechts"></div></div>
+  <div class="doos deksel"><div class="f boven"></div><div class="f voor"></div><div class="f rechts"></div></div></div>
+  <div class="zz"><span id="z0">z</span><span id="z1" style="font-size:70px">z</span><span id="z2" style="font-size:48px">z</span></div></div>`;
+const scherm = (n, id) => `<div class="scherm" id="${id}"><div class="top"><span>My business</span><small>WHILE I'M AT WORK</small></div>
+  ${DAGEN.slice(0, n).map(([, , ic, b, s], i) => `<div class="rij" id="${id}_${i}"><i>${ic}</i><div><b>${b}</b><span>${s}</span></div><span class="ok">✓ done</span></div>`).join("")}</div>`;
+const TEL = `<div class="tel" id="tel"><div class="knop-r"></div><div class="scr"><div class="eiland"></div>
+  <div class="kopbalk"><i>${LOGO(40)}</i><div><b>Content bot</b><span>online</span></div></div>
+  <div class="bubbel" id="bub"><small>NEW POST READY</small>"Stop quitting at zero yeses."</div>
+  <div class="knoppen" id="kno"><div id="ok6">✅ Approve<div class="ring" id="ri6"></div></div><div>✏️ Edit</div></div></div></div><div class="hand" id="hand6">👆</div>`;
+
+const inhoud = {
+  s1: LAPTOP,
+  s3: `<div class="chip" id="c_s3"><span>${DAGEN[0][1]}</span></div>${scherm(0, "sch_s3")}<div class="melding" id="m_s3"><div class="ic">${DAGEN[0][2]}</div><div><b>${DAGEN[0][3]}</b><span>${DAGEN[0][4]}</span></div></div><div class="vink" id="v_s3">✓ ${DAGEN[0][5]}</div>`,
+  s4: `<div class="chip" id="c_s4"><span>${DAGEN[1][1]}</span></div>${scherm(1, "sch_s4")}<div class="melding" id="m_s4"><div class="ic">${DAGEN[1][2]}</div><div><b>${DAGEN[1][3]}</b><span>${DAGEN[1][4]}</span></div></div><div class="vink" id="v_s4">✓ ${DAGEN[1][5]}</div>`,
+  s5: `<div class="chip" id="c_s5"><span>${DAGEN[2][1]}</span></div>${scherm(2, "sch_s5")}<div class="melding" id="m_s5"><div class="ic">${DAGEN[2][2]}</div><div><b>${DAGEN[2][3]}</b><span>${DAGEN[2][4]}</span></div></div><div class="vink" id="v_s5">✓ ${DAGEN[2][5]}</div>`,
+  s6: TEL,
+  s7: `<div class="voet" id="voet">${LOGO(64, 1)}@insightance.ai</div>`,
+  s8: `<div class="profiel" id="pr8"><div class="av">${LOGO(120, 1)}</div><div style="font:800 54px Inter">insightance.ai</div><div style="font:600 34px Inter;color:#8a857c">AI without the hype ⚡</div>
+       <div class="volg" id="kn8"><span id="kt8">Follow</span><div class="ring" id="ri8" style="border-color:#FF5A1F"></div></div></div><div class="hand" id="hand8">👆</div>`,
+};
+$("scenes").innerHTML = Object.entries(SC).map(([id, [, , soort, kop]]) =>
+  `<div class="sc ${soort}" id="${id}"><div class="kop${id === "s2" ? " mid" : ""}" data-k="${kop}"></div>${inhoud[id] || ""}</div>`).join("");
+
+// kop-woorden poppen kort na elkaar in op de beat (geen stem)
+const KOP = {};
+document.querySelectorAll(".kop").forEach((el) => {
+  const id = el.closest(".sc").id, delen = el.dataset.k.split(/(\|[^|]+\|)/).filter(Boolean), woorden = [];
+  delen.forEach((d) => { if (d.startsWith("|")) woorden.push({ w: d.slice(1, -1), b: 1 }); else d.trim().split(/\s+/).filter(Boolean).forEach((w) => woorden.push(w === "~" ? { br: 1 } : { w, b: 0 })); });
+  el.innerHTML = woorden.map((x) => x.br ? "<br>" : `<span class="w">${x.b ? `<b>${x.w}</b>` : x.w}</span>`).join(" ");
+  if (["s3", "s4", "s5"].includes(id)) { el.style.top = "300px"; el.style.fontSize = "76px"; }
+  if (id === "s6") { el.style.top = "260px"; el.style.fontSize = "100px"; }
+  if (id === "s7") el.style.top = "600px";
+  const a = SC[id][0], stap = id === "s1" ? 0 : 0.09;
+  KOP[id] = [...el.querySelectorAll(".w")].map((w, i) => [w, id === "s1" ? -1 : a + 0.04 + i * stap]);
+});
+
+function scene(id, t) {
+  const [a, e] = SC[id], el = $(id), aan = t >= a && t < e;
+  el.style.opacity = aan ? 1 : 0;
+  KOP[id].forEach(([w, ta]) => pop(w, t, ta, id === "s2" ? 1.5 : 0.6, 0.22));
+}
+
+function zet(t) {
+  Object.keys(SC).forEach((id) => scene(id, t));
+  const cut = Object.values(SC).map((x) => x[0]).filter((x) => x > 0).find((x) => t >= x && t < x + 0.06);
+  $("flits").style.opacity = cut !== undefined ? 0.15 * (1 - (t - cut) / 0.06) : 0;
+
+  // 1: dichte laptop zweeft, schaduw ademt mee, zZz verschijnt letter voor letter
+  const zweef = Math.sin(t * 3.2) * 16;
+  $("liso").style.transform = `translateY(${zweef}px) rotateX(58deg) rotateZ(${-32 + Math.sin(t * 1.6) * 2}deg)`;
+  $("lsch").style.transform = `scale(${1 - zweef / 160})`; $("lsch").style.opacity = 0.85 - zweef / 60;
+  [0.25, 0.45, 0.65].forEach((a, i) => { const z = $(`z${i}`); z.style.opacity = t >= a ? 1 : 0; z.style.transform = `translateY(${(1 - uit(k(t, a, 0.25))) * 30 - Math.sin(t * 4 + i) * 6}px)`; });
+
+  // 2: donker, "running" knalt erin (pop van groot naar normaal) met een korte schok
+  const sch = t >= 1.5 && t < 1.75 ? Math.sin(t * 90) * 10 * (1 - (t - 1.5) / 0.25) : 0;
+  $("s2").querySelector(".kop").style.translate = `${sch}px 0`;
+
+  // 3-5: chip, zwevend scherm, melding vliegt van boven in en schuift op zijn plek, groen vinkje
+  DAGEN.forEach(([id], i) => {
+    const a = SC[id][0];
+    pop($(`c_${id}`), t, a + 0.02, 0.6, 0.25);
+    const sch = $(`sch_${id}`);
+    sch.style.transform = `perspective(1600px) rotateX(${8 + Math.sin(t * 2) * 2}deg) rotateY(${-10 + Math.sin(t * 1.4) * 3}deg) translateY(${Math.sin(t * 2.6) * 12 + (1 - uit(k(t, a, 0.3))) * 60}px)`;
+    const m = $(`m_${id}`), pin = uit(k(t, a + 0.25, 0.3)), pweg = uit(k(t, a + 1.0, 0.3));
+    m.style.opacity = t >= a + 0.25 ? 1 - pweg : 0;
+    m.style.transform = `translateY(${(1 - pin) * -500 + pweg * 330}px) scale(${1 - 0.15 * pweg}) rotate(${(1 - pin) * -6}deg)`;
+    pop($(`v_${id}`), t, a + 1.05, 0.5, 0.3);
+  });
+  // nieuwe rij van vandaag schuift het scherm in (als derde element in elk scherm na de vorige dagen)
+  [["s3", 0], ["s4", 1], ["s5", 2]].forEach(([id, n]) => {
+    const sch = $(`sch_${id}`); let r = sch.querySelector(".vandaag");
+    if (!r) { const [, , ic, b, s] = DAGEN[n]; sch.insertAdjacentHTML("beforeend", `<div class="rij vandaag"><i>${ic}</i><div><b>${b}</b><span>${s}</span></div><span class="ok">✓ done</span></div>`); r = sch.querySelector(".vandaag"); }
+    const a = SC[id][0] + 1.0, p = uit(k(t, a, 0.3));
+    r.style.opacity = t >= a ? p : 0; r.style.transform = `translateY(${(1 - p) * -30}px)`;
+    r.style.background = t >= a && t < a + 0.6 ? `rgba(255,90,31,${0.08 * (1 - (t - a) / 0.6)})` : "transparent";
+  });
+
+  // 6: zilveren telefoon schuift van onder in, bericht, knoppen, hand tikt op Approve
+  const pt = uit(k(t, 7.55, 0.45)); $("tel").style.transform = `translateY(${(1 - pt) * 900 + Math.sin(t * 2.4) * 6}px) rotate(${(1 - pt) * 6}deg)`;
+  const pb = uit(k(t, 8.0, 0.25)); $("bub").style.opacity = t >= 8.0 ? pb : 0; $("bub").style.transform = `translateY(${(1 - pb) * 20}px)`;
+  const pk = uit(k(t, 8.2, 0.25)); $("kno").style.opacity = t >= 8.2 ? pk : 0;
+  const TAP = 8.9, druk = t >= TAP && t < TAP + 0.18, aan = t >= TAP + 0.1;
+  $("ok6").style.background = aan ? "#1C9C5A" : "#2a2f36"; $("ok6").style.transform = `scale(${druk ? 0.92 : aan ? 1 + 0.06 * (1 - k(t, TAP + 0.1, 0.3)) : 1})`;
+  $("ri6").style.opacity = aan ? 1 - k(t, TAP + 0.1, 0.5) : 0; $("ri6").style.transform = `scale(${1 + 0.2 * k(t, TAP + 0.1, 0.5)})`;
+  const r = $("ok6").getBoundingClientRect(), h = $("hand6"), ph = uit(k(t, TAP - 0.45, 0.4)), terug = uit(k(t, TAP + 0.2, 0.35));
+  h.style.opacity = t >= TAP - 0.45 ? 1 - terug : 0;
+  h.style.left = `${r.left + r.width / 2 - 30 + 140 * (1 - ph) + 60 * terug}px`; h.style.top = `${r.top + r.height / 2 - 20 + 380 * (1 - ph) + (druk ? 10 : 0) + 240 * terug}px`;
+
+  // 7: slot op de drop, logo glijdt erin
+  const pv = uit(k(t, 10.4, 0.3)); $("voet").style.opacity = t >= 10.4 ? pv : 0; $("voet").style.transform = `translateY(${(1 - pv) * 30}px)`;
+  const sk = t >= 10.05 && t < 10.3 ? Math.sin(t * 90) * 8 * (1 - (t - 10.05) / 0.25) : 0; $("s7").querySelector(".kop").style.translate = `${sk}px 0`;
+
+  // 8: profielkaart veert omhoog, hand tikt op Follow, knop wordt "Following ✓", daarna rustig uitlopen op de muziek
+  const pp = veer(k(t, 11.55, 0.45)); $("pr8").style.transform = `translateY(${(1 - pp) * 160 + Math.sin(t * 2.4) * 8}px) scale(${0.9 + 0.1 * pp})`;
+  const FT = 12.9, fdruk = t >= FT && t < FT + 0.18, volg = t >= FT + 0.12;
+  $("kn8").style.background = volg ? "#E8E3D9" : "#FF5A1F"; $("kn8").style.color = volg ? "#141414" : "#fff";
+  $("kn8").style.transform = `scale(${fdruk ? 0.93 : 1})`; $("kt8").textContent = volg ? "Following ✓" : "Follow";
+  $("ri8").style.opacity = volg ? 1 - k(t, FT + 0.12, 0.6) : 0; $("ri8").style.transform = `scale(${1 + 0.25 * k(t, FT + 0.12, 0.6)})`;
+  const r8 = $("kn8").getBoundingClientRect(), h8 = $("hand8"), ph8 = uit(k(t, FT - 0.5, 0.45)), tr8 = uit(k(t, FT + 0.25, 0.4));
+  h8.style.opacity = t >= FT - 0.5 ? 1 - tr8 : 0;
+  h8.style.left = `${r8.left + r8.width / 2 + 40 + 140 * (1 - ph8) + 60 * tr8}px`; h8.style.top = `${r8.top + r8.height / 2 - 20 + 400 * (1 - ph8) + (fdruk ? 10 : 0) + 260 * tr8}px`;
+}
+document.fonts.ready.then(() => zet(0));
+animeer(18000, () => zet(window.__klok / 1000));
+window.__hook = function () {};
+zet(0);
+</script>
+</body></html>

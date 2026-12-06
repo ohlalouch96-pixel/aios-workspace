@@ -1,0 +1,138 @@
+{
+ "demo": "drie_dagen",
+ "kleurenset": "creme",
+ "hook": "I didn't open my laptop for *3 days.*",
+ "stappen": [
+  {
+   "doe": "wacht",
+   "s": 13.45
+  }
+ ],
+ "muziek_mix": [
+  {
+   "bron": "motivational-beat-526517.mp3",
+   "van": 0.7,
+   "op": 0.0,
+   "tot": 14.6,
+   "doel": -22,
+   "fi": 0.05,
+   "fo": 0.7
+  }
+ ],
+ "geluid": [
+  {
+   "s": "swoosh",
+   "t": 1.4
+  },
+  {
+   "s": "swoosh",
+   "t": 2.3,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 4.1,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 5.8,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 7.5
+  },
+  {
+   "s": "plop",
+   "t": 0.25,
+   "vol": 0.25
+  },
+  {
+   "s": "plop",
+   "t": 0.45,
+   "vol": 0.25
+  },
+  {
+   "s": "plop",
+   "t": 0.65,
+   "vol": 0.25
+  },
+  {
+   "s": "stempel",
+   "t": 1.5,
+   "vol": 0.8
+  },
+  {
+   "s": "plop",
+   "t": 2.55,
+   "vol": 0.4
+  },
+  {
+   "s": "check",
+   "t": 3.35,
+   "vol": 0.5
+  },
+  {
+   "s": "plop",
+   "t": 4.35,
+   "vol": 0.4
+  },
+  {
+   "s": "check",
+   "t": 5.15,
+   "vol": 0.5
+  },
+  {
+   "s": "plop",
+   "t": 6.05,
+   "vol": 0.4
+  },
+  {
+   "s": "check",
+   "t": 6.85,
+   "vol": 0.5
+  },
+  {
+   "s": "plop",
+   "t": 8.0,
+   "vol": 0.4
+  },
+  {
+   "s": "klik",
+   "t": 8.9,
+   "vol": 0.8
+  },
+  {
+   "s": "ding",
+   "t": 9.0,
+   "hz": 1319,
+   "vol": 0.5
+  },
+  {
+   "s": "swoosh",
+   "t": 10.0
+  },
+  {
+   "s": "klap",
+   "t": 10.05,
+   "vol": 0.6
+  },
+  {
+   "s": "swoosh",
+   "t": 11.5,
+   "klein": true
+  },
+  {
+   "s": "klik",
+   "t": 12.9,
+   "vol": 0.8
+  },
+  {
+   "s": "ding",
+   "t": 13.02,
+   "hz": 1568,
+   "vol": 0.5
+  }
+ ]
+}
