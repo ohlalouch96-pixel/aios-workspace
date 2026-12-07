@@ -56,3 +56,6 @@ logs/
 # ─── AIOS SPECIFIC ───────────────────────────────────────────────────────────
 # Temporary processing files — regenerated as needed
 .tmp/
+
+# Tijdelijke Word-bestanden (open documenten)
+~$*
