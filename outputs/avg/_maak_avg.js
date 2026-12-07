@@ -64,18 +64,43 @@ const TABEL = (kop, rijen, breed) => new Table({
     })) })),
   ],
 });
-const LOGO_W = 742, LOGO_H = 146;
+const LOGO_W = 1168, LOGO_H = 184;
 const LOGO = fs.readFileSync(path.join(__dirname, "logo-kop.png"));
 const kop = (titel) => new Header({ children: [new Paragraph({
-  children: [new ImageRun({ type: "png", data: LOGO, transformation: { width: 150, height: Math.round(150 * LOGO_H / LOGO_W) } }),
+  children: [new ImageRun({ type: "png", data: LOGO, transformation: { width: 160, height: Math.round(160 * LOGO_H / LOGO_W) } }),
     new TextRun({ text: "	" + titel, size: 16, color: "6B7280" })],
   tabStops: [{ type: "right", position: 9026 }],
   border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "1D4ED8", space: 6 } },
   spacing: { after: 240 },
 })] });
-const IN = "........................................................";
+const IN = "";
+// Nette ondertekening: twee kolommen zonder rasters, met invullijnen
+const lijn = { style: BorderStyle.SINGLE, size: 4, color: "9AA6B8" };
+const geen = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+const VELD = (label, waarde, hoog) => [
+  new Paragraph({ children: [new TextRun({ text: label.toUpperCase(), size: 15, color: "6B7280", characterSpacing: 20 })], spacing: { before: 200, after: 40 } }),
+  new Paragraph({ children: [new TextRun({ text: waarde || "", size: 22 })], border: { bottom: lijn }, spacing: { after: 0, before: hoog ? hoog : 0 } }),
+];
+const KOLOM = (titel, v) => new TableCell({
+  width: { size: 4313, type: WidthType.DXA },
+  borders: { top: { style: BorderStyle.SINGLE, size: 18, color: NAVY }, bottom: geen, left: geen, right: geen },
+  margins: { top: 160, bottom: 0, left: 0, right: 0 },
+  children: [
+    new Paragraph({ children: [new TextRun({ text: titel, bold: true, color: NAVY, size: 24 })], spacing: { after: 40 } }),
+    ...VELD("Naam", v.naam), ...VELD("Functie", v.functie), ...VELD("Plaats", v.plaats), ...VELD("Datum", ""), ...VELD("Handtekening", "", 1000),
+  ],
+});
+const TEKENVAK = () => new Table({
+  width: { size: 9026, type: WidthType.DXA }, columnWidths: [4313, 400, 4313],
+  borders: { top: geen, bottom: geen, left: geen, right: geen, insideHorizontal: geen, insideVertical: geen },
+  rows: [new TableRow({ cantSplit: true, children: [
+    KOLOM("Namens de Klant", {}),
+    new TableCell({ width: { size: 400, type: WidthType.DXA }, borders: { top: geen, bottom: geen, left: geen, right: geen }, children: [new Paragraph("")] }),
+    KOLOM("Namens Insightance", { naam: "Oussama Hlalouch", functie: "Eigenaar", plaats: "Amsterdam" }),
+  ] })],
+});
 const voet = () => new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-  new TextRun({ text: "Verwerkersovereenkomst Insightance, model december 2026  |  pagina ", size: 16, color: "6B7280" }),
+  new TextRun({ text: "Verwerkersovereenkomst Insightance, versie december 2026  |  pagina ", size: 16, color: "6B7280" }),
   new TextRun({ children: [PageNumber.CURRENT], size: 16, color: "6B7280" }),
 ] })] });
 
@@ -85,7 +110,7 @@ const contract = [
   P("Versie december 2026", { spacing: { after: 240 } }),
   H1("Partijen"),
   P("**1. De verwerkingsverantwoordelijke**, hierna: “de Klant”"),
-  TABEL(["Gegeven", "In te vullen"], [
+  TABEL(["Gegeven", "Invulling"], [
     ["Bedrijfsnaam", IN], ["KvK-nummer", IN], ["Adres", IN], ["Vertegenwoordigd door (naam en functie)", IN], ["E-mail", IN],
   ], [3200, 5826]),
   P(""),
@@ -136,7 +161,7 @@ const contract = [
   L("7.1", "De Klant geeft Insightance algemene toestemming om de subverwerkers uit Bijlage 3 in te schakelen."),
   L("7.2", "Wil Insightance een nieuwe subverwerker inschakelen of een bestaande vervangen, dan meldt zij dat minstens 14 dagen vooraf Schriftelijk aan de Klant. De Klant kan binnen die 14 dagen met redenen bezwaar maken. Komen partijen er dan samen niet uit, dan mag de Klant de Opdracht beëindigen voor het deel waarvoor de nieuwe subverwerker nodig is."),
   L("7.3", "Insightance legt elke subverwerker minstens dezelfde privacyverplichtingen op als in deze overeenkomst staan. Insightance blijft tegenover de Klant verantwoordelijk voor wat haar subverwerkers doen."),
-  L("7.4", "Systemen die de Klant zelf afneemt, zoals zijn eigen e-mailaccount (Google of Microsoft), boekhoudpakket (bijvoorbeeld Exact Online) of WhatsApp Business-account (Meta), zijn geen subverwerkers van Insightance. De Klant heeft daarvoor een eigen overeenkomst met die leverancier. Insightance sluit er alleen op aan, met de toegang die de Klant haar geeft. Deze systemen staan ter informatie in Bijlage 1."),
+  L("7.4", "Systemen die de Klant zelf afneemt, zoals zijn eigen e-mailaccount (Google of Microsoft), boekhoudpakket (bijvoorbeeld Exact Online) of WhatsApp Business-account (Meta), zijn geen subverwerkers van Insightance. De Klant heeft daarvoor een eigen overeenkomst met die leverancier. Insightance sluit er alleen op aan, met de toegang die de Klant haar geeft."),
 
   H1("Artikel 8. Doorgifte buiten de Europese Economische Ruimte"),
   L("8.1", "Insightance verwerkt persoonsgegevens zoveel mogelijk binnen de Europese Economische Ruimte (EER). De server van Insightance staat in Duitsland."),
@@ -188,75 +213,44 @@ const contract = [
 
   PB(),
   H1("Ondertekening"),
-  P("Aldus overeengekomen en ondertekend:"),
-  TABEL(["Namens de Klant", "Namens Insightance"], [
-    ["Naam: " + "....................................", "Naam: Oussama Hlalouch"],
-    ["Functie: " + "....................................", "Functie: eigenaar"],
-    ["Plaats: " + "....................................", "Plaats: Amsterdam"],
-    ["Datum: " + "....................................", "Datum: ...................................."],
-    ["Handtekening:||||", "Handtekening:||||"],
-  ], [4513, 4513]),
+  P("Aldus overeengekomen en ondertekend:", { spacing: { after: 240 } }),
+  TEKENVAK(),
 ];
 
 // ================= BIJLAGE 1 =================
 const bijlage1 = [
   PB(),
-  H1("Bijlage 1. Gegevens van deze opdracht (per klant invullen)"),
+  H1("Bijlage 1. Gegevens van deze opdracht"),
   P("Deze bijlage beschrijft de Opdracht en de persoonsgegevens die daarbij worden verwerkt. Krijgt de Klant later een nieuwe oplossing, dan wordt een nieuwe of aangevulde Bijlage 1 opgesteld, met datum."),
   H2("1. De oplossing"),
-  TABEL(["Onderdeel", "In te vullen"], [
-    ["Naam van de oplossing", IN],
-    ["Wat doet de oplossing? (in 2 tot 3 zinnen)", "Bijvoorbeeld: ontbrekende stukken per klant opvragen en herinneringen sturen; concept-antwoorden op klantmails klaarzetten; betalingen koppelen aan facturen; binnengekomen documenten sorteren.|" + IN],
-    ["Gekozen variant (aankruisen)", "☐ Variant Onderhoud (draait op server van Insightance, doorlopend beheer)|☐ Variant Overdracht (bouwen en overdragen, daarna geen toegang)"],
-    ["Startdatum", IN],
-    ["Verwachte datum overdracht (alleen Variant Overdracht)", IN],
+  TABEL(["Onderdeel", "Invulling"], [
+    ["Naam van de oplossing", ""],
+    ["Wat doet de oplossing (doel van de verwerking)", ""],
+    ["Gekozen variant", "\u2610 Variant Onderhoud (draait op server van Insightance, doorlopend beheer)|\u2610 Variant Overdracht (bouwen en overdragen, daarna geen toegang)"],
+    ["Startdatum", ""],
+    ["Verwachte datum overdracht (alleen Variant Overdracht)", ""],
   ], [3200, 5826]),
-  H2("2. Welke persoonsgegevens (aankruisen)"),
-  TABEL(["Soort gegevens", "Ja", "Toelichting"], [
-    ["Naam, adres, e-mail, telefoonnummer", "☐", ""],
-    ["Inhoud van e-mails en berichten (ook WhatsApp)", "☐", ""],
-    ["Financiële gegevens (facturen, betalingen, banktransacties, IBAN)", "☐", ""],
-    ["Documenten van klanten (loonstroken, jaaropgaven, contracten)", "☐", ""],
-    ["Kopie identiteitsbewijs en/of BSN (alleen bij wettelijke plicht, zoals de Wwft)", "☐", "Grondslag: " + "...................."],
-    ["Gegevens van medewerkers van de Klant (naam, e-mail, inloggegevens)", "☐", ""],
-    ["Overig", "☐", IN],
-  ], [5000, 700, 3326]),
-  P("Bijzondere persoonsgegevens (zoals gezondheid, religie, strafrechtelijke gegevens) worden **niet** verwerkt, tenzij hier uitdrukkelijk anders staat: " + "...................................."),
+  H2("2. Welke persoonsgegevens"),
+  TABEL(["Soort gegevens", "Van toepassing"], [
+    ["Naam, adres, e-mail, telefoonnummer", "\u2610"],
+    ["Inhoud van e-mails en berichten (ook WhatsApp)", "\u2610"],
+    ["Financiële gegevens (facturen, betalingen, banktransacties, IBAN)", "\u2610"],
+    ["Documenten van klanten (loonstroken, jaaropgaven, contracten)", "\u2610"],
+    ["Kopie identiteitsbewijs en/of BSN (alleen bij een wettelijke plicht, zoals de Wwft)", "\u2610"],
+    ["Gegevens van medewerkers van de Klant (naam, e-mail, inloggegevens)", "\u2610"],
+  ], [7400, 1626]),
+  P("Bijzondere persoonsgegevens (zoals gezondheid, religie of strafrechtelijke gegevens) worden niet verwerkt."),
   H2("3. Van wie (betrokkenen)"),
-  TABEL(["Betrokkenen", "Ja"], [
-    ["Klanten van de Klant (en hun contactpersonen)", "☐"],
-    ["Medewerkers van de Klant", "☐"],
-    ["Leveranciers of andere relaties van de Klant", "☐"],
-    ["Overig: " + "....................................", "☐"],
-  ], [8000, 1026]),
-  H2("4. Doel en bewaartermijnen"),
-  TABEL(["Onderdeel", "In te vullen"], [
-    ["Doel van de verwerking", "Uitvoeren van de Opdracht zoals beschreven onder 1. " + "...................................."],
-    ["Hoe lang bewaart de oplossing gegevens?", "Bijvoorbeeld: berichten en documenten maximaal 90 dagen; logbestanden maximaal 30 dagen; daarna automatisch verwijderd.|" + IN],
-    ["Na afloop van de overeenkomst", "Teruggeven en verwijderen binnen 30 dagen (artikel 12); bij Variant Overdracht direct na de overdracht."],
+  TABEL(["Betrokkenen", "Van toepassing"], [
+    ["Klanten van de Klant (en hun contactpersonen)", "\u2610"],
+    ["Medewerkers van de Klant", "\u2610"],
+    ["Leveranciers of andere relaties van de Klant", "\u2610"],
+  ], [7400, 1626]),
+  H2("4. Bewaartermijn en contactpersoon"),
+  TABEL(["Onderdeel", "Invulling"], [
+    ["Hoe lang bewaart de oplossing gegevens", ""],
+    ["Contactpersoon van de Klant bij een datalek (naam, e-mail, telefoon)", ""],
   ], [3200, 5826]),
-  H2("5. Systemen van de Klant waar de oplossing op aansluit"),
-  P("Deze systemen neemt de Klant zelf af; het zijn geen subverwerkers van Insightance (artikel 7.4)."),
-  TABEL(["Systeem", "Ja", "Account van de Klant"], [
-    ["E-mail: Google Workspace / Gmail", "☐", IN],
-    ["E-mail: Microsoft 365 / Outlook", "☐", IN],
-    ["Boekhoudpakket (bijv. Exact Online)", "☐", IN],
-    ["WhatsApp Business (Meta), eigen account van de Klant", "☐", IN],
-    ["Overig", "☐", IN],
-  ], [4000, 700, 4326]),
-  H2("6. Subverwerkers van Insightance voor deze opdracht"),
-  TABEL(["Subverwerker", "Gebruikt", "Opmerking"], [
-    ["Hetzner Online GmbH (hosting, Duitsland)", "☐", "Alleen bij Variant Onderhoud, of tijdelijk tijdens bouw/test"],
-    ["Anthropic (Claude API, AI-verwerking, VS)", "☐", "Standaardcontractbepalingen (artikel 8)"],
-    ["Meta Platforms (WhatsApp Business), alleen als het WhatsApp-account door Insightance wordt beheerd", "☐", "Voorwaarden en verwerkersafspraken van Meta voor WhatsApp Business"],
-    ["Overig", "☐", IN],
-  ], [4000, 1026, 4000]),
-  H2("7. Contactpersonen"),
-  TABEL(["Rol", "Naam", "E-mail en telefoon"], [
-    ["Contactpersoon Klant voor datalekken", "....................", "...................................."],
-    ["Contactpersoon Klant voor privacy (indien anders)", "....................", "...................................."],
-    ["Contactpersoon Insightance", "Oussama Hlalouch", "oussama@insightance.ai"],
-  ], [3200, 2400, 3426]),
 ];
 
 // ================= BIJLAGE 2 =================
@@ -295,14 +289,14 @@ const bijlage2 = [
 const bijlage3 = [
   PB(),
   H1("Bijlage 3. Subverwerkers"),
-  P("Dit zijn de partijen die Insightance kan inschakelen bij het verwerken van persoonsgegevens voor de Klant. In Bijlage 1 staat welke voor een bepaalde opdracht worden gebruikt."),
+  P("Dit zijn de partijen die Insightance kan inschakelen bij het verwerken van persoonsgegevens voor de Klant."),
   TABEL(["Subverwerker", "Wat doet deze partij", "Waar", "Waarborg"], [
     ["Hetzner Online GmbH, Gunzenhausen (Duitsland)", "Hosting van de server waarop de oplossing draait", "Duitsland (EU)", "Verwerkersovereenkomst (AV-Vertrag) met Insightance"],
     ["Anthropic PBC, San Francisco (Verenigde Staten)", "AI-verwerking via de Claude API (bijvoorbeeld tekst lezen, samenvatten, concept-antwoord maken)", "Verenigde Staten", "Data Processing Addendum met EU-standaardcontractbepalingen (2021); API-gegevens worden niet gebruikt voor training"],
     ["Meta Platforms Ireland Ltd. (alleen als Insightance het WhatsApp Business-account beheert)", "Versturen en ontvangen van WhatsApp-berichten", "EU, met mogelijke doorgifte naar de VS", "Verwerkersvoorwaarden van Meta voor WhatsApp Business; doorgifte op basis van de EU-standaardcontractbepalingen of het EU-VS Data Privacy Framework"],
   ], [2300, 2700, 1500, 2526]),
   P(""),
-  P("Systemen die de Klant zelf afneemt (zoals Google, Microsoft, Exact Online of een eigen WhatsApp Business-account) zijn geen subverwerkers van Insightance; zie artikel 7.4 en Bijlage 1 onderdeel 5."),
+  P("Systemen die de Klant zelf afneemt (zoals Google, Microsoft, Exact Online of een eigen WhatsApp Business-account) zijn geen subverwerkers van Insightance; zie artikel 7.4."),
   P("Laatst bijgewerkt: december 2026."),
 ];
 
@@ -463,7 +457,7 @@ const uitleg = [
   B("Eén overeenkomst per klant. Tweede klus bij dezelfde klant: alleen Bijlage 1 aanvullen."),
   H1("2. Wat vul je per klant in?"),
   B("**Voorblad (Partijen):** bedrijfsnaam, KvK, adres, wie tekent, e-mail."),
-  B("**Bijlage 1:** de oplossing en de variant (Onderhoud of Overdracht), welke gegevens, van wie, bewaartermijnen, welke systemen van de klant, welke subverwerkers, en de contactpersoon voor datalekken."),
+  B("**Bijlage 1:** naam en doel van de oplossing, de variant (Onderhoud of Overdracht), start- en overdrachtsdatum, welke gegevens en van wie (aankruisen), hoe lang de oplossing gegevens bewaart, en de contactpersoon van de klant bij een datalek. Claude vult dit zoveel mogelijk voor je in."),
   B("Artikel 1 tot en met 16, Bijlage 2 en Bijlage 3 laat je staan."),
   B("Sla per klant een eigen kopie op, bijvoorbeeld “Verwerkersovereenkomst Insightance - [klantnaam] - [datum].docx”. Deze ingevulde versies NIET in de openbare GitHub-map zetten."),
   H1("3. Ondertekenen"),
