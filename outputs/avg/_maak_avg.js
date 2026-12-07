@@ -353,7 +353,7 @@ const av = [
 
   H1("Artikel 7. Oplevering en acceptatie"),
   L("7.1", "Als de Oplossing klaar is, meldt Insightance dat aan de Klant en laat zij zien hoe de Oplossing werkt."),
-  L("7.2", "De Klant heeft daarna **10 werkdagen** om de Oplossing te testen en eventuele fouten Schriftelijk en zo concreet mogelijk te melden. Een fout is iets wat niet werkt zoals in het Voorstel is afgesproken."),
+  L("7.2", "De Klant heeft daarna **7 werkdagen** om de Oplossing te testen en eventuele fouten Schriftelijk en zo concreet mogelijk te melden. Een fout is iets wat niet werkt zoals in het Voorstel is afgesproken."),
   L("7.3", "Gemelde fouten lost Insightance kosteloos en binnen redelijke tijd op. Daarna heeft de Klant 5 werkdagen om alleen die oplossingen te controleren."),
   L("7.4", "De Oplossing geldt als geaccepteerd zodra: de Klant haar Schriftelijk goedkeurt, of de testtermijn voorbij is zonder dat er fouten zijn gemeld, of de Klant de Oplossing in gebruik neemt voor zijn gewone werk. Kleine fouten die het gebruik niet echt hinderen, houden de acceptatie niet tegen; die lost Insightance daarna op."),
   L("7.5", "Wensen die niet in het Voorstel stonden, zijn geen fouten. Die kunnen als meerwerk worden uitgevoerd."),
