@@ -74,8 +74,6 @@ const voet = () => new Footer({ children: [new Paragraph({ alignment: AlignmentT
 const contract = [
   new Paragraph({ style: "Title", children: [new TextRun("Verwerkersovereenkomst")] }),
   P("Model van Insightance, versie december 2026", { spacing: { after: 240 } }),
-  KADER(["**Let op: dit is geen juridisch advies.** Dit model is zorgvuldig opgesteld op basis van artikel 28 van de AVG, de richtlijnen van de Autoriteit Persoonsgegevens en gangbare Nederlandse modellen (zoals de Data Pro Code van NLdigital). Laat het controleren door een deskundige voordat je het gebruikt.",
-    "Hoe gebruik je dit document: artikel 1 tot en met 16 zijn voor elke klant hetzelfde. Per klant vul je alleen het voorblad hieronder en Bijlage 1 in. Bijlage 2 (beveiliging) en Bijlage 3 (subverwerkers) houd je actueel."]),
   H1("Partijen"),
   P("**1. De verwerkingsverantwoordelijke**, hierna: “de Klant”"),
   TABEL(["Gegeven", "In te vullen"], [
@@ -195,7 +193,7 @@ const contract = [
 const bijlage1 = [
   PB(),
   H1("Bijlage 1. Gegevens van deze opdracht (per klant invullen)"),
-  P("Vul dit blad per klant in. Krijgt dezelfde klant later een nieuwe oplossing, vul dan een nieuwe Bijlage 1 in of vul deze aan, met datum."),
+  P("Deze bijlage beschrijft de Opdracht en de persoonsgegevens die daarbij worden verwerkt. Krijgt de Klant later een nieuwe oplossing, dan wordt een nieuwe of aangevulde Bijlage 1 opgesteld, met datum."),
   H2("1. De oplossing"),
   TABEL(["Onderdeel", "In te vullen"], [
     ["Naam van de oplossing", IN],
@@ -309,8 +307,7 @@ const contractDoc = new Document({
 const av = [
   new Paragraph({ style: "Title", children: [new TextRun("Algemene voorwaarden")] }),
   P("Insightance, versie december 2026", { spacing: { after: 240 } }),
-  KADER(["**Let op: dit is geen juridisch advies.** Deze voorwaarden zijn zorgvuldig opgesteld en volgen de opbouw van gangbare voorwaarden in de IT-sector (zoals de NLdigital Voorwaarden), maar dan kort en in gewone taal. Laat ze controleren door een deskundige voordat je ze gebruikt.",
-    "Insightance is een eenmanszaak van Oussama Hlalouch, ingeschreven bij de KvK onder nummer 42220238, e-mail oussama@insightance.ai, website insightance.ai."]),
+  P("Insightance is een eenmanszaak van Oussama Hlalouch, ingeschreven bij de KvK onder nummer 42220238, e-mail oussama@insightance.ai, website insightance.ai."),
 
   H1("Artikel 1. Begrippen"),
   B("**Insightance:** de eenmanszaak Insightance (KvK 42220238), eigenaar Oussama Hlalouch."),
