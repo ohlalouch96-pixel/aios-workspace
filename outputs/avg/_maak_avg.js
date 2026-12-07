@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell,
-  WidthType, ShadingType, BorderStyle, LevelFormat, PageBreak, Footer, PageNumber, Header,
+  WidthType, ShadingType, BorderStyle, LevelFormat, PageBreak, Footer, PageNumber, Header, ImageRun,
 } = require("docx");
 
 const UIT = process.argv[2];
@@ -64,6 +64,15 @@ const TABEL = (kop, rijen, breed) => new Table({
     })) })),
   ],
 });
+const LOGO_W = 742, LOGO_H = 146;
+const LOGO = fs.readFileSync(path.join(__dirname, "logo-kop.png"));
+const kop = (titel) => new Header({ children: [new Paragraph({
+  children: [new ImageRun({ type: "png", data: LOGO, transformation: { width: 150, height: Math.round(150 * LOGO_H / LOGO_W) } }),
+    new TextRun({ text: "	" + titel, size: 16, color: "6B7280" })],
+  tabStops: [{ type: "right", position: 9026 }],
+  border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "1D4ED8", space: 6 } },
+  spacing: { after: 240 },
+})] });
 const IN = "........................................................";
 const voet = () => new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
   new TextRun({ text: "Verwerkersovereenkomst Insightance, model december 2026  |  pagina ", size: 16, color: "6B7280" }),
@@ -73,7 +82,7 @@ const voet = () => new Footer({ children: [new Paragraph({ alignment: AlignmentT
 // ================= DEEL A: CONTRACT =================
 const contract = [
   new Paragraph({ style: "Title", children: [new TextRun("Verwerkersovereenkomst")] }),
-  P("Model van Insightance, versie december 2026", { spacing: { after: 240 } }),
+  P("Versie december 2026", { spacing: { after: 240 } }),
   H1("Partijen"),
   P("**1. De verwerkingsverantwoordelijke**, hierna: “de Klant”"),
   TABEL(["Gegeven", "In te vullen"], [
@@ -299,7 +308,7 @@ const bijlage3 = [
 
 const contractDoc = new Document({
   creator: "Insightance", title: "Verwerkersovereenkomst Insightance", styles, numbering,
-  sections: [{ properties: { page: { margin: { top: 1300, bottom: 1300, left: 1440, right: 1440 } } }, footers: { default: voet() },
+  sections: [{ properties: { page: { margin: { top: 1300, bottom: 1300, left: 1440, right: 1440 } } }, headers: { default: kop("Verwerkersovereenkomst") }, footers: { default: voet() },
     children: [...contract, ...bijlage1, ...bijlage2, ...bijlage3] }],
 });
 
@@ -430,6 +439,7 @@ const av = [
 const avDoc = new Document({
   creator: "Insightance", title: "Algemene voorwaarden Insightance", styles, numbering,
   sections: [{ properties: { page: { margin: { top: 1300, bottom: 1300, left: 1440, right: 1440 } } },
+    headers: { default: kop("Algemene voorwaarden") },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
       new TextRun({ text: "Algemene voorwaarden Insightance, versie december 2026  |  pagina ", size: 16, color: "6B7280" }),
       new TextRun({ children: [PageNumber.CURRENT], size: 16, color: "6B7280" })] })] }) },
