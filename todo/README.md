@@ -95,6 +95,7 @@
 **Status:** Gepland, NA afronding van de accountants-toets (20 gesprekken, ≥50% herkent het probleem) en alleen als we er dan volledig voor gaan. Vastgelegd 25-11-2026.
 **Wat:** eigen landingspagina op insightance.ai voor accountants- en administratiekantoren, net als /webshops en /vakbedrijven. Inhoud baseren op wat uit de belgesprekken komt (pijnpunten zoals klantcontact en stukken najagen, done-for-you in plaats van nog een tool).
 **Waarom:** helpt de belronde (link na een gesprek) en de vindbaarheid op Google, Bing en ChatGPT voor deze doelgroep.
+**Update 07-12-2026 (SEO-ronde):** toets inhoudelijk geslaagd volgens Oussama (probleem bevestigd). Samen met de pagina hoort een artikel dat precies de zoekvraag beantwoordt, bv. "Stukken najagen bij klanten: zo automatiseer je het". Algemene zoekwoorden ("AI administratiekantoor") zijn bezet door Sage, Wolters Kluwer, PinkWeb, Qompose e.d.; kans zit in specifieke zoekvragen rond najagen/uitvragen. Geparkeerd omdat de week van 7-12 naar vervolgafspraken en demo's gaat (eerste betalende klant).
 
 ---
 
