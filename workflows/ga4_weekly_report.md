@@ -49,3 +49,11 @@ acties ze doen, met toe- of afname ten opzichte van de week ervoor.
 - Google Analytics Data API staat aan in Cloud-project aios-workspace-494503 (Gmail-account van Oussama).
   GA4 zelf staat op oussama@insightance.ai.
 - Fout "User does not have sufficient permissions" = Kijker-rol weg of verkeerd Property-ID.
+
+## SEO-ronde (eerste maandag van de maand, sinds 07-12-2026)
+
+- Draai na /analytics ook `python tools/gsc_report.py` (Search Console: vertoningen, klikken, positie, zoekwoorden, pagina's).
+- Toegang: service account heeft recht "Beperkt" op sc-domain:insightance.ai; Search Console API aan in aios-workspace-494503.
+- Google verbergt zoekwoorden met weinig vertoningen. 07-12: 34 vertoningen / 4 klikken sinds 14-11, zoekwoordenlijst leeg,
+  alle 4 klikken via de websiteknop van het Bedrijfsprofiel. Bing heeft geen koppeling; daar zo nodig een screenshot.
+- Zie memory project_seo_vindbaarheid voor doelen, afspraken en stand.

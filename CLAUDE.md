@@ -135,6 +135,7 @@ These are how you know your AIOS is working:
 │   ├── source_accountants.py # Accountants-/administratiekantoren verifiëren (tel, e-mail, eigenaar, grootte) → tabblad accountants-tracker
 │   ├── source_hypotheekadviseurs.py # Hypotheekadviseurs uit het SEH-register (erkendadvies.nl): regio, ketens eruit, website-check → tabblad hypotheek-tracker
 │   ├── ga4_weekly_report.py # Wekelijkse websitecijfers uit Google Analytics 4 (bronnen, UTM, pagina's, acties)
+│   ├── gsc_report.py        # Search Console-cijfers (vertoningen, klikken, zoekwoorden) voor de maandelijkse SEO-ronde
 │   ├── linkedin/            # LinkedIn Outreach Agent — zoeken/lezen/limieten/wachtrij
 │   │   ├── browser.py       # Playwright: zoeken, profielen lezen, acceptatie-check (login/zoek/lees/check)
 │   │   ├── limits.py        # Opbouwschema, daglimieten, noodstop (zie workflows/linkedin_outreach.md)
@@ -201,6 +202,7 @@ Alle business metrics worden dagelijks verzameld in `data/data.db` (SQLite).
 | Fathom | `intel/collect_fathom.py` | Meeting-opnames en transcripts |
 | Google Analytics 4 | `tools/ga4_weekly_report.py` | Websitebezoek insightance.ai: bronnen, UTM-links, pagina's, acties (wekelijks, niet in data.db) |
 | Cloudflare Web Analytics | `tools/ga4_weekly_report.py` | Cookieloze teller insightance.ai (iedereen, ook zonder akkoord), met schatting mens/mailscanner/Meta-check |
+| Google Search Console | `tools/gsc_report.py` | Vindbaarheid in Google: vertoningen, klikken, positie, zoekwoorden, pagina's (maandelijks, SEO-ronde) |
 
 **IntelOS — Meeting Intelligence:**
 - Database tabel: `meetings` (in `data/data.db`)
