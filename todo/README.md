@@ -6,6 +6,17 @@
 
 ---
 
+## Beroepsaansprakelijkheidsverzekering afsluiten
+
+**Status:** Geparkeerd sinds 2026-12-07. TRIGGER: zodra een eerste betalende klant in de buurt komt (voorstel maken, akkoord, bouwen), eerst dit regelen
+**Waarom:** Straks werkt Insightance in de administratie en mailboxen van klanten (bijv. accountantskantoren). Gaat er iets mis (verkeerde mail naar een klant, fout in afletteren), dan kan een klant schade verhalen.
+**Wat er moet gebeuren:**
+1. Offertes vergelijken voor een beroepsaansprakelijkheidsverzekering voor zzp in IT/advies (indicatie €20 tot €50 per maand).
+2. Kijken of bedrijfsaansprakelijkheid erbij moet.
+3. Afsluiten vóór de eerste betaalde klant live gaat.
+
+---
+
 ## Workshop "AI veilig in de zorg"
 
 **Status:** Gepland op 2026-11-23 (maandag): brainstorm over de presentatievorm (staat in de dagcockpit). Tweede spoor naast de accountants-toets
