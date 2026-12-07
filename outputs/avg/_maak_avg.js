@@ -93,7 +93,8 @@ const contract = [
   P("Woorden als persoonsgegevens, verwerken, betrokkene, verwerkingsverantwoordelijke, verwerker, subverwerker en inbreuk in verband met persoonsgegevens (datalek) hebben in deze overeenkomst dezelfde betekenis als in de AVG. Verder betekent:"),
   B("**Oplossing:** de automatisering die Insightance voor de Klant bouwt en eventueel beheert, zoals beschreven in Bijlage 1."),
   B("**Variant Onderhoud:** de Oplossing draait op een server van Insightance en Insightance beheert haar doorlopend."),
-  B("**Variant Overdracht:** Insightance bouwt de Oplossing en draagt haar volledig over aan de Klant, waarna Insightance geen toegang meer heeft."),
+  B("**Variant Overdracht:** Insightance bouwt de Oplossing en draagt haar volledig over aan de Klant (op een eigen server of eigen computer van de Klant), waarna Insightance geen toegang meer heeft."),
+  B("**Algemene voorwaarden:** de Algemene voorwaarden van Insightance, die bij het voorstel zijn gevoegd en ook op de Opdracht van toepassing zijn."),
   B("**Schriftelijk:** op papier of per e-mail."),
 
   H1("Artikel 2. Onderwerp en rolverdeling"),
@@ -111,7 +112,7 @@ const contract = [
   H1("Artikel 4. Looptijd en de twee varianten"),
   L("4.1", "Deze overeenkomst gaat in op de datum van ondertekening."),
   L("4.2", "**Variant Onderhoud:** de overeenkomst loopt zolang Insightance de Oplossing beheert of anderszins persoonsgegevens voor de Klant verwerkt."),
-  L("4.3", "**Variant Overdracht:** de overeenkomst geldt voor de bouw- en testperiode. Zij eindigt op het moment dat Insightance de Oplossing heeft overgedragen, alle toegang van Insightance tot de systemen van de Klant is ingetrokken en artikel 12 is uitgevoerd. Vanaf de overdracht is de Klant zelf verantwoordelijk voor de Oplossing, de hosting en de afspraken met de leveranciers die hij daarbij gebruikt."),
+  L("4.3", "**Variant Overdracht:** de overeenkomst geldt voor de bouw- en testperiode. Zij eindigt op het moment dat Insightance de Oplossing heeft overgedragen, alle toegang van Insightance tot de systemen van de Klant is ingetrokken en artikel 12 is uitgevoerd. Vanaf de overdracht is de Klant zelf verantwoordelijk voor de Oplossing, de server of computer waarop zij draait en de afspraken met de leveranciers die hij daarbij gebruikt."),
   L("4.4", "Verplichtingen die naar hun aard doorlopen, zoals geheimhouding (artikel 5) en aansprakelijkheid (artikel 13), blijven ook na het einde gelden."),
 
   H1("Artikel 5. Geheimhouding"),
@@ -161,13 +162,10 @@ const contract = [
 
   H1("Artikel 13. Aansprakelijkheid"),
   L("13.1", "Iedere partij is aansprakelijk voor schade die ontstaat doordat zij deze overeenkomst of de AVG niet nakomt."),
-  L("13.2", "De aansprakelijkheid van Insightance tegenover de Klant is, voor zover de wet dat toestaat, per jaar beperkt tot:"),
-  B("bij de **Variant Onderhoud**: het totaalbedrag dat de Klant in de 12 maanden vóór de schadeveroorzakende gebeurtenis aan Insightance heeft betaald voor de Opdracht;"),
-  B("bij de **Variant Overdracht**: het bedrag van de Opdracht (exclusief eventuele btw)."),
-  L("13.3", "Insightance is niet aansprakelijk voor indirecte schade, zoals gederfde winst, gemiste besparingen of schade door bedrijfsstilstand."),
-  L("13.4", "De beperkingen in 13.2 en 13.3 gelden niet als de schade het gevolg is van opzet of bewuste roekeloosheid van Insightance. De rechten die betrokkenen op grond van de AVG (artikel 82) zelf hebben, worden door deze overeenkomst niet beperkt."),
-  L("13.5", "Een boete die de Autoriteit Persoonsgegevens aan een partij oplegt, blijft voor rekening van die partij, tenzij de boete aantoonbaar het gevolg is van een tekortkoming van de andere partij; dan geldt artikel 13.2."),
-  L("13.6", "De Klant meldt schade zo snel mogelijk, en uiterlijk binnen 12 maanden nadat hij de schade heeft ontdekt, Schriftelijk aan Insightance."),
+  L("13.2", "Voor de omvang en de beperking van de aansprakelijkheid van Insightance geldt artikel 15 van de Algemene voorwaarden (in het kort: maximaal het bedrag dat de Klant in de 12 maanden vóór de schadeveroorzakende gebeurtenis voor de Opdracht heeft betaald, geen indirecte schade, en geen beperking bij opzet of bewuste roekeloosheid). Deze regel staat bewust op één plek, zodat beide documenten nooit iets anders zeggen."),
+  L("13.3", "De rechten die betrokkenen op grond van de AVG (artikel 82) zelf hebben, worden door deze overeenkomst niet beperkt."),
+  L("13.4", "Een boete die de Autoriteit Persoonsgegevens aan een partij oplegt, blijft voor rekening van die partij, tenzij de boete aantoonbaar het gevolg is van een tekortkoming van de andere partij; dan geldt artikel 13.2."),
+  L("13.5", "De Klant meldt schade zo snel mogelijk, en uiterlijk binnen 12 maanden nadat hij de schade heeft ontdekt, Schriftelijk aan Insightance."),
 
   H1("Artikel 14. Wijzigingen"),
   L("14.1", "Wijzigingen in deze overeenkomst gelden alleen als beide partijen ze Schriftelijk hebben afgesproken."),
@@ -175,7 +173,7 @@ const contract = [
   L("14.3", "Verandert de wet zodanig dat deze overeenkomst moet worden aangepast, dan passen partijen haar in goed overleg aan."),
 
   H1("Artikel 15. Rangorde"),
-  L("15.1", "Gaat deze overeenkomst over persoonsgegevens en staat er in een andere afspraak tussen partijen (zoals een offerte of algemene voorwaarden) iets anders, dan gaat deze overeenkomst voor."),
+  L("15.1", "Deze overeenkomst hoort bij de Algemene voorwaarden. Gaat het om persoonsgegevens en staat er in de Algemene voorwaarden, het voorstel of een andere afspraak tussen partijen iets anders, dan gaat deze overeenkomst voor. Voor al het andere gelden de Algemene voorwaarden."),
 
   H1("Artikel 16. Toepasselijk recht en geschillen"),
   L("16.1", "Op deze overeenkomst is Nederlands recht van toepassing."),
@@ -236,13 +234,14 @@ const bijlage1 = [
     ["E-mail: Google Workspace / Gmail", "☐", IN],
     ["E-mail: Microsoft 365 / Outlook", "☐", IN],
     ["Boekhoudpakket (bijv. Exact Online)", "☐", IN],
-    ["WhatsApp Business (Meta)", "☐", IN],
+    ["WhatsApp Business (Meta), eigen account van de Klant", "☐", IN],
     ["Overig", "☐", IN],
   ], [4000, 700, 4326]),
   H2("6. Subverwerkers van Insightance voor deze opdracht"),
   TABEL(["Subverwerker", "Gebruikt", "Opmerking"], [
     ["Hetzner Online GmbH (hosting, Duitsland)", "☐", "Alleen bij Variant Onderhoud, of tijdelijk tijdens bouw/test"],
     ["Anthropic (Claude API, AI-verwerking, VS)", "☐", "Standaardcontractbepalingen (artikel 8)"],
+    ["Meta Platforms (WhatsApp Business), alleen als het WhatsApp-account door Insightance wordt beheerd", "☐", "Voorwaarden en verwerkersafspraken van Meta voor WhatsApp Business"],
     ["Overig", "☐", IN],
   ], [4000, 1026, 4000]),
   H2("7. Contactpersonen"),
@@ -272,6 +271,7 @@ const bijlage2 = [
   B("Er worden back-ups gemaakt, die net zo goed beveiligd zijn als de server zelf en ook onder de bewaartermijnen vallen."),
   H2("Zo weinig mogelijk gegevens"),
   B("De oplossing verwerkt alleen de gegevens die nodig zijn voor de taak, en bewaart ze niet langer dan in Bijlage 1 staat."),
+  B("De Oplossing wordt gebouwd met eigen code in afgeschermde containers (Docker), zodat elke klant zijn eigen, gescheiden omgeving heeft."),
   B("Bouwen en testen gebeurt waar het kan met nep- of testgegevens in plaats van echte gegevens."),
   B("Persoonsgegevens worden niet op de laptop van Insightance bewaard, behalve tijdelijk als dat voor een taak echt nodig is; daarna worden ze verwijderd."),
   H2("AI-verwerking"),
@@ -292,9 +292,10 @@ const bijlage3 = [
   TABEL(["Subverwerker", "Wat doet deze partij", "Waar", "Waarborg"], [
     ["Hetzner Online GmbH, Gunzenhausen (Duitsland)", "Hosting van de server waarop de oplossing draait", "Duitsland (EU)", "Verwerkersovereenkomst (AV-Vertrag) met Insightance"],
     ["Anthropic PBC, San Francisco (Verenigde Staten)", "AI-verwerking via de Claude API (bijvoorbeeld tekst lezen, samenvatten, concept-antwoord maken)", "Verenigde Staten", "Data Processing Addendum met EU-standaardcontractbepalingen (2021); API-gegevens worden niet gebruikt voor training"],
+    ["Meta Platforms Ireland Ltd. (alleen als Insightance het WhatsApp Business-account beheert)", "Versturen en ontvangen van WhatsApp-berichten", "EU, met mogelijke doorgifte naar de VS", "Verwerkersvoorwaarden van Meta voor WhatsApp Business; doorgifte op basis van de EU-standaardcontractbepalingen of het EU-VS Data Privacy Framework"],
   ], [2300, 2700, 1500, 2526]),
   P(""),
-  P("Systemen die de Klant zelf afneemt (zoals Google, Microsoft, Exact Online of Meta/WhatsApp) zijn geen subverwerkers van Insightance; zie artikel 7.4 en Bijlage 1 onderdeel 5."),
+  P("Systemen die de Klant zelf afneemt (zoals Google, Microsoft, Exact Online of een eigen WhatsApp Business-account) zijn geen subverwerkers van Insightance; zie artikel 7.4 en Bijlage 1 onderdeel 5."),
   P("Laatst bijgewerkt: december 2026."),
 ];
 
@@ -304,11 +305,151 @@ const contractDoc = new Document({
     children: [...contract, ...bijlage1, ...bijlage2, ...bijlage3] }],
 });
 
+// ================= ALGEMENE VOORWAARDEN =================
+const av = [
+  new Paragraph({ style: "Title", children: [new TextRun("Algemene voorwaarden")] }),
+  P("Insightance, versie december 2026", { spacing: { after: 240 } }),
+  KADER(["**Let op: dit is geen juridisch advies.** Deze voorwaarden zijn zorgvuldig opgesteld en volgen de opbouw van gangbare voorwaarden in de IT-sector (zoals de NLdigital Voorwaarden), maar dan kort en in gewone taal. Laat ze controleren door een deskundige voordat je ze gebruikt.",
+    "Insightance is een eenmanszaak van Oussama Hlalouch, ingeschreven bij de KvK onder nummer 42220238, e-mail oussama@insightance.ai, website insightance.ai."]),
+
+  H1("Artikel 1. Begrippen"),
+  B("**Insightance:** de eenmanszaak Insightance (KvK 42220238), eigenaar Oussama Hlalouch."),
+  B("**Klant:** het bedrijf of de organisatie die Insightance een Opdracht geeft."),
+  B("**Voorstel:** de offerte of het voorstel van Insightance, met daarin wat er gebouwd wordt, de prijs, de planning en de gekozen vorm van samenwerking."),
+  B("**Opdracht:** de afspraak tussen Klant en Insightance zoals beschreven in het geaccepteerde Voorstel."),
+  B("**Oplossing:** de automatisering die Insightance voor de Klant bouwt."),
+  B("**Met onderhoud:** de Oplossing draait op een server van Insightance en Insightance beheert haar doorlopend tegen een maandbedrag."),
+  B("**Overdracht:** Insightance bouwt de Oplossing en draagt haar volledig over aan de Klant (op een eigen server of eigen computer van de Klant); daarna heeft Insightance geen toegang en geen onderhoudsplicht meer."),
+  B("**Verwerkersovereenkomst:** de verwerkersovereenkomst tussen Klant en Insightance over persoonsgegevens."),
+  B("**Schriftelijk:** op papier of per e-mail."),
+
+  H1("Artikel 2. Wanneer gelden deze voorwaarden"),
+  L("2.1", "Deze voorwaarden gelden voor elk Voorstel van Insightance en voor elke Opdracht. Insightance stuurt ze mee met het Voorstel."),
+  L("2.2", "Algemene voorwaarden van de Klant gelden niet, tenzij Insightance daar Schriftelijk mee instemt."),
+  L("2.3", "Afwijkingen van deze voorwaarden gelden alleen als ze Schriftelijk zijn afgesproken, bijvoorbeeld in het Voorstel. Wat in het Voorstel staat, gaat voor op deze voorwaarden."),
+  L("2.4", "Voor alles wat met persoonsgegevens te maken heeft, geldt de Verwerkersovereenkomst. Staat daarin iets anders dan in deze voorwaarden, dan gaat de Verwerkersovereenkomst voor."),
+  L("2.5", "Is een bepaling uit deze voorwaarden ongeldig, dan blijven de andere bepalingen gewoon gelden. Partijen vervangen de ongeldige bepaling dan door een bepaling die zo dicht mogelijk bij de bedoeling ligt."),
+
+  H1("Artikel 3. Voorstel en start van de Opdracht"),
+  L("3.1", "Een Voorstel is 30 dagen geldig, tenzij er een andere termijn in staat."),
+  L("3.2", "De Opdracht komt tot stand zodra de Klant het Voorstel Schriftelijk accepteert (bijvoorbeeld door te tekenen of per e-mail “akkoord” te sturen)."),
+  L("3.3", "Een kennelijke fout of vergissing in een Voorstel (zoals een tikfout in een bedrag) bindt Insightance niet."),
+
+  H1("Artikel 4. De twee vormen van samenwerking"),
+  L("4.1", "In het Voorstel staat of de Opdracht **Met onderhoud** of als **Overdracht** wordt uitgevoerd."),
+  L("4.2", "**Met onderhoud:** de Oplossing draait op een server van Insightance bij Hetzner in Duitsland. Insightance beheert haar doorlopend volgens artikel 9 tegen het maandbedrag uit het Voorstel."),
+  L("4.3", "**Overdracht:** Insightance bouwt de Oplossing en draagt haar over volgens artikel 10. Daarna heeft Insightance geen toegang meer en geen onderhoudsplicht."),
+
+  H1("Artikel 5. Uitvoering"),
+  L("5.1", "Insightance voert de Opdracht zorgvuldig en naar beste kunnen uit. Insightance belooft zich in te spannen voor een goed resultaat, maar kan geen garantie geven op een bepaalde uitkomst, zoals een precieze tijdsbesparing."),
+  L("5.2", "Insightance bouwt de Oplossing met eigen code. Insightance bepaalt zelf welke techniek en hulpmiddelen zij daarvoor gebruikt, zolang het resultaat doet wat in het Voorstel is afgesproken."),
+  L("5.3", "Genoemde termijnen en data in de planning zijn richtdata, geen fatale termijnen. Dreigt Insightance een termijn niet te halen, dan meldt zij dat zo snel mogelijk en spreken partijen een nieuwe planning af."),
+  L("5.4", "Onderdelen waarbij de Oplossing namens de Klant iets verstuurt (zoals mails of WhatsApp-berichten aan klanten van de Klant) stelt Insightance in overleg met de Klant in. De Klant kan ervoor kiezen dat de Oplossing alleen concepten klaarzet die een mens eerst controleert."),
+
+  H1("Artikel 6. Medewerking van de Klant"),
+  L("6.1", "De Klant zorgt op tijd voor alles wat Insightance nodig heeft om de Opdracht uit te voeren, zoals de toegang, gegevens en informatie uit de intakelijst, en een vast aanspreekpunt."),
+  L("6.2", "De Klant staat ervoor in dat die gegevens en informatie juist en volledig zijn, en dat hij Insightance toegang mag geven tot de systemen die hij aanlevert."),
+  L("6.3", "Levert de Klant iets niet, niet op tijd of niet volledig aan, dan schuift de planning op. Insightance is niet verantwoordelijk voor vertraging die daardoor ontstaat. Extra werk dat daardoor nodig is, mag Insightance als meerwerk rekenen (artikel 8)."),
+
+  H1("Artikel 7. Oplevering en acceptatie"),
+  L("7.1", "Als de Oplossing klaar is, meldt Insightance dat aan de Klant en laat zij zien hoe de Oplossing werkt."),
+  L("7.2", "De Klant heeft daarna **10 werkdagen** om de Oplossing te testen en eventuele fouten Schriftelijk en zo concreet mogelijk te melden. Een fout is iets wat niet werkt zoals in het Voorstel is afgesproken."),
+  L("7.3", "Gemelde fouten lost Insightance kosteloos en binnen redelijke tijd op. Daarna heeft de Klant 5 werkdagen om alleen die oplossingen te controleren."),
+  L("7.4", "De Oplossing geldt als geaccepteerd zodra: de Klant haar Schriftelijk goedkeurt, of de testtermijn voorbij is zonder dat er fouten zijn gemeld, of de Klant de Oplossing in gebruik neemt voor zijn gewone werk. Kleine fouten die het gebruik niet echt hinderen, houden de acceptatie niet tegen; die lost Insightance daarna op."),
+  L("7.5", "Wensen die niet in het Voorstel stonden, zijn geen fouten. Die kunnen als meerwerk worden uitgevoerd."),
+
+  H1("Artikel 8. Meerwerk"),
+  L("8.1", "Werk dat niet in het Voorstel staat (zoals extra functies, extra koppelingen of aanpassingen na acceptatie) is meerwerk."),
+  L("8.2", "Insightance voert meerwerk alleen uit na Schriftelijk akkoord van de Klant. Insightance vertelt vooraf wat het meerwerk ongeveer kost en wat het betekent voor de planning."),
+  L("8.3", "Meerwerk wordt gerekend tegen het uurtarief uit het Voorstel, of tegen een vaste prijs als die vooraf is afgesproken."),
+
+  H1("Artikel 9. Onderhoud en maandbedrag (alleen Met onderhoud)"),
+  L("9.1", "**Proefmaand:** de eerste maand onderhoud na de oplevering is gratis. Het maandbedrag is verschuldigd vanaf de tweede maand. De vergoeding voor het bouwen (artikel 11.1) blijft altijd verschuldigd, ook als de Klant in de proefmaand stopt."),
+  L("9.2", "**Opzeggen:** het onderhoud is maandelijks opzegbaar met een opzegtermijn van één maand, Schriftelijk. Zegt de Klant in de proefmaand op, dan betaalt hij geen maandbedrag."),
+  L("9.3", "**Wat valt onder onderhoud:**"),
+  B("de Oplossing draaiend houden op de server van Insightance;"),
+  B("beveiligingsupdates en technische updates van de server en de Oplossing;"),
+  B("storingen in de Oplossing onderzoeken en verhelpen;"),
+  B("bijhouden dat koppelingen blijven werken, voor zover dat binnen de macht van Insightance ligt;"),
+  B("kleine aanpassingen tot maximaal **1 uur per maand** (bijvoorbeeld een tekst in een herinneringsmail wijzigen). Niet gebruikte uren schuiven niet door naar een volgende maand."),
+  L("9.4", "**Wat valt niet onder onderhoud:** nieuwe functies, nieuwe koppelingen, grotere aanpassingen, het herstellen van problemen die de Klant of een derde heeft veroorzaakt, en werk dat nodig is doordat een externe partij iets verandert (artikel 12). Dat is meerwerk."),
+  L("9.5", "**Storingen:** de Klant meldt een storing per e-mail of telefoon. Insightance pakt een storing **binnen één werkdag** op (werkdagen zijn maandag tot en met vrijdag, behalve feestdagen). Insightance geeft geen garantie op hoe snel een storing is opgelost, maar spant zich in om dat zo snel mogelijk te doen."),
+  L("9.6", "Insightance mag het maandbedrag eens per jaar aanpassen. Een verhoging meldt zij minstens 2 maanden vooraf; de Klant mag dan opzeggen per de datum waarop de verhoging ingaat."),
+
+  H1("Artikel 10. Overdracht"),
+  L("10.1", "Bij Overdracht installeert Insightance de Oplossing op een server of computer van de Klant, of levert zij de code en een korte handleiding aan zodat de Klant dat zelf kan doen."),
+  L("10.2", "Na de overdracht trekt Insightance haar toegang tot de systemen van de Klant in en verwijdert zij de gegevens van de Klant volgens de Verwerkersovereenkomst."),
+  L("10.3", "Vanaf de overdracht is de Klant zelf verantwoordelijk voor de Oplossing, de server of computer waarop zij draait, updates, beveiliging en back-ups. Insightance heeft dan geen onderhoudsplicht meer."),
+  L("10.4", "Aanpassingen of hulp na de overdracht doet Insightance alleen op verzoek en tegen het uurtarief uit het Voorstel."),
+
+  H1("Artikel 11. Prijzen en betaling"),
+  L("11.1", "**Bouwen:** de Klant betaalt **50%** van de prijs voor het bouwen bij akkoord op het Voorstel en **50%** na acceptatie van de Oplossing (artikel 7.4)."),
+  L("11.2", "**Maandbedrag:** Insightance factureert het maandbedrag maandelijks vooraf, vanaf de tweede maand (artikel 9.1)."),
+  L("11.3", "**Meerwerk** factureert Insightance na afloop van het werk of maandelijks achteraf."),
+  L("11.4", "De **betaaltermijn** is 14 dagen na de factuurdatum."),
+  L("11.5", "**Btw:** Insightance maakt vanaf 1 januari 2027 gebruik van de kleineondernemersregeling (KOR) en rekent dan geen btw. Op de factuur staat dan: “Vrijgesteld van btw op grond van de kleineondernemersregeling.” Valt Insightance later niet meer onder de KOR, dan komt er btw bovenop de genoemde prijzen."),
+  L("11.6", "Betaalt de Klant niet op tijd, dan stuurt Insightance eerst een herinnering met een nieuwe termijn van 14 dagen. Betaalt de Klant dan nog niet, dan is hij de wettelijke handelsrente verschuldigd en mag Insightance redelijke incassokosten rekenen volgens de wettelijke staffel. Insightance mag het onderhoud of de Oplossing dan ook tijdelijk stilzetten, na een Schriftelijke aankondiging."),
+  L("11.7", "Bezwaar tegen een factuur meldt de Klant binnen 14 dagen Schriftelijk. Het deel van de factuur waar geen bezwaar tegen is, betaalt de Klant gewoon."),
+
+  H1("Artikel 12. Afhankelijkheid van externe partijen"),
+  L("12.1", "De Oplossing werkt samen met diensten van externe partijen, zoals het boekhoudpakket van de Klant (bijvoorbeeld Exact Online), Google, Microsoft, Meta (WhatsApp) en Anthropic (AI). Insightance heeft geen invloed op die diensten."),
+  L("12.2", "Insightance is niet aansprakelijk als zo'n externe partij iets verandert, haar voorwaarden of prijzen aanpast, een functie stopzet, of storing heeft, en de Oplossing daardoor (tijdelijk) niet of anders werkt."),
+  L("12.3", "Bij Met onderhoud zoekt Insightance in zo'n geval wel naar een oplossing. Is daarvoor meer dan een kleine aanpassing nodig, dan doet zij een voorstel; dat werk is meerwerk."),
+  L("12.4", "Kosten van externe diensten die de Klant zelf afneemt (zoals zijn boekhoudpakket of WhatsApp Business-account) zijn voor de Klant. Wat bij Met onderhoud in het maandbedrag zit (bijvoorbeeld hosting en AI-gebruik tot een bepaald niveau), staat in het Voorstel."),
+
+  H1("Artikel 13. Eigendom van de code en gebruiksrecht"),
+  L("13.1", "**Met onderhoud:** de code en alles wat Insightance maakt, blijven eigendom van Insightance. De Klant krijgt zolang het onderhoud loopt en hij betaalt een recht om de Oplossing voor zijn eigen bedrijf te gebruiken. Dat recht is niet overdraagbaar."),
+  L("13.2", "**Overdracht:** het eigendom van de voor de Klant gemaakte code gaat over op de Klant zodra hij alle bedragen voor de Opdracht volledig heeft betaald. Tot dat moment krijgt de Klant een tijdelijk gebruiksrecht."),
+  L("13.3", "Insightance mag in beide gevallen haar algemene kennis, werkwijzen en herbruikbare bouwstenen (code die niet specifiek voor de Klant is gemaakt en geen gegevens of bedrijfsinformatie van de Klant bevat) blijven gebruiken voor andere klanten."),
+  L("13.4", "Gegevens van de Klant blijven altijd van de Klant."),
+
+  H1("Artikel 14. Geheimhouding, privacy en referentie"),
+  L("14.1", "Beide partijen houden vertrouwelijke informatie van de ander geheim, ook na afloop van de Opdracht."),
+  L("14.2", "Voor persoonsgegevens geldt de Verwerkersovereenkomst."),
+  L("14.3", "Insightance mag de Oplossing zonder gegevens van de Klant of zijn klanten als voorbeeld of referentie gebruiken (bijvoorbeeld een beschrijving of een geanonimiseerde demo), en de naam van de Klant noemen, tenzij de Klant daar Schriftelijk bezwaar tegen maakt."),
+
+  H1("Artikel 15. Aansprakelijkheid"),
+  L("15.1", "Is Insightance aansprakelijk voor schade, dan is die aansprakelijkheid, voor zover de wet dat toestaat, beperkt tot het totaalbedrag dat de Klant in de **12 maanden vóór de gebeurtenis die de schade veroorzaakte** aan Insightance heeft betaald voor de Opdracht (zonder btw)."),
+  L("15.2", "Insightance is niet aansprakelijk voor **indirecte schade**, zoals gederfde winst, gemiste besparingen, schade door bedrijfsstilstand, verlies van gegevens die de Klant zelf had moeten bewaren, of reputatieschade."),
+  L("15.3", "De beperkingen in 15.1 en 15.2 gelden niet als de schade het gevolg is van opzet of bewuste roekeloosheid van Insightance."),
+  L("15.4", "Aansprakelijkheid ontstaat alleen als de Klant Insightance eerst Schriftelijk in gebreke stelt en een redelijke termijn geeft om het probleem op te lossen, tenzij oplossen niet meer mogelijk is."),
+  L("15.5", "De Klant meldt schade zo snel mogelijk, en uiterlijk binnen 12 maanden nadat hij de schade heeft ontdekt, Schriftelijk aan Insightance. Daarna vervalt het recht op schadevergoeding."),
+  L("15.6", "De Klant blijft zelf verantwoordelijk voor de controle van belangrijke uitkomsten van de Oplossing (zoals berichten aan zijn klanten of financiële koppelingen) en voor eigen back-ups van zijn gegevens."),
+
+  H1("Artikel 16. Overmacht"),
+  L("16.1", "Insightance is niet aansprakelijk als zij haar afspraken niet kan nakomen door overmacht. Onder overmacht vallen onder meer: storingen of uitval bij externe partijen (artikel 12), storingen in internet of stroom, cyberaanvallen ondanks redelijke beveiliging, en ziekte van de eigenaar."),
+  L("16.2", "Duurt de overmacht langer dan 60 dagen, dan mogen beide partijen de Opdracht Schriftelijk beëindigen. Wat al geleverd is, wordt naar verhouding betaald."),
+
+  H1("Artikel 17. Einde van de samenwerking"),
+  L("17.1", "Met onderhoud: de Klant kan opzeggen volgens artikel 9.2. Insightance kan het onderhoud opzeggen met een opzegtermijn van 2 maanden, en biedt de Klant dan de mogelijkheid om de Oplossing tegen een redelijke vergoeding over te nemen."),
+  L("17.2", "Elke partij mag de Opdracht direct Schriftelijk beëindigen als de andere partij failliet gaat, surseance van betaling krijgt, of een belangrijke afspraak niet nakomt en dat na een Schriftelijke ingebrekestelling met een redelijke termijn nog steeds niet doet."),
+  L("17.3", "Na het einde geeft of verwijdert Insightance de gegevens van de Klant volgens de Verwerkersovereenkomst. Bedragen voor werk dat al is gedaan, blijven verschuldigd."),
+
+  H1("Artikel 18. Toepasselijk recht"),
+  L("18.1", "Op deze voorwaarden en alle Opdrachten is Nederlands recht van toepassing."),
+  L("18.2", "Partijen proberen een geschil eerst samen op te lossen. Lukt dat niet, dan wordt het voorgelegd aan de bevoegde rechter in het arrondissement Amsterdam."),
+  L("18.3", "Insightance mag deze voorwaarden wijzigen. Voor lopende Opdrachten gelden de nieuwe voorwaarden pas nadat Insightance ze minstens 30 dagen vooraf Schriftelijk heeft gestuurd; de Klant mag bij een wijziging in zijn nadeel het onderhoud dan opzeggen per de ingangsdatum."),
+];
+const avDoc = new Document({
+  creator: "Insightance", title: "Algemene voorwaarden Insightance", styles, numbering,
+  sections: [{ properties: { page: { margin: { top: 1300, bottom: 1300, left: 1440, right: 1440 } } },
+    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
+      new TextRun({ text: "Algemene voorwaarden Insightance, versie december 2026  |  pagina ", size: 16, color: "6B7280" }),
+      new TextRun({ children: [PageNumber.CURRENT], size: 16, color: "6B7280" })] })] }) },
+    children: av }],
+});
+
 // ================= UITLEG =================
 const uitleg = [
-  new Paragraph({ style: "Title", children: [new TextRun("Verwerkersovereenkomst: zo vul je hem in")] }),
+  new Paragraph({ style: "Title", children: [new TextRun("Voorstel, voorwaarden en verwerkersovereenkomst: zo gebruik je ze")] }),
   P("Korte handleiding voor Oussama. Niet meesturen naar de klant.", { spacing: { after: 240 } }),
-  KADER("**Geen juridisch advies.** Laat het model één keer checken door je vriendin en, zodra er echte klanten zijn, door een jurist."),
+  KADER("**Geen juridisch advies.** Laat beide documenten één keer checken door je vriendin en, zodra er echte klanten zijn, door een jurist."),
+  H1("0. Wat stuur je mee met elk voorstel?"),
+  B("**Algemene voorwaarden Insightance:** altijd, bij elk voorstel. Ongewijzigd, je vult er niets in."),
+  B("**Verwerkersovereenkomst:** alleen als er echte persoonsgegevens langskomen (zie punt 1), met het voorblad en Bijlage 1 ingevuld."),
+  B("Zet in het voorstel (bij de ondertekening) altijd deze zin: “Op dit voorstel en de opdracht zijn de algemene voorwaarden van Insightance van toepassing. Die zijn bij dit voorstel gevoegd.” Zonder die zin en zonder meesturen kan de klant bijvoorbeeld je aansprakelijkheidsbeperking laten vernietigen."),
+  B("Zet in het voorstel ook: de gekozen vorm (Met onderhoud of Overdracht), de prijs voor het bouwen (50% bij akkoord, 50% na acceptatie), het maandbedrag (eerste maand gratis), je uurtarief voor meerwerk, en wat er in het maandbedrag zit (hosting, AI-gebruik)."),
+  B("Facturen vanaf 1-1-2027 zonder btw, met de KOR-zin (zie je administratiepagina)."),
   H1("1. Is er een verwerkersovereenkomst nodig?"),
   B("**Ja**, zodra jij (of je server, of Claude via de API) bij echte persoonsgegevens van de klant of van zijn klanten komt: mailbox, boekhouding, WhatsApp, documenten, ID-bewijzen. Ook als dat alleen tijdens bouwen of testen is."),
   B("**Nee**, als je alleen met nep- of testgegevens bouwt en de klant het daarna zelf op echte gegevens aanzet, zonder dat jij toegang hebt."),
@@ -333,6 +474,7 @@ const uitleg = [
   H1("6. Na afloop"),
   B("Binnen 30 dagen (bij Overdracht: direct) gegevens teruggeven of verwijderen, ook back-ups en logbestanden, en de klant per mail laten weten dat het gebeurd is."),
 ];
+const _ = 0;
 const uitlegDoc = new Document({
   creator: "Insightance", title: "Uitleg verwerkersovereenkomst", styles, numbering,
   sections: [{ properties: { page: { margin: { top: 1300, bottom: 1300, left: 1440, right: 1440 } } }, children: uitleg }],
@@ -341,6 +483,7 @@ const uitlegDoc = new Document({
 (async () => {
   fs.mkdirSync(UIT, { recursive: true });
   fs.writeFileSync(path.join(UIT, "Verwerkersovereenkomst Insightance (model).docx"), await Packer.toBuffer(contractDoc));
-  fs.writeFileSync(path.join(UIT, "Uitleg - zo vul je de verwerkersovereenkomst in.docx"), await Packer.toBuffer(uitlegDoc));
+  fs.writeFileSync(path.join(UIT, "Algemene voorwaarden Insightance.docx"), await Packer.toBuffer(avDoc));
+  fs.writeFileSync(path.join(UIT, "Uitleg - zo gebruik je voorstel, voorwaarden en verwerkersovereenkomst.docx"), await Packer.toBuffer(uitlegDoc));
   console.log("klaar");
 })();
