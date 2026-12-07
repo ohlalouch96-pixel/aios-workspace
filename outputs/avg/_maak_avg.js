@@ -64,13 +64,13 @@ const TABEL = (kop, rijen, breed) => new Table({
     })) })),
   ],
 });
-const LOGO_W = 1168, LOGO_H = 184;
+const LOGO_W = 1173, LOGO_H = 184;
 const LOGO = fs.readFileSync(path.join(__dirname, "logo-kop.png"));
 const kop = (titel) => new Header({ children: [new Paragraph({
-  children: [new ImageRun({ type: "png", data: LOGO, transformation: { width: 160, height: Math.round(160 * LOGO_H / LOGO_W) } }),
+  children: [new ImageRun({ type: "png", data: LOGO, transformation: { width: 175, height: Math.round(175 * LOGO_H / LOGO_W) } }),
     new TextRun({ text: "	" + titel, size: 16, color: "6B7280" })],
   tabStops: [{ type: "right", position: 9026 }],
-  border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: "1D4ED8", space: 6 } },
+  border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: NAVY, space: 6 } },
   spacing: { after: 240 },
 })] });
 const IN = "";
@@ -89,6 +89,25 @@ const KOLOM = (titel, v) => new TableCell({
     new Paragraph({ children: [new TextRun({ text: titel, bold: true, color: NAVY, size: 24 })], spacing: { after: 40 } }),
     ...VELD("Naam", v.naam), ...VELD("Functie", v.functie), ...VELD("Plaats", v.plaats), ...VELD("Datum", ""), ...VELD("Handtekening", "", 1000),
   ],
+});
+const PKOLOM = (titel, rol, v) => new TableCell({
+  width: { size: 4313, type: WidthType.DXA },
+  borders: { top: { style: BorderStyle.SINGLE, size: 18, color: NAVY }, bottom: geen, left: geen, right: geen },
+  margins: { top: 160, bottom: 0, left: 0, right: 0 },
+  children: [
+    new Paragraph({ children: [new TextRun({ text: titel, bold: true, color: NAVY, size: 24 })], spacing: { after: 0 } }),
+    new Paragraph({ children: [new TextRun({ text: rol, italics: true, color: "6B7280", size: 18 })], spacing: { after: 40 } }),
+    ...VELD("Bedrijfsnaam", v.naam), ...VELD("KvK-nummer", v.kvk), ...VELD("Adres", v.adres), ...VELD("Vertegenwoordigd door", v.door), ...VELD("E-mail", v.mail),
+  ],
+});
+const PARTIJEN = () => new Table({
+  width: { size: 9026, type: WidthType.DXA }, columnWidths: [4313, 400, 4313],
+  borders: { top: geen, bottom: geen, left: geen, right: geen, insideHorizontal: geen, insideVertical: geen },
+  rows: [new TableRow({ cantSplit: true, children: [
+    PKOLOM("De Klant", "verwerkingsverantwoordelijke", {}),
+    new TableCell({ width: { size: 400, type: WidthType.DXA }, borders: { top: geen, bottom: geen, left: geen, right: geen }, children: [new Paragraph("")] }),
+    PKOLOM("Insightance", "verwerker", { naam: "Insightance (eenmanszaak)", kvk: "42220238", adres: "Amsterdam", door: "Oussama Hlalouch, eigenaar", mail: "oussama@insightance.ai" }),
+  ] })],
 });
 const TEKENVAK = () => new Table({
   width: { size: 9026, type: WidthType.DXA }, columnWidths: [4313, 400, 4313],
@@ -109,16 +128,8 @@ const contract = [
   new Paragraph({ style: "Title", children: [new TextRun("Verwerkersovereenkomst")] }),
   P("Versie december 2026", { spacing: { after: 240 } }),
   H1("Partijen"),
-  P("**1. De verwerkingsverantwoordelijke**, hierna: “de Klant”"),
-  TABEL(["Gegeven", "Invulling"], [
-    ["Bedrijfsnaam", IN], ["KvK-nummer", IN], ["Adres", IN], ["Vertegenwoordigd door (naam en functie)", IN], ["E-mail", IN],
-  ], [3200, 5826]),
-  P(""),
-  P("**2. De verwerker**, hierna: “Insightance”"),
-  TABEL(["Gegeven", "Waarde"], [
-    ["Bedrijfsnaam", "Insightance (eenmanszaak)"], ["KvK-nummer", "42220238"], ["Vertegenwoordigd door", "Oussama Hlalouch, eigenaar"], ["E-mail", "oussama@insightance.ai"], ["Website", "insightance.ai"],
-  ], [3200, 5826]),
-  P(""),
+  PARTIJEN(),
+  P("", { spacing: { after: 120 } }),
   P("Partijen hebben een afspraak gemaakt over het bouwen en eventueel beheren van een automatisering (hierna: “de Opdracht”). Bij die Opdracht verwerkt Insightance persoonsgegevens voor de Klant. Partijen leggen in deze overeenkomst vast hoe dat gebeurt, zoals artikel 28 lid 3 van de Algemene verordening gegevensbescherming (AVG) vereist."),
 
   H1("Artikel 1. Begrippen"),
@@ -153,12 +164,12 @@ const contract = [
   L("5.3", "De geheimhouding geldt niet als de wet of een rechterlijke uitspraak Insightance verplicht om gegevens te verstrekken. Insightance meldt dat dan vooraf aan de Klant, tenzij dat niet mag."),
 
   H1("Artikel 6. Beveiliging"),
-  L("6.1", "Insightance neemt passende technische en organisatorische maatregelen om de persoonsgegevens te beveiligen tegen verlies en onrechtmatige verwerking, zoals artikel 32 AVG vraagt. Die maatregelen staan in gewone taal in Bijlage 2."),
+  L("6.1", "Insightance neemt passende technische en organisatorische maatregelen om de persoonsgegevens te beveiligen tegen verlies en onrechtmatige verwerking, zoals artikel 32 AVG vraagt. Daaronder vallen in elk geval: toegang tot de gegevens alleen voor Insightance zelf, met tweestapsverificatie; versleuteld verkeer; een beveiligde server in Duitsland met regelmatige updates en back-ups; per klant een afgeschermde omgeving; niet meer gegevens verwerken of bewaren dan nodig; en AI-verwerking via de zakelijke Claude API, waarbij gegevens niet worden gebruikt om modellen te trainen."),
   L("6.2", "Insightance mag de maatregelen aanpassen, zolang het beveiligingsniveau daardoor niet lager wordt."),
   L("6.3", "De Klant beoordeelt zelf of de maatregelen passen bij de gegevens die hij laat verwerken, en meldt het Schriftelijk als hij aanvullende maatregelen nodig vindt. Extra maatregelen op verzoek van de Klant kunnen kosten met zich meebrengen; Insightance overlegt daar vooraf over."),
 
   H1("Artikel 7. Subverwerkers"),
-  L("7.1", "De Klant geeft Insightance algemene toestemming om de subverwerkers uit Bijlage 3 in te schakelen."),
+  L("7.1", "De Klant geeft Insightance algemene toestemming om de subverwerkers uit Bijlage 2 in te schakelen."),
   L("7.2", "Wil Insightance een nieuwe subverwerker inschakelen of een bestaande vervangen, dan meldt zij dat minstens 14 dagen vooraf Schriftelijk aan de Klant. De Klant kan binnen die 14 dagen met redenen bezwaar maken. Komen partijen er dan samen niet uit, dan mag de Klant de Opdracht beëindigen voor het deel waarvoor de nieuwe subverwerker nodig is."),
   L("7.3", "Insightance legt elke subverwerker minstens dezelfde privacyverplichtingen op als in deze overeenkomst staan. Insightance blijft tegenover de Klant verantwoordelijk voor wat haar subverwerkers doen."),
   L("7.4", "Systemen die de Klant zelf afneemt, zoals zijn eigen e-mailaccount (Google of Microsoft), boekhoudpakket (bijvoorbeeld Exact Online) of WhatsApp Business-account (Meta), zijn geen subverwerkers van Insightance. De Klant heeft daarvoor een eigen overeenkomst met die leverancier. Insightance sluit er alleen op aan, met de toegang die de Klant haar geeft."),
@@ -174,7 +185,7 @@ const contract = [
   L("9.3", "Kost deze hulp meer dan een uur per verzoek, dan mag Insightance de extra tijd tegen haar gebruikelijke uurtarief rekenen, na overleg vooraf."),
 
   H1("Artikel 10. Datalekken"),
-  L("10.1", "Ontdekt Insightance een datalek, of heeft zij een redelijk vermoeden daarvan, dan meldt zij dat **binnen 24 uur** na ontdekking aan de contactpersoon van de Klant uit Bijlage 1."),
+  L("10.1", "Ontdekt Insightance een datalek, of heeft zij een redelijk vermoeden daarvan, dan meldt zij dat **binnen 24 uur** na ontdekking aan de vertegenwoordiger van de Klant op het voorblad (op het e-mailadres dat daar staat), of aan een andere contactpersoon die de Klant Schriftelijk doorgeeft."),
   L("10.2", "Insightance geeft daarbij, voor zover bekend: wat er is gebeurd en wanneer, welke soorten persoonsgegevens en hoeveel betrokkenen het ongeveer betreft, wat de waarschijnlijke gevolgen zijn, en welke maatregelen zij heeft genomen of voorstelt. Informatie die nog niet bekend is, levert zij zo snel mogelijk na."),
   L("10.3", "De Klant beslist of het datalek wordt gemeld bij de Autoriteit Persoonsgegevens (dat moet binnen 72 uur) en aan de betrokkenen. Insightance meldt niet zelf, tenzij de wet haar daartoe verplicht."),
   L("10.4", "Insightance neemt direct de maatregelen die redelijkerwijs nodig zijn om het datalek te stoppen en de gevolgen te beperken, en houdt een overzicht bij van alle datalekken."),
@@ -201,7 +212,7 @@ const contract = [
 
   H1("Artikel 14. Wijzigingen"),
   L("14.1", "Wijzigingen in deze overeenkomst gelden alleen als beide partijen ze Schriftelijk hebben afgesproken."),
-  L("14.2", "Bijlage 1 kan per nieuwe Opdracht worden aangevuld. Bijlage 2 en 3 kan Insightance actualiseren volgens artikel 6.2 en 7.2."),
+  L("14.2", "Bijlage 1 kan per nieuwe Opdracht worden aangevuld. Bijlage 2 kan Insightance actualiseren volgens artikel 7.2."),
   L("14.3", "Verandert de wet zodanig dat deze overeenkomst moet worden aangepast, dan passen partijen haar in goed overleg aan."),
 
   H1("Artikel 15. Rangorde"),
@@ -246,11 +257,6 @@ const bijlage1 = [
     ["Medewerkers van de Klant", "\u2610"],
     ["Leveranciers of andere relaties van de Klant", "\u2610"],
   ], [7400, 1626]),
-  H2("4. Bewaartermijn en contactpersoon"),
-  TABEL(["Onderdeel", "Invulling"], [
-    ["Hoe lang bewaart de oplossing gegevens", ""],
-    ["Contactpersoon van de Klant bij een datalek (naam, e-mail, telefoon)", ""],
-  ], [3200, 5826]),
 ];
 
 // ================= BIJLAGE 2 =================
@@ -288,7 +294,7 @@ const bijlage2 = [
 // ================= BIJLAGE 3 =================
 const bijlage3 = [
   PB(),
-  H1("Bijlage 3. Subverwerkers"),
+  H1("Bijlage 2. Subverwerkers"),
   P("Dit zijn de partijen die Insightance kan inschakelen bij het verwerken van persoonsgegevens voor de Klant."),
   TABEL(["Subverwerker", "Wat doet deze partij", "Waar", "Waarborg"], [
     ["Hetzner Online GmbH, Gunzenhausen (Duitsland)", "Hosting van de server waarop de oplossing draait", "Duitsland (EU)", "Verwerkersovereenkomst (AV-Vertrag) met Insightance"],
@@ -303,7 +309,7 @@ const bijlage3 = [
 const contractDoc = new Document({
   creator: "Insightance", title: "Verwerkersovereenkomst Insightance", styles, numbering,
   sections: [{ properties: { page: { margin: { top: 1300, bottom: 1300, left: 1440, right: 1440 } } }, headers: { default: kop("Verwerkersovereenkomst") }, footers: { default: voet() },
-    children: [...contract, ...bijlage1, ...bijlage2, ...bijlage3] }],
+    children: [...contract, ...bijlage1, ...bijlage3] }],
 });
 
 // ================= ALGEMENE VOORWAARDEN =================
@@ -457,8 +463,8 @@ const uitleg = [
   B("Eén overeenkomst per klant. Tweede klus bij dezelfde klant: alleen Bijlage 1 aanvullen."),
   H1("2. Wat vul je per klant in?"),
   B("**Voorblad (Partijen):** bedrijfsnaam, KvK, adres, wie tekent, e-mail."),
-  B("**Bijlage 1:** naam en doel van de oplossing, de variant (Onderhoud of Overdracht), start- en overdrachtsdatum, welke gegevens en van wie (aankruisen), hoe lang de oplossing gegevens bewaart, en de contactpersoon van de klant bij een datalek. Claude vult dit zoveel mogelijk voor je in."),
-  B("Artikel 1 tot en met 16, Bijlage 2 en Bijlage 3 laat je staan."),
+  B("**Bijlage 1:** naam en doel van de oplossing, de variant (Onderhoud of Overdracht), start- en overdrachtsdatum, en welke gegevens en van wie (aankruisen). Claude vult dit zoveel mogelijk voor je in."),
+  B("Artikel 1 tot en met 16 en Bijlage 2 (subverwerkers) laat je staan."),
   B("Sla per klant een eigen kopie op, bijvoorbeeld “Verwerkersovereenkomst Insightance - [klantnaam] - [datum].docx”. Deze ingevulde versies NIET in de openbare GitHub-map zetten."),
   H1("3. Ondertekenen"),
   B("Stuur hem mee met je voorstel of offerte, of als bijlage bij de opdrachtbevestiging."),
@@ -469,7 +475,7 @@ const uitleg = [
   B("**Verzekering:** beroepsaansprakelijkheidsverzekering regelen rond je eerste opdracht."),
   H1("5. Bij een datalek (stappenplan)"),
   B("Stop het lek zo snel mogelijk (wachtwoorden wijzigen, toegang blokkeren, oplossing uitzetten)."),
-  B("Meld het **binnen 24 uur** aan de contactpersoon uit Bijlage 1: wat, wanneer, welke gegevens, hoeveel mensen, wat je al gedaan hebt."),
+  B("Meld het **binnen 24 uur** aan de klant (de persoon en het e-mailadres op het voorblad): wat, wanneer, welke gegevens, hoeveel mensen, wat je al gedaan hebt."),
   B("De klant beslist of hij het binnen 72 uur meldt bij de Autoriteit Persoonsgegevens. Jij helpt met informatie."),
   B("Schrijf voor jezelf op wat er gebeurde en wat je hebt gedaan (je datalekkenlogboek)."),
   H1("6. Na afloop"),
