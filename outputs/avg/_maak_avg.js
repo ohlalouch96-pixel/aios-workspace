@@ -64,7 +64,7 @@ const TABEL = (kop, rijen, breed) => new Table({
     })) })),
   ],
 });
-const LOGO_W = 1173, LOGO_H = 184;
+const LOGO_W = 1610, LOGO_H = 293;
 const LOGO = fs.readFileSync(path.join(__dirname, "logo-kop.png"));
 const KOPSTIJL = process.env.KOPSTIJL || "A";
 const LOGOIMG = (b) => new ImageRun({ type: "png", data: LOGO, transformation: { width: b, height: Math.round(b * LOGO_H / LOGO_W) } });
@@ -453,6 +453,7 @@ const uitleg = [
   B("Stuur hem mee met je voorstel of offerte, of als bijlage bij de opdrachtbevestiging."),
   B("Ondertekenen kan op papier, met een gescande handtekening, digitaal (bijvoorbeeld met een gratis e-sign tool), of door in het tekenvak naam, “akkoord” en datum te typen en het document per e-mail terug te sturen. Dat laatste is net zo geldig: het staat in de documenten zelf (AV artikel 2.2 en onder het tekenvak)."),
   B("Bewijs: laat de klant terugmailen vanaf zijn eigen zakelijke mailadres. Bewaar het document én die mail samen in de klantmap, in 01 Voorstel en contracten."),
+  B("**In je mail bij het voorstel:** zet er altijd bij: “Akkoord? Een reply met ‘akkoord’ is voldoende.” Stuur de documenten als PDF, nooit als Word-bestand."),
   H1("4. Eenmalig voor jezelf regelen"),
   B("**Hetzner:** verwerkersovereenkomst (AV-Vertrag) afsluiten in je Hetzner-account (staat op 8 december in je agenda)."),
   B("**Anthropic:** zit automatisch in de zakelijke voorwaarden van de API. Niets te doen, maar weet dat het zo is."),
