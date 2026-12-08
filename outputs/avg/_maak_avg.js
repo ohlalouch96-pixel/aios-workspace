@@ -226,6 +226,7 @@ const contract = [
   H1("Ondertekening"),
   P("Aldus overeengekomen en ondertekend:", { spacing: { after: 240 } }),
   TEKENVAK(),
+  new Paragraph({ spacing: { before: 240 }, children: [new TextRun({ text: "Ondertekenen kan ook door hierboven uw naam, “akkoord” en de datum te typen en dit document per e-mail aan Insightance terug te sturen. Dat geldt als ondertekening.", size: 18, italics: true, color: "555555" })] }),
 ];
 
 // ================= BIJLAGE 1 =================
@@ -338,7 +339,7 @@ const av = [
 
   H1("Artikel 3. Voorstel en start van de Opdracht"),
   L("3.1", "Een Voorstel is 30 dagen geldig, tenzij er een andere termijn in staat."),
-  L("3.2", "De Opdracht komt tot stand zodra de Klant het Voorstel Schriftelijk accepteert (bijvoorbeeld door te tekenen of per e-mail “akkoord” te sturen)."),
+  L("3.2", "De Opdracht komt tot stand zodra de Klant het Voorstel Schriftelijk accepteert (bijvoorbeeld door te tekenen of per e-mail “akkoord” te sturen). Typt de Klant in het Voorstel of in een ander document van Insightance zijn naam, “akkoord” en de datum en stuurt hij dat per e-mail terug, dan geldt dat als ondertekening."),
   L("3.3", "Een kennelijke fout of vergissing in een Voorstel (zoals een tikfout in een bedrag) bindt Insightance niet."),
 
   H1("Artikel 4. De twee vormen van samenwerking"),
@@ -468,7 +469,8 @@ const uitleg = [
   B("Sla per klant een eigen kopie op, bijvoorbeeld “Verwerkersovereenkomst Insightance - [klantnaam] - [datum].docx”. Deze ingevulde versies NIET in de openbare GitHub-map zetten."),
   H1("3. Ondertekenen"),
   B("Stuur hem mee met je voorstel of offerte, of als bijlage bij de opdrachtbevestiging."),
-  B("Ondertekenen kan op papier, met een gescande handtekening, of digitaal (bijvoorbeeld met een gratis e-sign tool). Bewaar de getekende versie bij de klantgegevens."),
+  B("Ondertekenen kan op papier, met een gescande handtekening, digitaal (bijvoorbeeld met een gratis e-sign tool), of door in het tekenvak naam, “akkoord” en datum te typen en het document per e-mail terug te sturen. Dat laatste is net zo geldig: het staat in de documenten zelf (AV artikel 3.2 en onder het tekenvak)."),
+  B("Bewijs: laat de klant terugmailen vanaf zijn eigen zakelijke mailadres. Bewaar het document én die mail samen in de klantmap, in 01 Voorstel en contracten."),
   H1("4. Eenmalig voor jezelf regelen"),
   B("**Hetzner:** verwerkersovereenkomst (AV-Vertrag) afsluiten in je Hetzner-account (staat op 8 december in je agenda)."),
   B("**Anthropic:** zit automatisch in de zakelijke voorwaarden van de API. Niets te doen, maar weet dat het zo is."),
