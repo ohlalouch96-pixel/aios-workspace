@@ -17,6 +17,7 @@ CHATS = {
     "Instagram": "paars",
     "Installatiebedrijven en makelaars": "oranje",
     "Accountants en administratiekantoren": "blauw",
+    "Hypotheekadviseurs": "oranje",
     "Website": "paars",
     "Content": "oranje",
     "Algemeen": "grijs",
@@ -42,6 +43,8 @@ TAKEN = [
     # Belrondes optioneel sinds 30-11: tellen alleen mee in de voortgang als ze afgevinkt zijn.
     {"id": "belronde", "titel": "Belronde", "chat": "Installatiebedrijven en makelaars", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "kort": "Belronde", "toon_altijd": True, "optioneel": True},
     {"id": "accountants_belronde", "titel": "Belronde", "chat": "Accountants en administratiekantoren", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "toon_altijd": True, "optioneel": True},
+    # Hypotheekadviseurs sinds 08-12: tweede niche naast accountants, belronde ook optioneel.
+    {"id": "hypotheek_belronde", "titel": "Belronde", "chat": "Hypotheekadviseurs", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "toon_altijd": True, "optioneel": True},
     {"id": "ga4", "titel": "Websitecijfers (GA4)", "chat": "Website", "ritme": "Maandag", "dagen": {0}, "kort": "Websitecijfers", "agenda": "Websitecijfers (GA4)"},
     {"id": "instagram_klaarzetten", "titel": "Instagram-content volgende week inplannen", "chat": "Instagram-content", "ritme": "Zaterdag", "dagen": {5}, "kort": "Instagram inplannen", "vanaf": "2026-11-21", "agenda": "Instagram-content volgende week inplannen"},
     {"id": "content_maand", "titel": "Content volgende maand klaarzetten (LinkedIn + Telegram)", "chat": "Content", "ritme": "Laatste zaterdag", "dagen": "laatste_zaterdag", "kort": "Content klaarzetten", "agenda": "LinkedIn-content volgende maand klaarzetten",
@@ -110,6 +113,17 @@ QUOTES = [
     "Je eerste klant komt niet door wachten, maar door doen.",
     "Wie elke dag zaait, oogst vroeg of laat.",
     "Je kunt niet verliezen als je niet opgeeft.",
+    # 08-12 aangevuld (bekende quotes, vrij vertaald) zodat ze minder vaak terugkomen.
+    "Het lijkt altijd onmogelijk, tot het gedaan is.",
+    "Alles wat je wilt, ligt aan de andere kant van je angst.",
+    "Of je nu denkt dat je het kunt of niet: je hebt gelijk.",
+    "Je hoeft niet goed te zijn om te beginnen. Je moet beginnen om goed te worden.",
+    "Zelfvertrouwen is de herinnering aan wat je al gelukt is.",
+    "Elke keer dat je je angst recht aankijkt, word je sterker.",
+    "De snelste weg eruit is er dwars doorheen.",
+    "Doe wat je kunt, met wat je hebt, waar je nu bent.",
+    "Moed is rustig blijven als de druk het hoogst is.",
+    "Later heb je meer spijt van wat je niet deed dan van wat je wel deed.",
 ]
 
 # Vaste taken die ook in de tegel Binnenkort komen (naast de eenmalige herinneringen).
