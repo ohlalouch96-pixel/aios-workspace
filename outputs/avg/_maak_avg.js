@@ -66,13 +66,24 @@ const TABEL = (kop, rijen, breed) => new Table({
 });
 const LOGO_W = 1173, LOGO_H = 184;
 const LOGO = fs.readFileSync(path.join(__dirname, "logo-kop.png"));
-const kop = (titel) => new Header({ children: [new Paragraph({
-  children: [new ImageRun({ type: "png", data: LOGO, transformation: { width: 175, height: Math.round(175 * LOGO_H / LOGO_W) } }),
-    new TextRun({ text: "	" + titel, size: 16, color: "6B7280" })],
-  tabStops: [{ type: "right", position: 9026 }],
-  border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: NAVY, space: 6 } },
-  spacing: { after: 240 },
-})] });
+const KOPSTIJL = process.env.KOPSTIJL || "A";
+const LOGOIMG = (b) => new ImageRun({ type: "png", data: LOGO, transformation: { width: b, height: Math.round(b * LOGO_H / LOGO_W) } });
+const GRIJS = "6B7280", LICHT = "D5DBE5";
+const kop = (titel) => new Header({ children: KOPSTIJL === "A"
+  ? [new Paragraph({
+      children: [new TextRun({ text: titel.toUpperCase(), size: 15, color: GRIJS, characterSpacing: 30 }), new TextRun("	"), LOGOIMG(150)],
+      tabStops: [{ type: "right", position: 9026 }],
+      border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: LICHT, space: 10 } },
+      spacing: { after: 480 } })]
+  : [new Paragraph({ alignment: AlignmentType.RIGHT, children: [LOGOIMG(160)], spacing: { after: 560 } })] });
+// Titelblok bovenaan de eerste pagina
+const TITEL = (titel, sub) => KOPSTIJL === "A"
+  ? [new Paragraph({ style: "Title", children: [new TextRun(titel)], spacing: { before: 120, after: 60 } }),
+     new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: sub, size: 18, color: GRIJS })],
+       border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: NAVY, space: 8 } }, spacing: { after: 360 } })]
+  : [new Paragraph({ style: "Title", alignment: AlignmentType.RIGHT, children: [new TextRun(titel)], spacing: { before: 0, after: 60 } }),
+     new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: sub, size: 18, color: GRIJS })], spacing: { after: 480 } }),
+     new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: LICHT, space: 1 } }, spacing: { after: 240 } })];
 const IN = "";
 // Nette ondertekening: twee kolommen zonder rasters, met invullijnen
 const lijn = { style: BorderStyle.SINGLE, size: 4, color: "9AA6B8" };
@@ -125,8 +136,7 @@ const voet = () => new Footer({ children: [new Paragraph({ alignment: AlignmentT
 
 // ================= DEEL A: CONTRACT =================
 const contract = [
-  new Paragraph({ style: "Title", children: [new TextRun("Verwerkersovereenkomst")] }),
-  P("Versie december 2026", { spacing: { after: 240 } }),
+  ...TITEL("Verwerkersovereenkomst", "Insightance, versie december 2026"),
   H1("Partijen"),
   PARTIJEN(),
   P("", { spacing: { after: 120 } }),
@@ -315,8 +325,7 @@ const contractDoc = new Document({
 
 // ================= ALGEMENE VOORWAARDEN =================
 const av = [
-  new Paragraph({ style: "Title", children: [new TextRun("Algemene voorwaarden")] }),
-  P("Insightance, versie december 2026", { spacing: { after: 240 } }),
+  ...TITEL("Algemene voorwaarden", "Insightance, versie december 2026"),
   P("Insightance is een eenmanszaak van Oussama Hlalouch, ingeschreven bij de KvK onder nummer 42220238, e-mail oussama@insightance.ai, website insightance.ai."),
 
   H1("Artikel 1. Wanneer gelden deze voorwaarden"),
