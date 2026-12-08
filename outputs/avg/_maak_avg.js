@@ -226,7 +226,7 @@ const contract = [
   H1("Ondertekening"),
   P("Aldus overeengekomen en ondertekend:", { spacing: { after: 240 } }),
   TEKENVAK(),
-  new Paragraph({ spacing: { before: 240 }, children: [new TextRun({ text: "Ondertekenen kan ook door hierboven uw naam, “akkoord” en de datum te typen en dit document per e-mail aan Insightance terug te sturen. Dat geldt als ondertekening.", size: 18, italics: true, color: "555555" })] }),
+  new Paragraph({ spacing: { before: 240 }, children: [new TextRun({ text: "Ondertekenen kan ook door hierboven uw naam, “akkoord” en de datum te typen en dit document per e-mail terug te sturen naar info@insightance.ai. Dat geldt als ondertekening.", size: 18, italics: true, color: "555555" })] }),
 ];
 
 // ================= BIJLAGE 1 =================
@@ -339,7 +339,7 @@ const av = [
 
   H1("Artikel 3. Voorstel en start van de Opdracht"),
   L("3.1", "Een Voorstel is 30 dagen geldig, tenzij er een andere termijn in staat."),
-  L("3.2", "De Opdracht komt tot stand zodra de Klant het Voorstel Schriftelijk accepteert (bijvoorbeeld door te tekenen of per e-mail “akkoord” te sturen). Typt de Klant in het Voorstel of in een ander document van Insightance zijn naam, “akkoord” en de datum en stuurt hij dat per e-mail terug, dan geldt dat als ondertekening."),
+  L("3.2", "De Opdracht komt tot stand zodra de Klant het Voorstel Schriftelijk accepteert (bijvoorbeeld door te tekenen of per e-mail “akkoord” te sturen). Typt de Klant in het Voorstel of in een ander document van Insightance zijn naam, “akkoord” en de datum en stuurt hij dat per e-mail terug naar info@insightance.ai, dan geldt dat als ondertekening."),
   L("3.3", "Een kennelijke fout of vergissing in een Voorstel (zoals een tikfout in een bedrag) bindt Insightance niet."),
 
   H1("Artikel 4. De twee vormen van samenwerking"),
