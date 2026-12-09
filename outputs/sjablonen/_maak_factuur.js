@@ -123,6 +123,27 @@ const totaalRij = new TableRow({ children: [
 ] });
 const tabel = new Table({ width: { size: 9026, type: WidthType.DXA }, columnWidths: B, rows: [kopRij, ...regelRijen, totaalRij] });
 
+// ---- betaalschema (bij betaling in termijnen, bijv. 50% bij akkoord / 50% na oplevering)
+// json: "termijn": {"totaal": 1500, "nu": "50% bij akkoord", "later": "50% na oplevering en acceptatie", "later_bedrag": 750}
+// Zonder json (sjabloon) komt er een blok met invulvelden; met json zonder "termijn" geen blok.
+const TERM = DATA.termijn || (Object.keys(DATA).length ? null : { totaal: null, nu: "50% bij akkoord", later: "50% na oplevering en acceptatie", later_bedrag: null });
+const schemaRij = (label, bedrag, o = {}) => new TableRow({ children: [
+  new TableCell({ width: { size: 7026, type: WidthType.DXA }, borders: geenRand, margins: { top: 40, bottom: 40, left: 0, right: 0 },
+    children: [P([T(label, o)], { alignment: AlignmentType.RIGHT })] }),
+  new TableCell({ width: { size: 2000, type: WidthType.DXA }, borders: geenRand, margins: { top: 40, bottom: 40, left: 0, right: 0 },
+    children: [P([T(bedrag, o)], { alignment: AlignmentType.RIGHT, indent: { right: 120 } })] }),
+] });
+const bedr = (n, leeg) => (typeof n === "number" ? euro(n) : leeg);
+const schema = TERM ? [
+  P([T("BETAALSCHEMA", { size: 15, color: GRIJS, characterSpacing: 30 })], { alignment: AlignmentType.RIGHT, spacing: { before: 120, after: 60 } }),
+  new Table({ width: { size: 9026, type: WidthType.DXA }, columnWidths: [7026, 2000], borders: geenRand, rows: [
+    schemaRij("Totale prijs", bedr(TERM.totaal, "€ [totaal]"), { color: GRIJS }),
+    schemaRij("Deze factuur (" + TERM.nu + ")", totaal, { bold: true, color: NAVY }),
+    schemaRij("Nog te voldoen (" + TERM.later + ")", bedr(TERM.later_bedrag, "€ [restant]"), { color: GRIJS }),
+  ] }),
+  P([T("Voor het restant ontvangt u na de oplevering een aparte factuur.", { size: 18, color: GRIJS, italics: true })], { alignment: AlignmentType.RIGHT, spacing: { before: 40, after: 0 } }),
+] : [];
+
 // ---- btw en betalen
 const kor = P([T("Vrijgesteld van btw op grond van de kleineondernemersregeling.", { italics: true, color: GRIJS, size: 18 })],
   { alignment: AlignmentType.RIGHT, spacing: { before: 120, after: 480 } });
@@ -147,7 +168,7 @@ const doc = new Document({
   sections: [{
     properties: { page: { margin: { top: 1300, bottom: 1100, left: 1440, right: 1440 } } },
     headers: { default: kop }, footers: { default: voet },
-    children: [...titel, partijen, P("", { spacing: { after: 280 } }), gegevens, P("", { spacing: { after: 360 } }), tabel, kor, betaal],
+    children: [...titel, partijen, P("", { spacing: { after: 280 } }), gegevens, P("", { spacing: { after: 360 } }), tabel, ...schema, kor, betaal],
   }],
 });
 
