@@ -50,6 +50,9 @@ body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans
 .contact { position: absolute; left: 140px; width: 800px; top: 900px; display: flex; flex-direction: column; gap: 22px; }
 .contact div { background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); border-radius: 26px; padding: 24px 30px; font: 700 40px Inter; display: flex; align-items: center; justify-content: center; gap: 22px; opacity: 0; color: #fff; }
 .contact .volg { background: #fff; border-color: #fff; color: #17345F; }
+#k6 { left: 90px; width: 900px; padding: 46px 50px; }
+#k6 .label { font-size: 32px; } #k6 .rij { padding: 26px 0; gap: 26px; } #k6 .rij i { width: 80px; height: 80px; font-size: 32px; }
+#k6 .rij b { font-size: 40px; } #k6 .rij span { font-size: 31px; } #k6 .ok { font-size: 28px; padding: 10px 20px; }
 .contact em { font-style: normal; width: 60px; text-align: center; font-size: 42px; }
 .merk { position: absolute; left: 0; right: 0; display: flex; justify-content: center; font: 900 72px Inter; letter-spacing: -.02em; color: #fff; opacity: 0; }
 .sub { position: absolute; left: 0; right: 0; text-align: center; font: 600 36px Inter; color: #9DBBE3; opacity: 0; }
@@ -77,7 +80,7 @@ const LOGO_LICHT = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" f
 // scènes [start, eind, soort, kop, kop-stijl]; |..| = blok, ~ = regelbreuk
 const SC = {
   s1: [0, 2.8, "navy", "Nog steeds alles ~ met de |hand?|", "top:330px;font-size:96px"],
-  s2: [2.8, 5.3, "navy", "Minder regelwerk. ~ |Meer tijd.|", "top:1120px;font-size:96px;line-height:1.6"],
+  s2: [2.8, 5.3, "navy", "Minder regelwerk. ~ |Meer tijd.|", "top:1150px;font-size:96px;line-height:1.6"],
   s3: [5.3, 7.7, "wit", "Insightance bouwt ~ |AI-automatiseringen| ~ voor ondernemers.", "top:640px;font-size:84px"],
   s4: [7.7, 10.6, "wit", "Klantvragen? ~ |Direct beantwoord.|", "top:170px;font-size:74px"],
   s5: [10.6, 13.3, "wit", "Afspraken ~ |plannen zichzelf in.|", "top:200px;font-size:80px"],
@@ -92,7 +95,7 @@ const MAILS = [["#3D6AA8", "F", "Factuur #2051", "Herinnering 1"], ["#E8A13D", "
 const REGELS = [["Badkamer renovatie", "€ 4.850"], ["Tegelwerk 18 m²", "€ 1.260"], ["Afvoer en installatie", "€ 690"]];
 const inhoud = {
   s1: `<div class="teller" id="tel1"><span id="tn1">0</span> <small>uur per week</small></div><div class="sub" id="sub1" style="top:1200px;font:800 48px Inter;color:#FF9A94">kwijt aan regelwerk.</div>`,
-  s2: `<div style="position:absolute;left:0;right:0;top:520px;display:flex;justify-content:center">${LOGO_OPEN(300, "lg")}</div><div class="merk" id="mk2" style="top:900px">insightance.ai</div>`,
+  s2: `<div style="position:absolute;left:0;right:0;top:520px;display:flex;justify-content:center">${LOGO_OPEN(300, "lg")}</div><div class="merk" id="mk2" style="top:890px">insightance.ai</div><div class="sub" id="sub2" style="top:1000px;font-size:40px">AI-automatisering voor ondernemers</div>`,
   s3: `<div style="position:absolute;bottom:150px;left:0;right:0;display:flex;justify-content:center">${LOGO_LICHT(70)}</div>`,
   s4: `<div class="tel" id="tel4"><div class="scr"><div class="eiland"></div><div class="wa"><i>K</i><div><b>Kapsalon Noor</b><span id="st4">online</span></div></div>
        <div class="bel in" id="b4a">Hoi! Hebben jullie morgen nog plek? ✂️<small>23:14</small></div><div class="typt" id="ty4"><i></i><i></i><i></i></div>
@@ -135,7 +138,7 @@ function zet(t) {
   $("flits").style.opacity = cut !== undefined ? 0.15 * (1 - (t - cut) / 0.06) : 0;
 
   // 1: vraag, dan telt het getal snel op naar 10 uur per week
-  const pt = uit(k(t, 0.75, 1.1)); $("tel1").style.opacity = t >= 0.7 ? 1 : 0;
+  const pt = uit(k(t, 0.75, 1.1)); $("tel1").style.opacity = 1;  // eerste beeld meteen gevuld
   $("tn1").textContent = Math.round(10 * pt); $("tel1").style.transform = `scale(${t >= 1.85 && t < 2.1 ? 1.08 : 1})`;
   schuif($("sub1"), t, 1.9, 30);
 
@@ -145,7 +148,7 @@ function zet(t) {
     $(pre + "b").setAttribute("stroke-dashoffset", 44 * (1 - uit(k(t, a + 0.2, 0.4))));
     [pre + "d1", pre + "d2"].forEach((d, i) => { $(d).style.transform = `scale(${veer(k(t, a + 0.45 + i * 0.1, 0.3))})`; });
   };
-  logoOpen("lg", 2.85); schuif($("mk2"), t, 3.45, 30);
+  logoOpen("lg", 2.85); schuif($("mk2"), t, 3.45, 30); schuif($("sub2"), t, 3.65, 20);
 
   // 4: telefoon schuift omhoog, klant appt om 23:14, "typt...", direct antwoord, "Ook 's nachts"
   const p4 = uit(k(t, 7.7, 0.4)); $("tel4").style.transform = `translateY(${(1 - p4) * 700}px) rotate(${(1 - p4) * 4}deg)`;
@@ -189,7 +192,8 @@ function zet(t) {
 }
 document.fonts.ready.then(() => zet(0));
 // 09-12: afsprakenscène s5 (10.6-13.3) overgeslagen; videotijd vanaf 10.6 springt 2.7 s vooruit in de tijdlijn
-const SPRONG = (v) => v < 10.6 ? v : v + 2.7;
+// 09-12: ook s3 (5.3-7.7, 'Insightance bouwt...') overgeslagen; ondertitel staat nu onder het logo
+const SPRONG = (v) => v < 5.3 ? v : v + 2.4 < 10.6 ? v + 2.4 : v + 5.1;
 animeer(30000, () => zet(SPRONG(window.__klok / 1000)));
 window.__hook = function () {};
 zet(0);

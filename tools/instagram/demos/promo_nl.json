@@ -5,27 +5,27 @@
  "stappen": [
   {
    "doe": "wacht",
-   "s": 24.1
+   "s": 21.7
   }
  ],
  "muziek_mix": [
   {
    "bron": "inspiring-electronica-614881.mp3",
-   "van": 13.1,
+   "van": 15.5,
    "op": 0.0,
-   "tot": 25.2,
+   "tot": 22.8,
    "doel": -20,
    "fi": 0.05,
    "fo": 1.2
   }
  ],
  "geluid": [
-  {"s": "swoosh", "t": 2.8}, {"s": "swoosh", "t": 5.3, "klein": true}, {"s": "swoosh", "t": 7.7}, {"s": "swoosh", "t": 10.6, "klein": true},
-  {"s": "swoosh", "t": 13.3, "klein": true}, {"s": "swoosh", "t": 16.9}, {"s": "swoosh", "t": 19.0}, {"s": "swoosh", "t": 19.35, "klein": true},
-  {"s": "plop", "t": 20.15, "vol": 0.5}, {"s": "swoosh", "t": 20.9, "klein": true}, {"s": "swoosh", "t": 21.4}, {"s": "klok", "van": 0.75, "tot": 1.85, "elke": 0.11, "vol": 0.4},
-  {"s": "stempel", "t": 1.9, "vol": 0.7}, {"s": "chime", "t": 3.3, "vol": 0.35}, {"s": "plop", "t": 8.15, "vol": 0.4}, {"s": "ding", "t": 9.2, "hz": 1047, "vol": 0.45},
-  {"s": "check", "t": 11.0, "vol": 0.35}, {"s": "check", "t": 11.35, "vol": 0.35}, {"s": "check", "t": 11.7, "vol": 0.35}, {"s": "check", "t": 12.05, "vol": 0.35},
-  {"s": "klok", "van": 13.5, "tot": 15.4, "elke": 0.09, "vol": 0.3}, {"s": "check", "t": 15.4, "vol": 0.5}, {"s": "kassa", "t": 15.8, "vol": 0.5}, {"s": "klap", "t": 16.95, "vol": 0.7},
-  {"s": "klap", "t": 17.7, "vol": 0.5}, {"s": "chime", "t": 21.9, "vol": 0.35}
+  {"s": "swoosh", "t": 2.8}, {"s": "swoosh", "t": 5.3}, {"s": "swoosh", "t": 8.2, "klein": true}, {"s": "swoosh", "t": 10.9, "klein": true},
+  {"s": "swoosh", "t": 14.5}, {"s": "swoosh", "t": 16.6}, {"s": "swoosh", "t": 16.95, "klein": true}, {"s": "plop", "t": 17.75, "vol": 0.5},
+  {"s": "swoosh", "t": 18.5, "klein": true}, {"s": "swoosh", "t": 19.0}, {"s": "klok", "van": 0.75, "tot": 1.85, "elke": 0.11, "vol": 0.4}, {"s": "stempel", "t": 1.9, "vol": 0.7},
+  {"s": "chime", "t": 3.3, "vol": 0.35}, {"s": "plop", "t": 5.75, "vol": 0.4}, {"s": "ding", "t": 6.8, "hz": 1047, "vol": 0.45}, {"s": "check", "t": 8.6, "vol": 0.35},
+  {"s": "check", "t": 8.95, "vol": 0.35}, {"s": "check", "t": 9.3, "vol": 0.35}, {"s": "check", "t": 9.65, "vol": 0.35}, {"s": "klok", "van": 11.1, "tot": 13.0, "elke": 0.09, "vol": 0.3},
+  {"s": "check", "t": 13.0, "vol": 0.5}, {"s": "kassa", "t": 13.4, "vol": 0.5}, {"s": "klap", "t": 14.55, "vol": 0.7}, {"s": "klap", "t": 15.3, "vol": 0.5},
+  {"s": "chime", "t": 19.5, "vol": 0.35}
  ]
 }
