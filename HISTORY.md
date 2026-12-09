@@ -8,6 +8,17 @@
 
 ---
 
+## 2026-12-09
+
+### Juridisch pakket en sjablonen voor de eerste klant
+
+- Algemene voorwaarden ingekort (17 artikelen) en verwerkersovereenkomst zonder begrippen; kop in stijl A (titel links, logo rechts) en akkoord per e-mail naar info@insightance.ai geldt als ondertekening
+- Factuursjabloon: `outputs/sjablonen/_maak_factuur.js` (json per factuur, betaalschema 50/50, KOR-zin; adres en IBAN alleen uit .env)
+- Voorstelsjabloon: `outputs/sjablonen/_maak_voorstel.js` (situatie, oplossing, vorm, planning, investering, wat Insightance nodig heeft, akkoord met "reply met 'akkoord'"); tekst namens Insightance, voettekst gecentreerd, paginanummer rechts
+- Lege sjablonen en fictieve voorbeelden staan buiten GitHub in het klantenbestand (`_Sjablonen`); ingevulde documenten nooit in de repo
+
+---
+
 ## 2026-11-13
 
 ### Insightance Website: KvK in de footer en blauwe lijn direct goed
