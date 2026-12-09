@@ -188,7 +188,9 @@ function zet(t) {
   { const v = $("ct2"); if (t >= 26.2) v.style.transform = `scale(${1 + 0.04 * Math.sin((t - 26.2) * 6)})`; }  // volgknop klopt zachtjes
 }
 document.fonts.ready.then(() => zet(0));
-animeer(30000, () => zet(window.__klok / 1000));
+// 09-12: afsprakenscène s5 (10.6-13.3) overgeslagen; videotijd vanaf 10.6 springt 2.7 s vooruit in de tijdlijn
+const SPRONG = (v) => v < 10.6 ? v : v + 2.7;
+animeer(30000, () => zet(SPRONG(window.__klok / 1000)));
 window.__hook = function () {};
 zet(0);
 </script>
