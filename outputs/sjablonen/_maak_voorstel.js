@@ -48,8 +48,8 @@ const kop = new Header({ children: [new Paragraph({
   border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: LICHT, space: 10 } },
   spacing: { after: 480 },
 })] });
-const voet = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-  T("Insightance  |  KvK 42220238  |  info@insightance.ai  |  pagina ", { size: 16, color: GRIJS }),
+const voet = new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: W }], children: [
+  T("Insightance  |  KvK 42220238  |  info@insightance.ai	pagina ", { size: 16, color: GRIJS }),
   new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: GRIJS }),
 ] })] });
 
@@ -118,7 +118,7 @@ const vormKaart = (kopTekst, tekst, gekozen) => new TableCell({
   margins: { top: 140, bottom: 140, left: 220, right: 200 },
   children: [P([T(kopTekst, { bold: true, color: NAVY })]), P([T(tekst, { size: 19 })], { spacing: { after: 0 } })],
 });
-const ONDERHOUD_TXT = "De automatisering draait op mijn server in Duitsland. Ik houd haar draaiend, veilig en up-to-date, en los storingen op. U heeft er geen omkijken naar.";
+const ONDERHOUD_TXT = "De automatisering draait op mijn beveiligde server. Ik houd haar draaiend en up-to-date, en los storingen op. U heeft er geen omkijken naar.";
 const OVERDRACHT_TXT = "Ik bouw de automatisering en zet haar op uw eigen server of computer. Daarna beheert u haar zelf. Hulp na de overdracht is meerwerk.";
 const vorm = [
   H("Vorm"),
@@ -172,12 +172,12 @@ const investering = [
   H("Investering"),
   new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: INV, rows: [
     invRij("Bouwen (eenmalig)", "50% bij akkoord, 50% na oplevering en acceptatie", bedrag("prijs_bouw", "€ [bedrag]")),
-    ...(metOnderhoud ? [invRij("Onderhoud per maand", "Eerste maand gratis, daarna maandelijks opzegbaar" + (VORM ? "" : " (alleen bij Met onderhoud)"), bedrag("prijs_maand", "€ [bedrag]"))] : []),
+    ...(metOnderhoud ? [invRij("Onderhoud per maand", "Eerste maand gratis, daarna maandelijks opzegbaar met een opzegtermijn van 1 maand" + (VORM ? "" : " (alleen bij Met onderhoud)"), bedrag("prijs_maand", "€ [bedrag]"))] : []),
     invRij("Meerwerk", "Alleen na uw akkoord vooraf, met een prijsindicatie", bedrag("uurtarief", "€ [bedrag]") + " p/u"),
   ] }),
   ...(metOnderhoud ? [
     LABEL("In het maandbedrag zit", { spacing: { before: 200, after: 60 } }),
-    B("hosting op mijn server bij Hetzner in Duitsland;"),
+    B("hosting op mijn beveiligde server;"),
     B("AI-gebruik tot " + bedrag("ai_tegoed", "€ [bedrag]") + " per maand (ruim genoeg voor normaal gebruik);"),
     B("beveiligingsupdates en technische updates;"),
     B("storingen: binnen één werkdag opgepakt;"),
