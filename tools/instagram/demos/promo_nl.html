@@ -46,7 +46,7 @@ body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans
 .groot { position: absolute; left: 60px; right: 60px; top: 700px; text-align: center; font: 900 150px/1.05 Inter; letter-spacing: -.05em; color: #fff; }
 .groot div { opacity: 0; } .groot .twee { color: #9DBBE3; }
 .contact { position: absolute; left: 140px; width: 800px; top: 900px; display: flex; flex-direction: column; gap: 22px; }
-.contact div { background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); border-radius: 26px; padding: 24px 30px; font: 700 40px Inter; display: flex; align-items: center; gap: 22px; opacity: 0; color: #fff; }
+.contact div { background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); border-radius: 26px; padding: 24px 30px; font: 700 40px Inter; display: flex; align-items: center; justify-content: center; gap: 22px; opacity: 0; color: #fff; }
 .contact em { font-style: normal; width: 60px; text-align: center; font-size: 42px; }
 .merk { position: absolute; left: 0; right: 0; display: flex; justify-content: center; font: 900 72px Inter; letter-spacing: -.02em; color: #fff; opacity: 0; }
 .sub { position: absolute; left: 0; right: 0; text-align: center; font: 600 36px Inter; color: #9DBBE3; opacity: 0; }
@@ -74,7 +74,7 @@ const LOGO_LICHT = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" f
 // scènes [start, eind, soort, kop, kop-stijl]; |..| = blok, ~ = regelbreuk
 const SC = {
   s1: [0, 2.8, "navy", "Nog steeds alles ~ met de |hand?|", "top:330px;font-size:96px"],
-  s2: [2.8, 5.3, "navy", "Minder regelwerk. ~ |Meer tijd.|", "top:1150px;font-size:96px"],
+  s2: [2.8, 5.3, "navy", "Minder regelwerk. ~ |Meer tijd.|", "top:1120px;font-size:96px;line-height:1.6"],
   s3: [5.3, 7.7, "wit", "Insightance bouwt ~ |AI-automatiseringen| ~ voor ondernemers.", "top:640px;font-size:84px"],
   s4: [7.7, 10.6, "wit", "Klantvragen? ~ |Direct beantwoord.|", "top:170px;font-size:74px"],
   s5: [10.6, 13.3, "wit", "Afspraken ~ |plannen zichzelf in.|", "top:200px;font-size:80px"],
@@ -104,7 +104,7 @@ const inhoud = {
   s8: `<div class="groot"><div id="g8a">Geen hype.</div><div class="twee" id="g8b">Gewoon tijd terug.</div></div>`,
   s9: `<div style="position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center">${LOGO_OPEN(220, "le")}</div><div class="merk" id="mk9" style="top:580px;font-size:80px">insightance.ai</div>
        <div class="sub" id="sub9" style="top:700px">AI-automatisering voor ondernemers</div>
-       <div class="contact"><div id="ct0"><em>🌐</em>insightance.ai</div><div id="ct1"><em>📸</em>@insightance.ai</div><div id="ct2"><em>💼</em>Oussama Hlalouch</div><div id="ct3"><em>✉️</em>info@insightance.ai</div></div>`,
+       <div class="contact"><div id="ct0"><em>💼</em>Oussama Hlalouch</div><div id="ct1"><em>🌐</em>insightance.ai</div><div id="ct2"><em>📸</em>@insightance.ai</div><div id="ct3"><em>✉️</em>info@insightance.ai</div></div>`,
 };
 $("scenes").innerHTML = Object.entries(SC).map(([id, [, , soort, kop, stijl]]) =>
   `<div class="sc ${soort}" id="${id}">${kop ? `<div class="kop" data-k="${kop}" style="${stijl}"></div>` : ""}${inhoud[id] || ""}</div>`).join("");
