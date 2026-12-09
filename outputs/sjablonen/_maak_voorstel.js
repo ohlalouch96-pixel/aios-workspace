@@ -48,8 +48,8 @@ const kop = new Header({ children: [new Paragraph({
   border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: LICHT, space: 10 } },
   spacing: { after: 480 },
 })] });
-const voet = new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: W }], children: [
-  T("Insightance  |  KvK 42220238  |  info@insightance.ai	pagina ", { size: 16, color: GRIJS }),
+const voet = new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.CENTER, position: W / 2 }, { type: TabStopType.RIGHT, position: W }], children: [
+  T("	Insightance  |  KvK 42220238  |  info@insightance.ai	pagina ", { size: 16, color: GRIJS }),
   new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: GRIJS }),
 ] })] });
 
@@ -118,8 +118,8 @@ const vormKaart = (kopTekst, tekst, gekozen) => new TableCell({
   margins: { top: 140, bottom: 140, left: 220, right: 200 },
   children: [P([T(kopTekst, { bold: true, color: NAVY })]), P([T(tekst, { size: 19 })], { spacing: { after: 0 } })],
 });
-const ONDERHOUD_TXT = "De automatisering draait op mijn beveiligde server. Ik houd haar draaiend en up-to-date, en los storingen op. U heeft er geen omkijken naar.";
-const OVERDRACHT_TXT = "Ik bouw de automatisering en zet haar op uw eigen server of computer. Daarna beheert u haar zelf. Hulp na de overdracht is meerwerk.";
+const ONDERHOUD_TXT = "De automatisering draait op de beveiligde server van Insightance. Insightance houdt haar draaiend en up-to-date, en lost storingen op. U heeft er geen omkijken naar.";
+const OVERDRACHT_TXT = "Insightance bouwt de automatisering en zet haar op uw eigen server of computer. Daarna beheert u haar zelf. Hulp na de overdracht is meerwerk.";
 const vorm = [
   H("Vorm"),
   ...(VORM ? [new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], rows: [new TableRow({ cantSplit: true, children: [
@@ -144,8 +144,8 @@ const plCel = (tekst, breedte, o = {}) => new TableCell({
 });
 const planRegels = lijst("planning", [
   ["Intake", "We lopen samen alles door en u levert de toegang en gegevens aan.", "[week 1]"],
-  ["Bouwen", "Ik bouw de automatisering en houd u op de hoogte.", "[week 2-3]"],
-  ["Testen", "U test 7 werkdagen en meldt wat niet goed gaat. Dat los ik kosteloos op.", "[week 4]"],
+  ["Bouwen", "Insightance bouwt de automatisering en houdt u op de hoogte.", "[week 2-3]"],
+  ["Testen", "U test 7 werkdagen en meldt wat niet goed gaat. Dat lost Insightance kosteloos op.", "[week 4]"],
   ["Live", "De automatisering draait voor uw gewone werk.", "[datum]"],
 ]);
 const planning = [
@@ -177,7 +177,7 @@ const investering = [
   ] }),
   ...(metOnderhoud ? [
     LABEL("In het maandbedrag zit", { spacing: { before: 200, after: 60 } }),
-    B("hosting op mijn beveiligde server;"),
+    B("hosting op de beveiligde server van Insightance;"),
     B("AI-gebruik tot " + bedrag("ai_tegoed", "€ [bedrag]") + " per maand (ruim genoeg voor normaal gebruik);"),
     B("beveiligingsupdates en technische updates;"),
     B("storingen: binnen één werkdag opgepakt;"),
@@ -188,7 +188,7 @@ const investering = [
 
 // ---- 6 Wat ik van u nodig heb
 const nodig = [
-  H("Wat ik van u nodig heb"),
+  H("Wat Insightance van u nodig heeft"),
   ...lijst("nodig", ["[bijv. toegang tot het e-mailadres waarmee u klanten mailt]", "[bijv. de lijst met klanten en hun contactgegevens]"]).map(B),
   B("een vast aanspreekpunt voor vragen tijdens het bouwen en testen."),
 ];
@@ -215,7 +215,7 @@ const akkoord = [
     margins: { top: 160, bottom: 160, left: 240, right: 240 },
     children: [
       P([T("Akkoord? Een reply met ‘akkoord’ naar ", { bold: true, color: NAVY }), T("info@insightance.ai", { bold: true, color: BLAUW }), T(" is voldoende.", { bold: true, color: NAVY })], { spacing: { after: 40 }, keepNext: true }),
-      P([T("Daarna stuur ik de eerste factuur (50%) en plannen we de intake.", { size: 19, color: GRIJS })], { spacing: { after: 0 }, keepNext: true }),
+      P([T("Daarna ontvangt u de eerste factuur (50%) en plannen we de intake.", { size: 19, color: GRIJS })], { spacing: { after: 0 }, keepNext: true }),
     ],
   })] })] }),
   P("", { spacing: { after: 240 }, keepNext: true }),
