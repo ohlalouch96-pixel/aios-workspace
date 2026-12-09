@@ -1,0 +1,20 @@
+{
+ "demo": "promo_nl",
+ "kleurenset": "navy",
+ "hook": "Nog steeds alles met de hand? Je verliest zo 10 uur per week.",
+ "stappen": [{"doe": "wacht", "s": 24.5}],
+ "muziek_mix": [{"bron": "inspiring-electronica-614881.mp3", "van": 10.4, "op": 0.0, "tot": 25.6, "doel": -20, "fi": 0.05, "fo": 1.2}],
+ "geluid": [
+  {"s": "swoosh", "t": 2.8}, {"s": "swoosh", "t": 5.3, "klein": true}, {"s": "swoosh", "t": 7.7}, {"s": "swoosh", "t": 10.6, "klein": true},
+  {"s": "swoosh", "t": 13.3, "klein": true}, {"s": "swoosh", "t": 16.0, "klein": true}, {"s": "swoosh", "t": 19.6}, {"s": "swoosh", "t": 22.0},
+  {"s": "klok", "van": 0.75, "tot": 1.85, "elke": 0.11, "vol": 0.4}, {"s": "stempel", "t": 1.9, "vol": 0.7},
+  {"s": "chime", "t": 3.3, "vol": 0.35},
+  {"s": "plop", "t": 8.15, "vol": 0.4}, {"s": "ding", "t": 9.2, "hz": 1047, "vol": 0.45},
+  {"s": "plop", "t": 10.9, "vol": 0.25}, {"s": "plop", "t": 11.1, "vol": 0.25}, {"s": "plop", "t": 11.3, "vol": 0.25}, {"s": "plop", "t": 11.5, "vol": 0.25},
+  {"s": "plop", "t": 11.7, "vol": 0.25}, {"s": "plop", "t": 11.9, "vol": 0.25}, {"s": "plop", "t": 12.1, "vol": 0.25}, {"s": "ding", "t": 12.5, "hz": 1319, "vol": 0.35},
+  {"s": "check", "t": 13.7, "vol": 0.35}, {"s": "check", "t": 14.05, "vol": 0.35}, {"s": "check", "t": 14.4, "vol": 0.35}, {"s": "check", "t": 14.75, "vol": 0.35},
+  {"s": "klok", "van": 16.2, "tot": 18.1, "elke": 0.09, "vol": 0.3}, {"s": "check", "t": 18.1, "vol": 0.5}, {"s": "kassa", "t": 18.5, "vol": 0.5},
+  {"s": "klap", "t": 19.65, "vol": 0.7}, {"s": "klap", "t": 20.4, "vol": 0.5},
+  {"s": "chime", "t": 22.5, "vol": 0.35}
+ ]
+}

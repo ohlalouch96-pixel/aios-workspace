@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Promo NL: Nog steeds alles met de hand?</title>
+<style>
+/* Promovideo NL (09-12) voor het Instagram-account van een kennis (Nederlandse jongeren + ondernemers). Puur bekendheid.
+   Geen stem, alleen tekst + muziek. Huisstijl navy #17345F / blauw #3D6AA8 / wit, logo in vaste kleuren.
+   Niet voor de eigen wachtrij of Telegram. Alle beweging per frame in zet(t). */
+@font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; background: #17345F; }
+.sc { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.navy { background: radial-gradient(ellipse 80% 55% at 50% 50%, #22477A 0%, #17345F 55%, #0F2443 100%); color: #fff; }
+.wit { background: radial-gradient(ellipse 80% 55% at 50% 55%, #FFFFFF 0%, #EEF3FA 80%); color: #17345F; }
+.kop { position: absolute; left: 70px; width: 940px; top: 220px; text-align: center; font: 900 80px/1.24 Inter; letter-spacing: -.035em; }
+.kop .w { display: inline-block; opacity: 0; }
+.kop b { display: inline-block; background: #3D6AA8; color: #fff; padding: 0 16px 6px; border-radius: 12px; white-space: nowrap; }
+.navy .kop b { background: #fff; color: #17345F; }
+.kop b.rood { background: #E5483F; color: #fff; }
+.label { font: 800 28px Inter; letter-spacing: .14em; color: #3D6AA8; }
+.kaart { position: absolute; left: 140px; width: 800px; background: #fff; border-radius: 44px; padding: 40px 44px; box-shadow: 0 60px 120px rgba(23,52,95,.18), 0 0 0 2px #E3EAF4; color: #17345F; }
+.teller { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font: 900 260px/1 Inter; letter-spacing: -.05em; color: #FF6B63; font-variant-numeric: tabular-nums; opacity: 0; }
+.teller small { font-size: 90px; letter-spacing: -.02em; }
+.tel { position: absolute; left: 270px; top: 470px; width: 540px; height: 1040px; border-radius: 86px; padding: 16px; background: linear-gradient(135deg, #F2F3F5 0%, #C9CDD3 30%, #EEF0F2 55%, #AEB3BA 100%); box-shadow: 0 50px 100px rgba(23,52,95,.35); }
+.scr { width: 100%; height: 100%; border-radius: 72px; background: #ECE5DD; overflow: hidden; position: relative; }
+.wa { background: #075E54; color: #fff; padding: 90px 30px 22px; display: flex; gap: 16px; align-items: center; }
+.wa i { width: 64px; height: 64px; border-radius: 50%; background: #DDE6F2; display: grid; place-items: center; font-style: normal; color: #17345F; font: 800 28px Inter; }
+.wa b { font: 700 30px Inter; display: block; } .wa span { font: 500 22px Inter; opacity: .8; }
+.eiland { position: absolute; left: 50%; top: 22px; width: 150px; height: 42px; margin-left: -75px; border-radius: 24px; background: #000; }
+.bel { max-width: 82%; margin: 18px 24px 0; padding: 18px 22px 30px; border-radius: 22px; font: 500 28px/1.35 Inter; position: relative; color: #111; opacity: 0; width: fit-content; }
+.bel small { position: absolute; right: 14px; bottom: 6px; font: 500 18px Inter; color: #667; }
+.in { background: #fff; border-top-left-radius: 6px; }
+.uit { background: #DCF8C6; margin-left: auto; border-top-right-radius: 6px; }
+.typt { background: #fff; margin: 18px 24px 0; padding: 18px 26px; border-radius: 22px; width: 110px; display: flex; gap: 10px; opacity: 0; margin-left: auto; }
+.typt i { width: 14px; height: 14px; border-radius: 50%; background: #9aa; }
+.nacht { position: absolute; left: 0; right: 0; top: 1570px; text-align: center; font: 900 60px Inter; color: #3D6AA8; opacity: 0; }
+.agenda { display: grid; grid-template-columns: 70px repeat(5, 1fr); gap: 8px; font: 700 22px Inter; color: #7A8AA3; }
+.agenda .c { height: 62px; border-radius: 12px; background: #F1F5FB; color: #fff; font: 700 18px Inter; padding: 8px; }
+.rij { display: flex; align-items: center; gap: 22px; padding: 20px 0; border-top: 2px solid #EEF2F8; }
+.rij i { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 800 26px Inter; color: #fff; font-style: normal; flex: none; }
+.rij b { font: 800 30px Inter; display: block; } .rij span { font: 500 24px Inter; color: #7A8AA3; }
+.ok { margin-left: auto; font: 800 22px Inter; color: #1C9C5A; background: #E3F5EA; border-radius: 30px; padding: 8px 16px; white-space: nowrap; opacity: 0; }
+.doc .r { display: flex; justify-content: space-between; font: 600 30px Inter; padding: 16px 0; border-bottom: 2px solid #EEF2F8; opacity: 0; }
+.doc .r.tot { font: 900 38px Inter; border: 0; padding-top: 24px; }
+.knop { margin-top: 20px; color: #fff; text-align: center; border-radius: 18px; padding: 22px; font: 800 32px Inter; background: #17345F; }
+.klok { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; font: 900 84px Inter; color: #3D6AA8; font-variant-numeric: tabular-nums; }
+.groot { position: absolute; left: 60px; right: 60px; top: 700px; text-align: center; font: 900 150px/1.05 Inter; letter-spacing: -.05em; color: #fff; }
+.groot div { opacity: 0; } .groot .twee { color: #9DBBE3; }
+.contact { position: absolute; left: 140px; width: 800px; top: 900px; display: flex; flex-direction: column; gap: 22px; }
+.contact div { background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); border-radius: 26px; padding: 24px 30px; font: 700 40px Inter; display: flex; align-items: center; gap: 22px; opacity: 0; color: #fff; }
+.contact em { font-style: normal; width: 60px; text-align: center; font-size: 42px; }
+.merk { position: absolute; left: 0; right: 0; display: flex; justify-content: center; font: 900 72px Inter; letter-spacing: -.02em; color: #fff; opacity: 0; }
+.sub { position: absolute; left: 0; right: 0; text-align: center; font: 600 36px Inter; color: #9DBBE3; opacity: 0; }
+#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div style="display:none"><div id="camera"><div id="desk"></div></div></div>
+<div id="scenes"></div>
+<div id="flits"></div>
+<script src="_demo.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const k = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const uit = (p) => 1 - Math.pow(1 - p, 3);
+const veer = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos(p * 9.5);
+const pop = (el, t, a, van = 0.55, d = 0.28) => { const p = veer(k(t, a, d)); el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${van + (1 - van) * p})`; };
+const schuif = (el, t, a, dy = 40, d = 0.3) => { const p = uit(k(t, a, d)); el.style.opacity = t >= a ? p : 0; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+// logo in losse delen zodat hij kan "openklappen": streep groeit, boog tekent, stippen ploppen
+const LOGO_OPEN = (w, id) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" fill="none"><rect id="${id}s" x="19" y="6" width="6" height="32" rx="1" fill="#fff" style="transform-origin:22px 38px"/>
+  <path id="${id}b" d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#9DBBE3" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="44" stroke-dashoffset="44"/>
+  <circle id="${id}d1" cx="8" cy="36" r="2.8" fill="#9DBBE3" style="transform-origin:8px 36px"/><circle id="${id}d2" cx="36" cy="8" r="2.8" fill="#9DBBE3" style="transform-origin:36px 8px"/></svg>`;
+const LOGO_LICHT = (w) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#17345F"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#3D6AA8" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="#3D6AA8"/><circle cx="36" cy="8" r="2.8" fill="#3D6AA8"/></svg>`;
+
+// scènes [start, eind, soort, kop, kop-stijl]; |..| = blok, ~ = regelbreuk
+const SC = {
+  s1: [0, 2.8, "navy", "Nog steeds alles ~ met de |hand?|", "top:330px;font-size:96px"],
+  s2: [2.8, 5.3, "navy", "Minder regelwerk. ~ |Meer tijd.|", "top:1150px;font-size:96px"],
+  s3: [5.3, 7.7, "wit", "Insightance bouwt ~ |AI-automatiseringen| ~ voor ondernemers.", "top:640px;font-size:84px"],
+  s4: [7.7, 10.6, "wit", "Klantvragen? ~ |Direct beantwoord.|", "top:170px;font-size:74px"],
+  s5: [10.6, 13.3, "wit", "Afspraken ~ |plannen zichzelf in.|", "top:200px;font-size:80px"],
+  s6: [13.3, 16.0, "wit", "Achter klanten aan zitten? ~ |Gaat vanzelf.|", "top:200px;font-size:74px"],
+  s7: [16.0, 19.6, "wit", "Een offerte in |3 minuten.| ~ Niet 20.", "top:200px;font-size:80px"],
+  s8: [19.6, 22.0, "navy", "", ""],
+  s9: [22.0, 99, "navy", "", ""],
+};
+const AFSPR = [[0, 1], [1, 3], [2, 0], [2, 4], [3, 2], [4, 1], [5, 3]];
+const MAILS = [["#3D6AA8", "F", "Factuur #2051", "Herinnering 1"], ["#E8A13D", "O", "Offerte badkamer", "Even checken?"], ["#5BA37B", "B", "Bevestiging", "Afspraak do 14:00"], ["#9B6BD0", "R", "Review-verzoek", "Hoe was het?"]];
+const REGELS = [["Badkamer renovatie", "€ 4.850"], ["Tegelwerk 18 m²", "€ 1.260"], ["Afvoer en installatie", "€ 690"]];
+const inhoud = {
+  s1: `<div class="teller" id="tel1"><span id="tn1">0</span> <small>uur per week</small></div><div class="sub" id="sub1" style="top:1200px;font:800 48px Inter;color:#FF9A94">kwijt aan regelwerk.</div>`,
+  s2: `<div style="position:absolute;left:0;right:0;top:520px;display:flex;justify-content:center">${LOGO_OPEN(300, "lg")}</div><div class="merk" id="mk2" style="top:900px">insightance.ai</div>`,
+  s3: `<div style="position:absolute;bottom:150px;left:0;right:0;display:flex;justify-content:center">${LOGO_LICHT(70)}</div>`,
+  s4: `<div class="tel" id="tel4"><div class="scr"><div class="eiland"></div><div class="wa"><i>K</i><div><b>Kapsalon Noor</b><span id="st4">online</span></div></div>
+       <div class="bel in" id="b4a">Hoi! Hebben jullie morgen nog plek? ✂️<small>23:14</small></div><div class="typt" id="ty4"><i></i><i></i><i></i></div>
+       <div class="bel uit" id="b4b">Hoi! Ja, morgen om 10:30 is vrij. Zal ik je inplannen? 😊<small>23:14 ✓✓</small></div></div></div><div class="nacht" id="n4">Ook 's nachts. 🌙</div>`,
+  s5: `<div class="kaart" id="k5" style="top:560px"><div class="label" style="margin-bottom:22px">DEZE WEEK</div><div class="agenda"><div></div>${["MA", "DI", "WO", "DO", "VR"].map((d) => `<div style="text-align:center">${d}</div>`).join("")}
+       ${["09", "10", "11", "13", "14", "15"].map((u, r) => `<div style="padding-top:18px">${u}</div>` + [0, 1, 2, 3, 4].map((c) => `<div class="c" id="c5_${r}_${c}"></div>`).join("")).join("")}</div></div>
+       <div class="kaart" id="h5" style="top:1270px;padding:26px 34px;display:flex;gap:20px;align-items:center;opacity:0"><div style="font-size:50px">🔔</div><div><b style="font:800 30px Inter;display:block">Herinnering verstuurd</b><span style="font:500 24px Inter;color:#7A8AA3">Morgen 10:30, tot dan!</span></div></div>`,
+  s6: `<div class="kaart" id="k6" style="top:600px"><div class="label" style="margin-bottom:10px">VERSTUURD · AUTOMATISCH</div>
+       ${MAILS.map(([kl, l, b, s], i) => `<div class="rij"><i style="background:${kl}">${l}</i><div><b>${b}</b><span>${s}</span></div><span class="ok" id="ok6_${i}">✓ verstuurd</span></div>`).join("")}</div>`,
+  s7: `<div class="kaart doc" id="k7" style="top:560px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><b style="font:900 44px Inter">OFFERTE</b><span class="label">#2026-114</span></div>
+       ${REGELS.map(([a, b], i) => `<div class="r" id="r7_${i}"><span>${a}</span><span>${b}</span></div>`).join("")}<div class="r tot" id="r7_3"><span>Totaal</span><span>€ 6.800</span></div>
+       <div class="knop" id="kn7">Verstuur naar klant →</div></div><div class="klok" id="kl7">⏱ 00:00</div>`,
+  s8: `<div class="groot"><div id="g8a">Geen hype.</div><div class="twee" id="g8b">Gewoon tijd terug.</div></div>`,
+  s9: `<div style="position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center">${LOGO_OPEN(220, "le")}</div><div class="merk" id="mk9" style="top:580px;font-size:80px">insightance.ai</div>
+       <div class="sub" id="sub9" style="top:700px">AI-automatisering voor ondernemers</div>
+       <div class="contact"><div id="ct0"><em>🌐</em>insightance.ai</div><div id="ct1"><em>📸</em>@insightance.ai</div><div id="ct2"><em>💼</em>Oussama Hlalouch</div><div id="ct3"><em>✉️</em>info@insightance.ai</div></div>`,
+};
+$("scenes").innerHTML = Object.entries(SC).map(([id, [, , soort, kop, stijl]]) =>
+  `<div class="sc ${soort}" id="${id}">${kop ? `<div class="kop" data-k="${kop}" style="${stijl}"></div>` : ""}${inhoud[id] || ""}</div>`).join("");
+
+const KOP = {};
+document.querySelectorAll(".kop").forEach((el) => {
+  const id = el.closest(".sc").id, delen = el.dataset.k.split(/(\|[^|]+\|)/).filter(Boolean), woorden = [];
+  delen.forEach((d) => { if (d.startsWith("|")) woorden.push({ w: d.slice(1, -1), b: 1 }); else d.trim().split(/\s+/).filter(Boolean).forEach((w) => woorden.push(w === "~" ? { br: 1 } : { w, b: 0 })); });
+  el.innerHTML = woorden.map((x) => x.br ? "<br>" : `<span class="w">${x.b ? `<b${x.w === "hand?" ? ' class="rood"' : ""}>${x.w}</b>` : x.w}</span>`).join(" ");
+  const a = SC[id][0] + (id === "s2" ? 1.0 : 0.04), stap = id === "s1" ? 0.11 : 0.08;
+  KOP[id] = [...el.querySelectorAll(".w")].map((w, i) => [w, id === "s1" ? -1 : a + i * stap]);  // openingsvraag vanaf het eerste beeld leesbaar
+});
+
+function zet(t) {
+  Object.entries(SC).forEach(([id, [a, e]]) => {
+    const el = $(id), aan = t >= a && t < e; el.style.opacity = aan ? 1 : 0;
+    el.style.transform = `scale(${(1.05 - 0.05 * uit(k(t, a, 0.25))) * (1 + 0.02 * k(t, a, Math.min(e, 26) - a))})`;
+    (KOP[id] || []).forEach(([w, ta]) => pop(w, t, ta, 0.6, 0.22));
+  });
+  const cut = Object.values(SC).map((x) => x[0]).filter((x) => x > 0).find((x) => t >= x && t < x + 0.06);
+  $("flits").style.opacity = cut !== undefined ? 0.15 * (1 - (t - cut) / 0.06) : 0;
+
+  // 1: vraag, dan telt het getal snel op naar 10 uur per week
+  const pt = uit(k(t, 0.75, 1.1)); $("tel1").style.opacity = t >= 0.7 ? 1 : 0;
+  $("tn1").textContent = Math.round(10 * pt); $("tel1").style.transform = `scale(${t >= 1.85 && t < 2.1 ? 1.08 : 1})`;
+  schuif($("sub1"), t, 1.9, 30);
+
+  // 2: logo klapt open (streep groeit, boog tekent, stippen ploppen), naam schuift eronder
+  const logoOpen = (pre, a) => {
+    $(pre + "s").style.transform = `scaleY(${uit(k(t, a, 0.3))})`;
+    $(pre + "b").setAttribute("stroke-dashoffset", 44 * (1 - uit(k(t, a + 0.2, 0.4))));
+    [pre + "d1", pre + "d2"].forEach((d, i) => { $(d).style.transform = `scale(${veer(k(t, a + 0.45 + i * 0.1, 0.3))})`; });
+  };
+  logoOpen("lg", 2.85); schuif($("mk2"), t, 3.45, 30);
+
+  // 4: telefoon schuift omhoog, klant appt om 23:14, "typt...", direct antwoord, "Ook 's nachts"
+  const p4 = uit(k(t, 7.7, 0.4)); $("tel4").style.transform = `translateY(${(1 - p4) * 700}px) rotate(${(1 - p4) * 4}deg)`;
+  schuif($("b4a"), t, 8.15, 30, 0.25);
+  $("ty4").style.opacity = t >= 8.6 && t < 9.2 ? 1 : 0;
+  [...$("ty4").children].forEach((d, i) => { d.style.transform = `translateY(${Math.sin(t * 14 - i) * 5}px)`; });
+  $("st4").textContent = t >= 8.6 && t < 9.2 ? "typt..." : "online";
+  schuif($("b4b"), t, 9.2, 30, 0.25); pop($("n4"), t, 9.7, 0.6, 0.3);
+
+  // 5: agenda vult zich vakje voor vakje, dan de herinnering
+  AFSPR.forEach(([r, c], i) => { const a = 10.9 + i * 0.2, cel = $(`c5_${r}_${c}`);
+    cel.style.background = t >= a ? "#3D6AA8" : "#F1F5FB"; cel.textContent = t >= a ? "✓ Klant" : ""; cel.style.transform = `scale(${t >= a ? 0.85 + 0.15 * veer(k(t, a, 0.25)) : 1})`; });
+  schuif($("h5"), t, 12.5, 40);
+
+  // 6: mails krijgen één voor één "verstuurd"
+  MAILS.forEach((_, i) => pop($(`ok6_${i}`), t, 13.7 + i * 0.35, 0.5, 0.25));
+
+  // 7: offerte vult zich regel voor regel, klok loopt snel tot 03:00, wordt groen, knop "Verstuurd naar klant"
+  [0, 1, 2, 3].forEach((i) => schuif($(`r7_${i}`), t, 16.3 + i * 0.4, 20, 0.25));
+  const sec = Math.round(180 * k(t, 16.2, 1.9)), klaar = t >= 18.1;
+  $("kl7").textContent = `${klaar ? "✓" : "⏱"} ${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+  $("kl7").style.color = klaar ? "#1C9C5A" : "#3D6AA8"; $("kl7").style.transform = `scale(${klaar ? 1 + 0.12 * (1 - k(t, 18.1, 0.4)) : 1})`;
+  const verst = t >= 18.5; $("kn7").textContent = verst ? "✓ Verstuurd naar klant" : "Verstuur naar klant →";
+  $("kn7").style.background = verst ? "#1C9C5A" : "#17345F"; $("kn7").style.transform = `scale(${verst ? 1 + 0.05 * (1 - k(t, 18.5, 0.3)) : 1})`;
+
+  // 8: grote letters op de opbouw van de muziek
+  pop($("g8a"), t, 19.65, 1.6, 0.3); pop($("g8b"), t, 20.4, 1.6, 0.3);
+
+  // 9: eindbeeld, logo klapt weer open, gegevens schuiven één voor één in
+  logoOpen("le", 22.05); schuif($("mk9"), t, 22.6, 30); schuif($("sub9"), t, 22.8, 20);
+  [0, 1, 2, 3].forEach((i) => schuif($(`ct${i}`), t, 23.1 + i * 0.2, 40));
+}
+document.fonts.ready.then(() => zet(0));
+animeer(28000, () => zet(window.__klok / 1000));
+window.__hook = function () {};
+zet(0);
+</script>
+</body></html>
