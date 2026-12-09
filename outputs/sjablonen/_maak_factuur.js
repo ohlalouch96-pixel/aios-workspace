@@ -44,7 +44,7 @@ const kop = new Header({ children: [new Paragraph({
 })] });
 
 const voet = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-  T("Insightance  |  KvK 42220238  |  Btw-id NL005595038B50  |  insightance.ai", { size: 16, color: GRIJS }),
+  T("Insightance  |  KvK 42220238  |  Btw-id NL005595038B50  |  info@insightance.ai", { size: 16, color: GRIJS }),
 ] })] });
 
 // ---- titel
