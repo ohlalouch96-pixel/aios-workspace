@@ -118,7 +118,7 @@ const vormKaart = (kopTekst, tekst, gekozen) => new TableCell({
   margins: { top: 140, bottom: 140, left: 220, right: 200 },
   children: [P([T(kopTekst, { bold: true, color: NAVY })]), P([T(tekst, { size: 19 })], { spacing: { after: 0 } })],
 });
-const ONDERHOUD_TXT = "De automatisering draait op de beveiligde server van Insightance. Insightance houdt haar draaiend en up-to-date, en lost storingen op. U heeft er geen omkijken naar.";
+const ONDERHOUD_TXT = "De automatisering draait op de beveiligde server van Insightance. Insightance houdt haar draaiend, up-to-date en lost storingen op. U heeft er geen omkijken naar.";
 const OVERDRACHT_TXT = "Insightance bouwt de automatisering en zet haar op uw eigen server of computer. Daarna beheert u haar zelf. Hulp na de overdracht is meerwerk.";
 const vorm = [
   H("Vorm"),
