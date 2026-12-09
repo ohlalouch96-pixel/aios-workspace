@@ -44,7 +44,7 @@ const kop = new Header({ children: [new Paragraph({
 })] });
 
 const voet = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-  T("Insightance  |  KvK 42220238  |  Btw-id NL005595038B50  |  info@insightance.ai  |  insightance.ai", { size: 16, color: GRIJS }),
+  T("Insightance  |  KvK 42220238  |  Btw-id NL005595038B50  |  insightance.ai", { size: 16, color: GRIJS }),
 ] })] });
 
 // ---- titel
@@ -75,7 +75,6 @@ const partijen = new Table({
       env.EIGEN_POSTCODE_PLAATS || "[Postcode en plaats]",
       "KvK 42220238",
       "Btw-id NL005595038B50",
-      "info@insightance.ai",
     ], 4513),
   ] })],
 });
@@ -97,8 +96,8 @@ const gegevens = new Table({
 
 // ---- regels
 const regels = DATA.regels && DATA.regels.length ? DATA.regels : [
-  { omschrijving: "[Omschrijving, bijv. Bouw automatisering klantherinneringen, 50% bij akkoord]", periode: "[periode of datum]", bedrag: null },
-  { omschrijving: "[Eventuele tweede regel]", periode: "", bedrag: null },
+  { omschrijving: "[Omschrijving, bijv. Bouw automatisering klantherinneringen, 50% bij akkoord]", bedrag: null },
+  { omschrijving: "[Eventuele tweede regel, bijv. Onderhoud februari 2027]", bedrag: null },
 ];
 const lijnOnder = { style: BorderStyle.SINGLE, size: 4, color: LICHT };
 const cel = (kids, breedte, o = {}) => new TableCell({
@@ -108,22 +107,19 @@ const cel = (kids, breedte, o = {}) => new TableCell({
   shading: o.vul ? { type: "clear", color: "auto", fill: o.vul } : undefined,
   children: kids,
 });
-const B = [5400, 1926, 1700];
+const B = [7026, 2000];
 const kopRij = new TableRow({ tableHeader: true, children: [
   cel([P([T("OMSCHRIJVING", { size: 15, color: "FFFFFF", characterSpacing: 30, bold: true })], { indent: { left: 120 } })], B[0], { vul: NAVY, rand: geen }),
-  cel([P([T("PERIODE", { size: 15, color: "FFFFFF", characterSpacing: 30, bold: true })])], B[1], { vul: NAVY, rand: geen }),
-  cel([P([T("BEDRAG", { size: 15, color: "FFFFFF", characterSpacing: 30, bold: true })], { alignment: AlignmentType.RIGHT, indent: { right: 120 } })], B[2], { vul: NAVY, rand: geen }),
+  cel([P([T("BEDRAG", { size: 15, color: "FFFFFF", characterSpacing: 30, bold: true })], { alignment: AlignmentType.RIGHT, indent: { right: 120 } })], B[1], { vul: NAVY, rand: geen }),
 ] });
 const regelRijen = regels.map((r) => new TableRow({ children: [
   cel([P(r.omschrijving, { indent: { left: 120 } })], B[0]),
-  cel([P(r.periode || "")], B[1]),
-  cel([P(r.bedrag === null || r.bedrag === undefined ? "€ [bedrag]" : euro(r.bedrag), { alignment: AlignmentType.RIGHT, indent: { right: 120 } })], B[2]),
+  cel([P(r.bedrag === null || r.bedrag === undefined ? "€ [bedrag]" : euro(r.bedrag), { alignment: AlignmentType.RIGHT, indent: { right: 120 } })], B[1]),
 ] }));
 const totaal = regels.every((r) => typeof r.bedrag === "number") ? euro(regels.reduce((s, r) => s + r.bedrag, 0)) : "€ [totaal]";
 const totaalRij = new TableRow({ children: [
-  cel([P("")], B[0], { rand: geen }),
-  cel([P([T("Totaal", { bold: true, color: NAVY, size: 22 })])], B[1], { rand: { style: BorderStyle.SINGLE, size: 12, color: NAVY } }),
-  cel([P([T(totaal, { bold: true, color: NAVY, size: 22 })], { alignment: AlignmentType.RIGHT, indent: { right: 120 } })], B[2], { rand: { style: BorderStyle.SINGLE, size: 12, color: NAVY } }),
+  cel([P([T("Totaal", { bold: true, color: NAVY, size: 22 })], { alignment: AlignmentType.RIGHT })], B[0], { rand: { style: BorderStyle.SINGLE, size: 12, color: NAVY } }),
+  cel([P([T(totaal, { bold: true, color: NAVY, size: 22 })], { alignment: AlignmentType.RIGHT, indent: { right: 120 } })], B[1], { rand: { style: BorderStyle.SINGLE, size: 12, color: NAVY } }),
 ] });
 const tabel = new Table({ width: { size: 9026, type: WidthType.DXA }, columnWidths: B, rows: [kopRij, ...regelRijen, totaalRij] });
 
