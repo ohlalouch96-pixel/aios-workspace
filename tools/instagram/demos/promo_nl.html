@@ -114,7 +114,7 @@ const inhoud = {
        <div class="kop2" id="sd2">Stuur dit <b>door.</b></div>`,
   s9: `<div style="position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center">${LOGO_OPEN(220, "le")}</div><div class="merk" id="mk9" style="top:580px;font-size:80px">insightance.ai</div>
        <div class="sub" id="sub9" style="top:700px">AI-automatisering voor ondernemers</div>
-       <div class="contact"><div id="ct0"><em>💼</em>Oussama Hlalouch</div><div id="ct1"><em>🌐</em>insightance.ai</div><div id="ct2" class="volg"><em>📸</em>Volg @insightance.ai</div><div id="ct3"><em>✉️</em>info@insightance.ai</div></div>`,
+       <div class="contact"><div id="ct1"><em>🌐</em>insightance.ai</div><div id="ct2" class="volg"><em>📸</em>Volg @insightance.ai</div><div id="ct3"><em>✉️</em>info@insightance.ai</div></div>`,
 };
 $("scenes").innerHTML = Object.entries(SC).map(([id, [, , soort, kop, stijl]]) =>
   `<div class="sc ${soort}" id="${id}">${kop ? `<div class="kop" data-k="${kop}" style="${stijl}"></div>` : ""}${inhoud[id] || ""}</div>`).join("");
@@ -187,8 +187,8 @@ function zet(t) {
 
   // 9: eindbeeld, logo klapt weer open, gegevens schuiven één voor één in
   logoOpen("le", 24.15); schuif($("mk9"), t, 24.7, 30); schuif($("sub9"), t, 24.9, 20);
-  [0, 1, 2, 3].forEach((i) => schuif($(`ct${i}`), t, 25.2 + i * 0.2, 40));
-  { const v = $("ct2"); if (t >= 26.2) v.style.transform = `scale(${1 + 0.04 * Math.sin((t - 26.2) * 6)})`; }  // volgknop klopt zachtjes
+  [1, 2, 3].forEach((i) => schuif($(`ct${i}`), t, 25.2 + (i - 1) * 0.2, 40));  // 09-12: naam weggelaten
+  { const v = $("ct2"); if (t >= 26.0) v.style.transform = `scale(${1 + 0.04 * Math.sin((t - 26.0) * 6)})`; }  // volgknop klopt zachtjes
 }
 document.fonts.ready.then(() => zet(0));
 // 09-12: afsprakenscène s5 (10.6-13.3) overgeslagen; videotijd vanaf 10.6 springt 2.7 s vooruit in de tijdlijn
