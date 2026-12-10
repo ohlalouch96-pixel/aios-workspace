@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reel: AI makes you 40% better, then wrong</title>
+<style>
+/* Uitlegvideo 4 (10-12, proef goedgekeurd door Oussama). Zelfde recept als gpt/dommer: Eric spreekt alles in, donkerblauw.
+   Hook (84): "AI makes you 40% better. Then it quietly makes you wrong." Bron: Dell'Acqua et al. (Harvard Business School/BCG, 2023),
+   758 consultants: binnen de grens van wat AI kan >40% betere kwaliteit, erbuiten 19 procentpunten minder vaak juist.
+   Tijden uit het GEMETEN stemspoor (.tmp/instagram/beter_fout_stem.wav: stiltes max 0,24 s, tempo 1,08). Alle beweging per frame in zet(t). */
+@font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; color: #fff;
+  background: radial-gradient(ellipse 85% 55% at 50% 50%, #1B3D6E 0%, #0F2443 60%, #08162C 100%); }
+.sc { position: absolute; inset: 0; opacity: 0; transform-origin: 540px 900px; }
+.kop { position: absolute; left: 60px; width: 960px; text-align: center; font: 900 92px/1.15 Inter; letter-spacing: -.04em; }
+.kop .w { display: inline-block; opacity: 0; }
+.g { color: #3DDC84; } .r { color: #FF4D4D; } .o { color: #FF9A4D; } .y { color: #FFB020; }
+.groot { position: absolute; left: 0; right: 0; text-align: center; font: 900 300px/1 Inter; letter-spacing: -.06em; font-variant-numeric: tabular-nums; opacity: 0; }
+.klein { position: absolute; left: 0; right: 0; text-align: center; font: 800 40px Inter; letter-spacing: .12em; color: #9DBBE3; opacity: 0; }
+.mensen { position: absolute; left: 140px; width: 800px; display: grid; grid-template-columns: repeat(20, 1fr); gap: 14px; }
+.mensen i { width: 26px; height: 26px; border-radius: 50%; background: #9DBBE3; opacity: 0; }
+svg.muur { position: absolute; left: 0; top: 0; }
+.mlabel { position: absolute; font: 900 30px Inter; letter-spacing: .14em; opacity: 0; }
+.taak { position: absolute; width: 360px; padding: 26px 28px; border-radius: 26px; background: #fff; color: #0F2443; font: 800 34px/1.2 Inter; box-shadow: 0 30px 60px rgba(0,0,0,.35); opacity: 0; }
+.taak small { display: block; font: 700 24px Inter; margin-top: 8px; color: #15A05A; min-height: 30px; }
+.bubbel { position: absolute; left: 470px; width: 520px; background: #1E2B45; border: 3px solid #3D6AA8; border-radius: 28px; padding: 26px 30px; font: 700 34px/1.35 Inter; color: #fff; opacity: 0; }
+.bubbel b { color: #3DDC84; }
+.stempel { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+.stempel span { display: inline-block; transform: rotate(-8deg); border: 12px solid #FF4D4D; color: #FF4D4D; font: 900 170px Inter; padding: 4px 50px; border-radius: 26px; letter-spacing: .04em; box-shadow: 0 0 60px rgba(255,77,77,.35); }
+.teken { position: absolute; font: 900 220px/1 Inter; opacity: 0; }
+.volg { position: absolute; left: 190px; width: 700px; top: 1180px; background: #fff; color: #0F2443; text-align: center; border-radius: 60px; padding: 34px; font: 900 50px Inter; opacity: 0; }
+.bron { position: absolute; left: 0; right: 0; top: 1420px; text-align: center; font: 600 26px Inter; color: rgba(255,255,255,.5); opacity: 0; }
+.hand { position: absolute; font-size: 120px; opacity: 0; }
+.logo { position: absolute; left: 0; right: 0; top: 1560px; display: flex; justify-content: center; align-items: center; gap: 14px; font: 700 30px Inter; color: rgba(255,255,255,.75); }
+#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div style="display:none"><div id="camera"><div id="desk"></div></div></div>
+<div id="scenes"></div>
+<div class="logo"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#fff"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#9DBBE3" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="#9DBBE3"/><circle cx="36" cy="8" r="2.8" fill="#9DBBE3"/></svg>@insightance.ai</div>
+<div id="flits"></div>
+<script src="_demo.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const k = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const uit = (p) => 1 - Math.pow(1 - p, 3);
+const veer = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos(p * 9.5);
+const pop = (el, t, a, van = 0.55, d = 0.28) => { const p = veer(k(t, a, d)); el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${van + (1 - van) * p})`; };
+const schuif = (el, t, a, dx = 0, dy = 40, d = 0.3) => { const p = uit(k(t, a, d)); el.style.opacity = t >= a ? p : 0; el.style.transform = `translate(${(1 - p) * dx}px, ${(1 - p) * dy}px)`; };
+
+const MUUR = (id) => `<svg class="muur" width="1080" height="1920"><path id="${id}" d="M600 560 L540 680 L640 790 L560 900 L680 1010 L590 1120 L700 1230 L620 1340 L690 1460" stroke="#FFB020" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+  <div class="mlabel g" id="${id}g" style="left:120px;top:480px">AI IS STRONG</div><div class="mlabel o" id="${id}z" style="left:690px;top:480px">AI IS WEAK</div>`;
+const TAKEN = ["Write a summary", "Draft a plan", "Brainstorm ideas"];
+// scènes [start, eind, kop, kop-stijl]; |..|g = groen woord, |..|r = rood, |..|o = oranje, |..|y = geel, ~ = regelbreuk
+const SC = {
+  a: [0, 1.75, "AI makes you", "top:420px"],
+  b: [1.75, 3.7, "Then it quietly ~ makes you |wrong.|r", "top:420px"],
+  c: [3.7, 6.4, "Harvard tested it on", "top:300px;font-size:72px"],
+  d: [6.4, 9.4, "Normal tasks? ~ |Faster.|g", "top:200px;font-size:76px"],
+  f: [9.4, 13.4, "Then one task ~ AI is |bad at.|o", "top:200px;font-size:72px"],
+  h: [13.4, 14.2, "And they ~ |believed it.|r", "top:360px"],
+  i: [14.2, 16.4, "They got it right", "top:330px;font-size:72px"],
+  j: [16.4, 17.05, "The |fix?|y", "top:820px;font-size:130px"],
+  k: [17.05, 19.75, "|Trust|g AI where ~ it's strong.", "top:200px;font-size:76px"],
+  m: [19.75, 99, "Follow now, or you ~ might never see ~ this again.", "top:620px;font-size:80px"],
+};
+const inhoud = {
+  a: `<div class="groot g" id="a40" style="top:640px">+0%</div><div class="klein" id="a40l" style="top:980px">BETTER WORK</div>`,
+  b: `<div class="groot r" id="bx" style="top:820px;font-size:260px">✕</div>`,
+  c: `<div class="groot" id="c758" style="top:470px">0</div><div class="klein" id="c758l" style="top:790px">CONSULTANTS</div><div class="mensen" id="cm" style="top:930px">${"<i></i>".repeat(160)}</div>`,
+  d: `${MUUR("dm")}${TAKEN.map((x, i) => `<div class="taak" id="dt${i}" style="left:110px;top:${640 + i * 260}px">${x}<small id="dk${i}"></small></div>`).join("")}`,
+  f: `${MUUR("fm")}<div class="taak" id="ft" style="left:110px;top:700px;width:380px">Analyse the numbers<small id="fk" style="color:#7A8AA3"></small></div>
+      <div class="bubbel" id="fb" style="top:1010px">🤖 <b>✓ Correct.</b> I'm sure about this one.</div><div class="stempel" id="fs" style="top:1080px"><span>WRONG</span></div>`,
+  h: `<div class="mensen" id="hm" style="top:900px">${"<i style='opacity:1'></i>".repeat(160)}</div>`,
+  i: `<div class="groot r" id="i19" style="top:520px;font-size:280px">0</div><div class="klein" id="i19l" style="top:840px">POINTS LESS OFTEN<br><span style="font-size:30px;opacity:.7">THAN PEOPLE WITHOUT AI</span></div>`,
+  j: ``,
+  k: `${MUUR("km")}<div class="teken g" id="kv" style="left:190px;top:860px">✓</div><div class="teken" id="kl" style="left:740px;top:880px;font-size:190px">🔍</div>`,
+  m: `<div class="volg" id="mv">Follow @insightance.ai</div><div class="hand" id="mh" style="left:700px;top:1260px">👆</div><div class="bron" id="mb">Source: Dell'Acqua et al., Harvard Business School, 2023</div>`,
+};
+// tweede kop: [wisselmoment, kop, stijl]
+const KOP2 = { d: [8.05, "And |40% better|g ~ work.", "top:200px;font-size:76px"], f: [11.8, "It sounded sure. ~ It was |wrong.|r", "top:200px;font-size:72px"], k: [18.6, "|Check|o it where ~ it's not.", "top:200px;font-size:76px"] };
+$("scenes").innerHTML = Object.entries(SC).map(([id, [, , kop, stijl]]) =>
+  `<div class="sc" id="${id}"><div class="kop" data-k="${kop}" style="${stijl}"></div>${KOP2[id] ? `<div class="kop k2" data-k="${KOP2[id][1]}" style="${KOP2[id][2]}"></div>` : ""}${inhoud[id]}</div>`).join("");
+
+// woorden van de kop: komen één voor één binnen (tijden per scène, op Erics woorden)
+const WOORDTIJD = { b: [1.8, 1.95, 2.45, 2.6, 2.75, 3.0], d: [6.45, 6.75, 7.4], d2: [8.05, 8.15, 8.6], f: [9.45, 9.6, 9.75, 10.3, 10.45, 10.75, 10.9], f2: [11.8, 11.95, 12.1, 12.75, 12.85, 12.95], h: [13.45, 13.6, 13.75], k: [17.1, 17.25, 17.4, 17.55, 17.7], k2: [18.6, 18.75, 18.9, 19.05, 19.2] };
+const KOP = {};
+document.querySelectorAll(".kop").forEach((el) => {
+  const sid = el.closest(".sc").id, id = sid + (el.classList.contains("k2") ? "2" : ""), w = [];
+  el.dataset.k.split(/\s+/).forEach((d) => { if (d === "~") w.push({ br: 1 }); else { const m = d.match(/^\|(.+)\|([groy])$/); w.push(m ? { w: m[1], c: m[2] } : { w: d }); } });
+  // samengestelde blokken |twee woorden|g: herstel spaties
+  const sam = []; for (let i = 0; i < w.length; i++) { const x = w[i]; if (x.w && x.w.startsWith("|")) { let s = x.w.slice(1), c; while (!c) { const n = w[++i]; const m = n.w.match(/^(.+)\|([groy])$/); if (m) { s += " " + m[1]; c = m[2]; } else s += " " + n.w; } sam.push({ w: s, c }); } else sam.push(x); }
+  el.innerHTML = sam.map((x) => x.br ? "<br>" : `<span class="w${x.c ? " " + x.c : ""}">${x.w}</span>`).join(" ");
+  const a = SC[sid][0], tijden = WOORDTIJD[id];
+  KOP[id] = [...el.querySelectorAll(".w")].map((s, i) => [s, id === "a" ? -1 : tijden ? tijden[Math.min(i, tijden.length - 1)] : a + 0.04 + i * 0.07]);
+});
+const muur = (pre, t, a) => { $(pre).setAttribute("stroke-dashoffset", 100 * (1 - uit(k(t, a, 0.45)))); schuif($(pre + "g"), t, a + 0.2, 0, 20); schuif($(pre + "z"), t, a + 0.3, 0, 20); };
+
+function zet(t) {
+  Object.entries(SC).forEach(([id, [a, e]]) => {
+    const el = $(id), aan = t >= a && t < e; el.style.opacity = aan ? 1 : 0;
+    el.style.transform = `scale(${(1.05 - 0.05 * uit(k(t, a, 0.25))) * (1 + 0.02 * k(t, a, Math.min(e, 24) - a))})`;
+    [id, id + "2"].forEach((kid) => (KOP[kid] || []).forEach(([w, ta]) => pop(w, t, ta, 0.6, 0.22)));
+    if (KOP2[id]) el.querySelector(".kop").style.visibility = t >= KOP2[id][0] ? "hidden" : "visible";
+  });
+  const cut = Object.values(SC).map((x) => x[0]).filter((x) => x > 0).find((x) => t >= x && t < x + 0.06);
+  $("flits").style.opacity = cut !== undefined ? 0.12 * (1 - (t - cut) / 0.06) : 0;
+
+  // a: +40% telt op op "40%"
+  pop($("a40"), t, -1, 0.7, 0.3); $("a40").textContent = `+${Math.round(40 * uit(k(t, 0.45, 0.8)))}%`;
+  $("a40").style.transform += ` scale(${t >= 1.25 && t < 1.5 ? 1.06 : 1})`; schuif($("a40l"), t, 1.0, 0, 20);
+  // b: rood kruis slaat erop op "wrong"
+  pop($("bx"), t, 3.0, 2.2, 0.25);
+  // c: 758 telt op, stipjes verschijnen rij voor rij
+  pop($("c758"), t, 3.75, 0.7, 0.3); $("c758").textContent = Math.round(758 * uit(k(t, 4.3, 1.1))); schuif($("c758l"), t, 5.0, 0, 20);
+  [...$("cm").children].forEach((d, i) => pop(d, t, 4.4 + Math.floor(i / 20) * 0.12 + (i % 20) * 0.006, 0, 0.2));
+  // d: muur tekent, taken schuiven van links in, vinkjes op "Faster", daarna "+40%" op "40% better work"
+  muur("dm", t, 6.45);
+  TAKEN.forEach((_, i) => { schuif($(`dt${i}`), t, 6.6 + i * 0.15, -500, 0, 0.35);
+    $(`dk${i}`).textContent = t >= 8.3 + i * 0.12 ? "✓ quality +40%" : t >= 7.4 + i * 0.1 ? "✓ done faster" : ""; });
+  // f: taak schuift over de lijn, AI zegt zeker "Correct", stempel WRONG
+  muur("fm", t, 9.4);
+  { const p = uit(k(t, 9.55, 0.5)), q = uit(k(t, 10.4, 0.5)); $("ft").style.opacity = t >= 9.55 ? 1 : 0; $("ft").style.transform = `translateX(${(1 - p) * -500 + q * 510}px)`; }
+  $("fk").textContent = t >= 12.8 ? "✕ wrong answer" : t >= 10.9 ? "just past the line" : ""; $("fk").style.color = t >= 12.8 ? "#E5483F" : "#7A8AA3";
+  schuif($("fb"), t, 11.85, 0, 40, 0.3);
+  pop($("fs"), t, 12.8, 2.4, 0.22);
+  // h: alle stipjes worden rood, als een golf
+  [...$("hm").children].forEach((d, i) => { const r = t >= 13.45 + (i % 20) * 0.02 + Math.floor(i / 20) * 0.03; d.style.background = r ? "#FF4D4D" : "#9DBBE3"; d.style.transform = `scale(${r ? 1 + 0.3 * (1 - k(t, 13.45 + (i % 20) * 0.02 + Math.floor(i / 20) * 0.03, 0.2)) : 1})`; });
+  // i: -19 telt af
+  pop($("i19"), t, 14.25, 0.7, 0.3); const n19 = Math.round(19 * uit(k(t, 14.9, 0.9))); $("i19").textContent = n19 ? `−${n19}` : "0";
+  schuif($("i19l"), t, 15.6, 0, 20);
+  // k/l: groen vinkje links (trust), vergrootglas rechts (check) op "Check"
+  muur("km", t, 17.05); pop($("kv"), t, 17.35, 0.3, 0.3);
+  pop($("kl"), t, 18.65, 0.3, 0.3); if (t >= 18.65) $("kl").style.transform += ` rotate(${Math.sin((t - 18.65) * 7) * 10}deg)`;
+  // m: volgknop, duim tikt, knop wordt "Following"
+  pop($("mv"), t, 20.1, 0.6, 0.3); schuif($("mh"), t, 20.8, 120, 160, 0.35);
+  const tik = t >= 21.3; $("mv").textContent = tik ? "✓ Following" : "Follow @insightance.ai"; $("mv").style.background = tik ? "#3DDC84" : "#fff";
+  if (tik) $("mv").style.transform = `scale(${1 - 0.06 * (1 - k(t, 21.3, 0.25))})`;
+  schuif($("mb"), t, 20.3, 0, 20);
+}
+document.fonts.ready.then(() => zet(0));
+animeer(25000, () => zet(window.__klok / 1000));
+window.__hook = function () {};
+zet(0);
+</script>
+</body></html>
