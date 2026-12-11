@@ -2,21 +2,189 @@
  "demo": "beter_fout",
  "kleurenset": "navy",
  "hook": "AI makes you 40% better. Then it quietly makes you wrong.",
- "stappen": [{"doe": "wacht", "s": 21.9}],
+ "stappen": [
+  {
+   "doe": "wacht",
+   "s": 22.3
+  }
+ ],
  "stem": ".tmp/instagram/beter_fout_stem.wav",
- "muziek_mix": [{"bron": "hype-624631.mp3", "van": 12.0, "op": 0.0, "tot": 22.9, "doel": -36, "fi": 0.3, "fo": 0.8}],
+ "muziek_mix": [
+  {
+   "bron": "hype-624631.mp3",
+   "van": 12.0,
+   "op": 0.0,
+   "tot": 23.3,
+   "doel": -36,
+   "fi": 0.3,
+   "fo": 0.8
+  }
+ ],
  "geluid": [
-  {"s": "swoosh", "t": 1.75, "klein": true}, {"s": "swoosh", "t": 3.7, "klein": true}, {"s": "swoosh", "t": 6.4, "klein": true}, {"s": "swoosh", "t": 9.4, "klein": true},
-  {"s": "swoosh", "t": 13.4, "klein": true}, {"s": "swoosh", "t": 14.2, "klein": true}, {"s": "swoosh", "t": 16.4}, {"s": "swoosh", "t": 17.05, "klein": true}, {"s": "swoosh", "t": 19.75, "klein": true},
-  {"s": "klok", "van": 0.45, "tot": 1.25, "elke": 0.08, "vol": 0.3}, {"s": "ding", "t": 1.25, "hz": 1319, "vol": 0.4},
-  {"s": "stempel", "t": 3.0, "vol": 0.8},
-  {"s": "klok", "van": 4.3, "tot": 5.4, "elke": 0.07, "vol": 0.25},
-  {"s": "check", "t": 7.4, "vol": 0.4}, {"s": "check", "t": 7.5, "vol": 0.4}, {"s": "check", "t": 7.6, "vol": 0.4},
-  {"s": "ding", "t": 8.3, "hz": 1047, "vol": 0.4}, {"s": "ding", "t": 8.42, "hz": 1319, "vol": 0.4}, {"s": "ding", "t": 8.54, "hz": 1568, "vol": 0.4},
-  {"s": "swoosh", "t": 10.4, "klein": true}, {"s": "chime", "t": 11.85, "vol": 0.3}, {"s": "stempel", "t": 12.8, "vol": 1.0},
-  {"s": "plop", "t": 13.5, "vol": 0.3}, {"s": "plop", "t": 13.7, "vol": 0.3}, {"s": "plop", "t": 13.9, "vol": 0.3},
-  {"s": "klok", "van": 14.9, "tot": 15.8, "elke": 0.07, "vol": 0.25}, {"s": "klap", "t": 15.8, "vol": 0.6},
-  {"s": "check", "t": 17.35, "vol": 0.5}, {"s": "klik", "t": 18.65, "vol": 0.9},
-  {"s": "klik", "t": 21.3, "vol": 0.9}, {"s": "ding", "t": 21.4, "hz": 1568, "vol": 0.45}
+  {
+   "s": "swoosh",
+   "t": 2.05,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 4.0,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 6.7,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 9.7,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 13.7,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 14.5,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 16.7
+  },
+  {
+   "s": "swoosh",
+   "t": 17.35,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 20.05,
+   "klein": true
+  },
+  {
+   "s": "klok",
+   "van": 0.45,
+   "tot": 1.25,
+   "elke": 0.08,
+   "vol": 0.3
+  },
+  {
+   "s": "ding",
+   "t": 1.25,
+   "hz": 1319,
+   "vol": 0.4
+  },
+  {
+   "s": "stempel",
+   "t": 3.3,
+   "vol": 0.8
+  },
+  {
+   "s": "klok",
+   "van": 4.6,
+   "tot": 5.7,
+   "elke": 0.07,
+   "vol": 0.25
+  },
+  {
+   "s": "check",
+   "t": 7.7,
+   "vol": 0.4
+  },
+  {
+   "s": "check",
+   "t": 7.8,
+   "vol": 0.4
+  },
+  {
+   "s": "check",
+   "t": 7.9,
+   "vol": 0.4
+  },
+  {
+   "s": "ding",
+   "t": 8.6,
+   "hz": 1047,
+   "vol": 0.4
+  },
+  {
+   "s": "ding",
+   "t": 8.72,
+   "hz": 1319,
+   "vol": 0.4
+  },
+  {
+   "s": "ding",
+   "t": 8.84,
+   "hz": 1568,
+   "vol": 0.4
+  },
+  {
+   "s": "swoosh",
+   "t": 10.7,
+   "klein": true
+  },
+  {
+   "s": "chime",
+   "t": 12.15,
+   "vol": 0.3
+  },
+  {
+   "s": "stempel",
+   "t": 13.1,
+   "vol": 1.0
+  },
+  {
+   "s": "plop",
+   "t": 13.8,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 14.0,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 14.2,
+   "vol": 0.3
+  },
+  {
+   "s": "klok",
+   "van": 15.2,
+   "tot": 16.1,
+   "elke": 0.07,
+   "vol": 0.25
+  },
+  {
+   "s": "klap",
+   "t": 16.1,
+   "vol": 0.6
+  },
+  {
+   "s": "check",
+   "t": 17.65,
+   "vol": 0.5
+  },
+  {
+   "s": "klik",
+   "t": 18.95,
+   "vol": 0.9
+  },
+  {
+   "s": "klik",
+   "t": 21.6,
+   "vol": 0.9
+  },
+  {
+   "s": "ding",
+   "t": 21.7,
+   "hz": 1568,
+   "vol": 0.45
+  }
  ]
 }

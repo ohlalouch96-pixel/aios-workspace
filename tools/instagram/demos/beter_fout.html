@@ -5,7 +5,7 @@
 /* Uitlegvideo 4 (10-12, proef goedgekeurd door Oussama). Zelfde recept als gpt/dommer: Eric spreekt alles in, donkerblauw.
    Hook (84): "AI makes you 40% better. Then it quietly makes you wrong." Bron: Dell'Acqua et al. (Harvard Business School/BCG, 2023),
    758 consultants: binnen de grens van wat AI kan >40% betere kwaliteit, erbuiten 19 procentpunten minder vaak juist.
-   Tijden uit het GEMETEN stemspoor (.tmp/instagram/beter_fout_stem.wav: stiltes max 0,24 s, tempo 1,08). Alle beweging per frame in zet(t). */
+   Slotzin sinds 11-12: "Follow for AI without the hype." (los ingesproken, achter de opname geplakt). Tijden uit het GEMETEN stemspoor (.tmp/instagram/beter_fout_stem.wav: stiltes max 0,24 s, tempo 1,08). Alle beweging per frame in zet(t). */
 @font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; color: #fff;
@@ -62,7 +62,7 @@ const SC = {
   i: [14.2, 16.4, "They got it right", "top:330px;font-size:72px"],
   j: [16.4, 17.05, "The |fix?|y", "top:820px;font-size:130px"],
   k: [17.05, 19.75, "|Trust|g AI where ~ it's strong.", "top:200px;font-size:76px"],
-  m: [19.75, 99, "Follow now, or you ~ might never see ~ this again.", "top:620px;font-size:80px"],
+  m: [19.75, 99, "Follow for AI ~ without the |hype.|y", "top:700px;font-size:96px"],
 };
 const inhoud = {
   a: `<div class="groot g" id="a40" style="top:640px">+0%</div><div class="klein" id="a40l" style="top:980px">BETTER WORK</div>`,
@@ -139,7 +139,9 @@ function zet(t) {
   schuif($("mb"), t, 20.3, 0, 20);
 }
 document.fonts.ready.then(() => zet(0));
-animeer(25000, () => zet(window.__klok / 1000));
+// 11-12: 0,3 s extra rust na "40% better." (stem verschoven vanaf 1,65 s); beeld staat die 0,3 s stil op 1,7
+const T = (v) => v < 1.7 ? v : v < 2.0 ? 1.7 : v - 0.3;
+animeer(25000, () => zet(T(window.__klok / 1000)));
 window.__hook = function () {};
 zet(0);
 </script>
