@@ -24,6 +24,20 @@ Gebruik:
     python tools/source_hypotheekadviseurs.py verify .tmp/hyp_candidates.json
     python tools/source_hypotheekadviseurs.py verify .tmp/hyp_candidates.json --append --max 50
 
+Les ronde 1 (11-12-2026): het SEH-aantal telt alleen ERKENDE adviseurs, niet de
+backoffice, assistenten of andere vestigingen. Daardoor kwamen 9 te grote
+kantoren op de lijst. Sinds ronde 2 daarom ook (functie streng):
+    - register: kantoor met adviseurs in 2+ plaatsen = meerdere vestigingen;
+    - max 3 erkende adviseurs (was 4);
+    - website + team/over-ons/services/contact-pagina's: "vestigingen", 2+
+      verschillende plaatsnamen achter een postcode, front-/backoffice,
+      binnendienst, relatiebeheerder, vacatures/werken bij, >4 personen met
+      functie of >5 medewerkers volgens de site = laten vallen;
+    - geen website = laten vallen (grootte niet te controleren).
+Regel Oussama: klein maar niet te klein (2-4 mensen ideaal, eenmanszaak mag).
+Let op: e-maildomein van een ander kantoor in de sheet = zelfde kantoor (bv.
+Rianne Post met @langefa.nl hoort bij Lange Financieel Advies).
+
 Hergebruikt check_one en de helpers van tools/source_accountants.py.
 Sheet-veiligheid: elke range heeft de prefix "hypotheek-tracker!" (assert).
 """
@@ -57,6 +71,13 @@ REGIO = {
     "ZAANDAM", "KOOG AAN DE ZAAN", "ZAANDIJK", "WORMERVEER", "KROMMENIE",
     "ASSENDELFT", "OOSTZAAN", "WESTZAAN", "PURMEREND",
     "HAARLEM", "HEEMSTEDE", "ALMERE",
+    # Uitbreiding 11-12-2026 (ronde 2): rest van de regio rond Amsterdam.
+    "HOOFDDORP", "NIEUW-VENNEP", "ZWANENBURG", "AALSMEER", "UITHOORN", "ABCOUDE",
+    "HILVERSUM", "BUSSUM", "NAARDEN", "HUIZEN", "BLARICUM", "LAREN", "MUIDEN",
+    "BEVERWIJK", "HEEMSKERK", "VELSEN-NOORD", "IJMUIDEN", "DRIEHUIS", "SANTPOORT-NOORD",
+    "ZANDVOORT", "BLOEMENDAAL", "OVERVEEN", "CASTRICUM", "UITGEEST", "WORMER",
+    "EDAM", "VOLENDAM", "MONNICKENDAM", "ALKMAAR", "HEILOO", "HEERHUGOWAARD", "HOORN",
+    "LELYSTAD", "ALMERE BUITEN", "ALMERE HAVEN", "ALMERE STAD", "ALMERE POORT",
 }
 
 # Banken, verzekeraars, franchiseketens en grote groepen: niet bellen.
@@ -70,7 +91,20 @@ KETENS = re.compile(
     r"ikbenfrits|frits financial|kok advies|vivantus|financieel centrum|makelaar|interim|eigen huis|finenzo|rodenhuis",
     re.I,
 )
-MAX_ADVISEURS = 4  # meer erkende adviseurs landelijk = te groot of keten
+MAX_ADVISEURS = 3  # meer erkende adviseurs landelijk = te groot of keten (11-12: was 4)
+
+# Les ronde 1 (11-12-2026): het SEH-aantal telt alleen erkende adviseurs, niet de
+# backoffice of andere vestigingen. Daardoor glipten 9 te grote kantoren door.
+# Nu ook op de website: teampagina tellen, vestigingen en front-/backoffice.
+STRENG_PATHS = ["/team", "/ons-team", "/het-team", "/onze-mensen", "/over-ons", "/wie-zijn-wij",
+                "/medewerkers", "/vestigingen", "/contact", "/over", "/services", "/onze-diensten",
+                "/ons-kantoor"]
+VESTIGING_RE = re.compile(r"\bvestigingen\b|onze kantoren|\btwee kantoren|\bdrie kantoren|\bkantoren in ", re.I)
+OFFICE_RE = re.compile(
+    r"back[\s\-]?office|front[\s\-]?office|binnendienst|dossierbehandelaar|hypotheekondersteun|"
+    r"relatiebeheerder|commercieel medewerker|assistent[\s\-]adviseur|werken bij|\bvacatures?\b", re.I)
+POSTCODE_RE = re.compile(r"\b[1-9]\d{3}\s?[A-Z]{2}\s+([A-Z][A-Za-z\-]+(?:\s(?:aan|a/d|op)\s(?:de\s)?[A-Z][a-z]+)?)")
+MAX_PERSONEN = 4  # meer namen met functie op de site = te groot
 
 # Functiewoorden van hypotheekadviseurs toevoegen aan de eigenaar-herkenning.
 sa.FUNCTIE_WOORDEN += r"|erkend hypotheekadviseur|hypotheekadviseur|financieel adviseur|financieel planner"
@@ -125,6 +159,14 @@ def cmd_seh(args):
     if not alle:
         sys.exit("SEH-register gaf geen adviseurs terug (pagina veranderd of geblokkeerd).")
     landelijk = collections.Counter(_norm(r["kantoor"]) for r in alle)
+    plaatsen = collections.defaultdict(set)
+    for r in alle:
+        if r["plaats"]:
+            plaatsen[_norm(r["kantoor"])].add(r["plaats"].upper())
+    cache = {}
+    if Path(args.output).exists():
+        for x in json.load(open(args.output, encoding="utf-8")):
+            cache[_norm(x["name"])] = x.get("url", "")
     per_kantoor = collections.defaultdict(list)
     for r in alle:
         if r["plaats"].upper() in REGIO and r["kantoor"]:
@@ -137,6 +179,9 @@ def cmd_seh(args):
         if landelijk[k] > MAX_ADVISEURS:
             weg["te groot"] += 1
             continue
+        if len(plaatsen[k]) > 1:
+            weg["meerdere vestigingen (register)"] += 1
+            continue
         cands.append((k, advs))
     print(f"SEH: {len(alle)} adviseurs landelijk | regio: {len(per_kantoor)} kantoren | "
           f"over: {len(cands)} | eruit: {dict(weg)}")
@@ -144,8 +189,8 @@ def cmd_seh(args):
     out = []
     for i, (k, advs) in enumerate(sorted(cands)):
         a = advs[0]
-        website = a.get("website")
-        if not website:
+        website = a.get("website") or cache.get(k)
+        if not website and k not in cache:
             p = _curl(SEH_PROFIEL.format(uid=a["uid"]), timeout=60)
             m = re.search(r'uid:' + a["uid"] + r',.*?website:("[^"]*"|null)', p, re.S)
             website = m.group(1)[1:-1] if m and m.group(1) != "null" else None
@@ -163,13 +208,46 @@ def cmd_seh(args):
     print(f"Kandidaten: {len(out)} -> {args.output}")
 
 
+def streng(url):
+    """Reden om te laten vallen (str) of None. Kijkt naar teampagina, vestigingen, front-/backoffice."""
+    pages = []
+    for path in [""] + STRENG_PATHS:
+        r = sa.fetch(url.rstrip("/") + path, sa.HEADERS_BASIC, timeout=12)
+        if r["ok"] and r["status_code"] < 400 and len(r["body"]) > 500:
+            pages.append(r["body"])
+    if not pages:
+        return None
+    tekst = sa._tekst("\n".join(pages))
+    if VESTIGING_RE.search(tekst):
+        return "meerdere vestigingen (site)"
+    m = OFFICE_RE.search(tekst)
+    if m:
+        return f"front-/backoffice of personeel ({m.group(0).lower()})"
+    plaatsen = {p.lower() for p in POSTCODE_RE.findall(tekst)}
+    if len(plaatsen) > 1:
+        return f"meerdere vestigingen (adressen: {', '.join(sorted(plaatsen))})"
+    personen = {n.lower() for p in pages for n, _ in sa.extract_personen(p)}
+    if len(personen) > MAX_PERSONEN:
+        return f"te groot ({len(personen)} personen op site)"
+    aantal = sa.extract_aantal("\n".join(pages))
+    if aantal and aantal > 5:
+        return f"te groot ({aantal} medewerkers volgens site)"
+    return None
+
+
 def check(c):
     """Website checken; valt terug op SEH-gegevens als de site niets geeft."""
     if c.get("url"):
         r = sa.check_one(c)
+        if r["status"] == "qualified" or r.get("reason", "").startswith("geen telefoon"):
+            reden = streng(c["url"])
+            if reden:
+                r.update(status="dropped", reason=reden)
+                return r
     else:
         r = {"name": c["name"], "url": "", "city": c.get("city", ""), "bron": c.get("bron", ""),
-             "status": "dropped", "reason": "geen website"}
+             "status": "dropped", "reason": "geen website (grootte niet te controleren)"}
+        return r
     if r.get("email"):
         r["email"] = re.sub(r"^AA(?=info@)", "", r["email"])
     if r.get("eigenaar"):
