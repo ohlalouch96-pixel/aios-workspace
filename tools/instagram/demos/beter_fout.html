@@ -140,7 +140,12 @@ function zet(t) {
 }
 document.fonts.ready.then(() => zet(0));
 // 11-12: 0,3 s extra rust na "40% better." (stem verschoven vanaf 1,65 s); beeld staat die 0,3 s stil op 1,7
-const T = (v) => v < 1.7 ? v : v < 2.0 ? 1.7 : v - 0.3;
+// 11-12 take 2 (hele script opnieuw, slotzin in dezelfde opname): echte tijd -> nieuwe stemtijd (0,3 s rust na blok 1 eruit)
+// -> oude tijdlijn waarop alle animaties staan (stuksgewijs lineair tussen dezelfde zinsgrenzen).
+const OUD = [0, 1.65, 1.8, 3.6, 3.75, 6.3, 6.45, 7.2, 7.4, 7.85, 8.1, 9.25, 9.45, 11.55, 11.8, 12.55, 12.75, 13.25, 13.45, 14.05, 14.25, 16.25, 16.45, 16.9, 17.1, 18.45, 18.65, 19.6, 19.8, 21.7], NIEUW = [0, 1.75, 1.9, 3.45, 3.6, 6.05, 6.25, 7.05, 7.2, 7.65, 7.85, 9.55, 9.75, 11.35, 11.5, 12.25, 12.5, 13.05, 13.3, 13.9, 14.1, 16.2, 16.45, 16.95, 17.15, 18.55, 18.7, 19.55, 19.75, 21.4];
+const naarOud = (n) => { if (n >= NIEUW[NIEUW.length - 1]) return n + OUD[OUD.length - 1] - NIEUW[NIEUW.length - 1];
+  for (let i = 1; i < NIEUW.length; i++) if (n <= NIEUW[i]) return OUD[i - 1] + (OUD[i] - OUD[i - 1]) * (n - NIEUW[i - 1]) / (NIEUW[i] - NIEUW[i - 1]); };
+const T = (v) => naarOud(v < 1.75 ? v : v < 2.05 ? 1.75 : v - 0.3);
 animeer(25000, () => zet(T(window.__klok / 1000)));
 window.__hook = function () {};
 zet(0);
