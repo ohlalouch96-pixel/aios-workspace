@@ -252,6 +252,8 @@ def weekplanning(conn, vandaag=None, bewaar=True):
     bezet = {}
     for r in vast:
         t = std_tijd(r)
+        if t not in (TIJD_BEELD, TIJD_REEL):  # eigen tijd (bv. 13:00, 12-12): neemt de dichtstbijzijnde plek van die dag in
+            t = TIJD_BEELD if t < "15:00" else TIJD_REEL
         if (date.fromisoformat(r[4]), t) in bezet:
             t = TIJD_BEELD if t == TIJD_REEL else TIJD_REEL
         bezet[(date.fromisoformat(r[4]), t)] = r
@@ -305,11 +307,12 @@ def weekplanning(conn, vandaag=None, bewaar=True):
                 regels.append(f"   {tijd} · <i>nog leeg: de agent stuurt deze week nog een concept</i>")
                 continue
             pid, soort, st, onderwerp = r[:4]
+            eigen = vaste.get(pid) if r in vast and vaste.get(pid) not in (None, TIJD_BEELD, TIJD_REEL) else None
             wacht = " ⏳ <i>nog goedkeuren</i>" if st == "concept" else ""
-            regels.append(f"   <b>{tijd}</b> · #{pid} {html.escape(SOORT_LABEL.get(soort, soort))}{wacht}\n      {html.escape((onderwerp or '')[:70])}")
+            regels.append(f"   <b>{eigen or tijd}</b> · #{pid} {html.escape(SOORT_LABEL.get(soort, soort))}{wacht}\n      {html.escape((onderwerp or '')[:70])}")
             if bewaar:  # onthouden voor het automatisch afvinken om 20:00 en zodat 'planning' daarna hetzelfde laat zien
                 conn.execute("UPDATE instagram_posts SET gepland_op = ? WHERE id = ?", (dag.isoformat(), pid))
-                if tijd != std_tijd(r):
+                if tijd != std_tijd(r) and not eigen:
                     nieuwe_tijden[pid] = tijd
     if bewaar and nieuwe_tijden != vaste:
         TIJDEN_BESTAND.write_text(json.dumps({str(k): v for k, v in nieuwe_tijden.items()}), encoding="utf-8")
