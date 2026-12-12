@@ -11,7 +11,16 @@
 
 ## Nieuw: Nederlandse opzet (vanaf 8-12-2026)
 
-**Januari nog te doen (besluit Oussama 30-11):** posts met een nieuwjaars-hoek (automatiseren/opnieuw beginnen). Niet nu al bedenken, pas dichter bij de tijd oppakken. Het archief hieronder heeft al passend materiaal om vanuit te werken: Myth Check week 15-18 (plannen op orde/tool-risico/marketing-budget/rommelige administratie) en The Other Shift week 17-18 ("fix this in January"-briefje, 400 ongelezen berichten na de feestdagen), plus Automation Simplified episode 30-31 (resoluties vs. systemen, wat is het waard om te automatiseren). Zelfde regel als bij Post 2 in december: géén letterlijke vertaling, eigen pakkende hoek met een citaat/detail waar mogelijk.
+**Status 2026-12-12: heel januari staat ingepland.** Oussama heeft zelf alle content (incl. een reeks nieuwe, bredere onderwerpen naast de belinzichten: herkenbare momenten voor makelaars/hypotheekadviseurs, AI-weetjes zonder hype, persoonlijke verhalen, bouwervaringen) rechtstreeks in LinkedIn's planner gezet voor december én januari. Het oude plan hieronder (vanuit het Engelse archief vertalen) is daarmee niet meer nodig.
+
+**Eenmalige bonuspost, maandag 4 januari 2027, 12:00 (los van het vaste di/wo-ritme):** feestdagenrecap, zelfde tekst ook op Instagram (ander platform, andere chat).
+```
+Naast mijn diensten op de spoedeisende hulp bouw ik aan mijn eigen bedrijf.
+
+Tussen nachtdiensten door leerde ik coderen, bouwde ik een eigen website, en veranderde ik van doelgroep zodra bleek dat de vorige niet de juiste was. Van webshops tot vakbedrijven, tot makelaars en hypotheekadviseurs: ze kwamen allemaal wel eens langs. Niet omdat ik geen keuzes kon maken, maar omdat ik steeds beter ging luisteren naar wie echt met het probleem zat. Ik belde tientallen ondernemers die nog nooit van me gehoord hadden, stuurde honderden berichten, en gooide mijn aanpak meerdere keren om toen bleek dat het anders moest. Niet alles werkte. Het meeste zelfs niet in één keer. Maar de dingen die wel werkten, gaven precies genoeg reden om door te gaan, en ondertussen kon ik mijn uren in het ziekenhuis ook al wat terugschroeven.
+
+2026 was mijn jaar van proberen. Benieuwd wat 2027 brengt.
+```
 
 **Post 1 — dinsdag 10:30, onderzoeksinzicht.** Eén inzicht uit de belgesprekken met accountants-/administratiekantoren (en binnenkort hypotheekadviseurs), zie `outputs/accountants-inzichten.md`. Nooit kantoornamen noemen. Zelfde vaste regels als altijd: sterke zelfstandige eerste zin, geen gedachtestreepjes, niet AI-achtig (writing-style skill), feiten moeten kloppen, alleen een witregel tussen de hoofdonderdelen (opening/lopende alinea/afsluiter).
 
@@ -311,7 +320,7 @@ Welcome back, I guess.
 #TheOtherShift #Entrepreneurship #AIAutomation
 ```
 
-**Rest van januari (concept, toegevoegd 29-11 — Oussama beoordeelt/plant dit pas in het eerste weekend van januari 2027, niet nu):**
+**Rest van januari (concept, toegevoegd 29-11 — ingehaald door de Dutch pivot, niet meer gebruikt, zie onder):**
 
 Week 19, voor woensdag 13 jan 2027:
 ```
@@ -577,7 +586,7 @@ New year, new plans, but is there one small thing that could just stop being a p
 #Business #AIAutomation #MythCheck
 ```
 
-**Rest van januari (concept, toegevoegd 29-11 — Oussama beoordeelt/plant dit pas in het eerste weekend van januari 2027, niet nu):**
+**Rest van januari (concept, toegevoegd 29-11 — ingehaald door de Dutch pivot, niet meer gebruikt, zie onder):**
 
 Week 16, klaar om in te plannen voor ma 11 jan 2027:
 ```
@@ -1143,7 +1152,7 @@ Episode 31 of "Automation Simplified" ⚡
 
 ---
 
-Episode 32 t/m 37 zijn de rest van januari 2027, concept toegevoegd 29-11. Oussama beoordeelt/plant dit pas in het eerste weekend van januari 2027, niet nu. Beelden nog niet gebouwd.
+Episode 32 t/m 37 zijn de rest van januari 2027, concept toegevoegd 29-11. Niet meer gebruikt: de Dutch pivot (30-11) heeft deze ingehaald, heel januari is inmiddels met Nederlandse content gevuld (zie het nieuwe-opzet-gedeelte bovenaan).
 
 **Episode 32 — Why automation sounds scarier than it actually is — klaar om te posten, dinsdag 12 jan 2027**
 
@@ -1247,7 +1256,7 @@ _Bijwerken naarmate posts geplaatst worden — aflevering afvinken, nieuwe onder
 
 **Alles door Oussama bevestigd als ingepland in LinkedIn's eigen planner (29-11-2026):** Myth Check t/m week 15 (4 jan), The Other Shift t/m week 18 (6 jan), Automation Simplified t/m episode 31 (7 jan). December + eerste week januari is rond.
 
-**Rest van januari (week 16-18, 19-21, episode 32-37) staat al als concept klaar, maar NIET beoordeeld of ingepland.** Afspraak 29-11: Oussama plant altijd aan het eind van een maand de volgende maand (vaste "laatste zaterdag"-taak), maar omdat hij met Oud en Nieuw zelf geen tijd had, is nu alvast de eerste week van januari vooruit gemaakt. De resterende 3 weken van januari beoordelen en plannen we pas in het **eerste weekend van januari 2027**, niet eerder. Niet opnieuw voorstellen om dit te beoordelen voordat dat moment is aangebroken.
+**Status 2026-12-12: heel december en heel januari staan ingepland (Nederlands, nieuwe opzet).** De concept-Engelse "rest van januari" (week 16-18, 19-21, episode 32-37) hierboven is daarmee overbodig geworden, niet meer gebruiken. Volgende contentronde: weekend van 30-31 januari 2027, voor februari (staat als taak in de dagcockpit, id 86). De oude taak "LinkedIn-content rest van januari inplannen" (09-01) is verwijderd.
 
 **Eenmalige losse post, za 24 okt 9:30, buiten alle pijlers om:** actualiteiten-post over AI-ontslagen bij grote bedrijven versus banengroei bij kleine bedrijven, op Oussama's verzoek ("iets wat schuurt, actueel, los van elke serie"). Feitencheck uitgevoerd op 2026-10-23: Barclays 5.000 banen (22-10, "AI-driven efficiency push" in de pers, al nuanceerde de CEO zelf dat AI maar een deel van de reden is), FICO 15% (okt, SEC-filing noemt AI-product-ontwikkeling), U.S. Chamber "Empowering Small Business"-rapport (2-10-2026): "47% say AI is creating jobs today" / "6% say it is enabling headcount reductions" (rapport specificeert zelf niet de exacte steekproefbasis). Ingepland door Oussama.
 ```
