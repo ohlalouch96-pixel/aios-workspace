@@ -20,7 +20,10 @@ Naast mijn diensten op de spoedeisende hulp bouw ik aan mijn eigen bedrijf.
 Tussen nachtdiensten door leerde ik coderen, bouwde ik een eigen website, en veranderde ik van doelgroep zodra bleek dat de vorige niet de juiste was. Van webshops tot vakbedrijven, tot makelaars en hypotheekadviseurs: ze kwamen allemaal wel eens langs. Niet omdat ik geen keuzes kon maken, maar omdat ik steeds beter ging luisteren naar wie echt met het probleem zat. Ik belde tientallen ondernemers die nog nooit van me gehoord hadden, stuurde honderden berichten, en gooide mijn aanpak meerdere keren om toen bleek dat het anders moest. Niet alles werkte. Het meeste zelfs niet in één keer. Maar de dingen die wel werkten, gaven precies genoeg reden om door te gaan, en ondertussen kon ik mijn uren in het ziekenhuis ook al wat terugschroeven.
 
 2026 was mijn jaar van proberen. Benieuwd wat 2027 brengt.
+
+Insightance.ai
 ```
+(Geen klikbare link, platte tekst — een link in de post zelf onderdrukt het bereik op LinkedIn.)
 
 **Post 1 — dinsdag 10:30, onderzoeksinzicht.** Eén inzicht uit de belgesprekken met accountants-/administratiekantoren (en binnenkort hypotheekadviseurs), zie `outputs/accountants-inzichten.md`. Nooit kantoornamen noemen. Zelfde vaste regels als altijd: sterke zelfstandige eerste zin, geen gedachtestreepjes, niet AI-achtig (writing-style skill), feiten moeten kloppen, alleen een witregel tussen de hoofdonderdelen (opening/lopende alinea/afsluiter).
 
