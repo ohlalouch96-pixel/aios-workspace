@@ -19,7 +19,7 @@
 
 ## Workshop "AI veilig in de zorg"
 
-**Status:** Gepland op 2026-11-23 (maandag): brainstorm over de presentatievorm (staat in de dagcockpit). Tweede spoor naast de accountants-toets
+**Status:** GEPAUZEERD sinds 2026-12-12 (te druk). Oussama pakt het zelf weer op als er ruimte is. Tweede spoor naast de accountants-toets
 **Idee van Oussama:** Workshops geven over AI in de zorg: wat veilig is, wat wel en niet kan, handige tools en tips. Hij presenteert graag, staat graag voor een groep en wilde vóór AI al workshops geven over zijn eigen vak.
 **Onderscheid:** "Van een collega, praktisch, met echte voorbeelden." Hij werkt zelf nog in de zorg (SEH, OLVG), heeft warme ingangen en kan alles op zijn eigen afdeling testen.
 **Waarom nu:** 90% van de ziekenhuizen gebruikt generatieve AI, maar slechts 29% biedt een veilige eigen omgeving (AI Monitor Ziekenhuizen 2026). De AI-wet verplicht organisaties sinds februari 2025 tot AI-geletterdheid. Aanleiding: een tuchtzaak over een arts die patiëntgegevens in ChatGPT zette.
