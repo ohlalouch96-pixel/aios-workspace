@@ -1,0 +1,235 @@
+{
+ "demo": "jaar_2026",
+ "kleurenset": "zwart",
+ "hook": "Stop waiting for the perfect plan. I changed mine 4 times in 2026.",
+ "stappen": [
+  {
+   "doe": "wacht",
+   "s": 29.6
+  }
+ ],
+ "stem": ".tmp/instagram/jaar_2026_stem.wav",
+ "muziek_mix": [
+  {
+   "bron": "inspiring-electronica-614881.mp3",
+   "van": 0.0,
+   "op": 0.0,
+   "tot": 30.0,
+   "doel": -34,
+   "fi": 0.5,
+   "fo": 1.2
+  }
+ ],
+ "geluid": [
+  {
+   "s": "swoosh",
+   "t": 0.5,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 0.62,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 0.74,
+   "klein": true
+  },
+  {
+   "s": "swoosh",
+   "t": 0.86,
+   "klein": true
+  },
+  {
+   "s": "klap",
+   "t": 2.1,
+   "vol": 0.35
+  },
+  {
+   "s": "klap",
+   "t": 2.4,
+   "vol": 0.35
+  },
+  {
+   "s": "klap",
+   "t": 2.7,
+   "vol": 0.35
+  },
+  {
+   "s": "klap",
+   "t": 3.0,
+   "vol": 0.35
+  },
+  {
+   "s": "ding",
+   "t": 2.95,
+   "hz": 1319,
+   "vol": 0.4
+  },
+  {
+   "s": "swoosh",
+   "t": 4.4
+  },
+  {
+   "s": "klok",
+   "van": 4.6,
+   "tot": 5.9,
+   "elke": 0.5,
+   "vol": 0.25
+  },
+  {
+   "s": "klik",
+   "t": 6.1,
+   "vol": 0.35
+  },
+  {
+   "s": "klik",
+   "t": 6.35,
+   "vol": 0.35
+  },
+  {
+   "s": "klik",
+   "t": 6.6,
+   "vol": 0.35
+  },
+  {
+   "s": "klik",
+   "t": 6.85,
+   "vol": 0.35
+  },
+  {
+   "s": "swoosh",
+   "t": 7.15,
+   "klein": true
+  },
+  {
+   "s": "plop",
+   "t": 7.44,
+   "vol": 0.25
+  },
+  {
+   "s": "plop",
+   "t": 7.62,
+   "vol": 0.25
+  },
+  {
+   "s": "plop",
+   "t": 7.8,
+   "vol": 0.25
+  },
+  {
+   "s": "swoosh",
+   "t": 8.15
+  },
+  {
+   "s": "klap",
+   "t": 8.92,
+   "vol": 0.3
+  },
+  {
+   "s": "klap",
+   "t": 9.43,
+   "vol": 0.3
+  },
+  {
+   "s": "klap",
+   "t": 10.05,
+   "vol": 0.3
+  },
+  {
+   "s": "klap",
+   "t": 10.64,
+   "vol": 0.3
+  },
+  {
+   "s": "chime",
+   "t": 11.0,
+   "vol": 0.3
+  },
+  {
+   "s": "swoosh",
+   "t": 11.85,
+   "klein": true
+  },
+  {
+   "s": "ding",
+   "t": 13.5,
+   "hz": 1047,
+   "vol": 0.3
+  },
+  {
+   "s": "swoosh",
+   "t": 15.55
+  },
+  {
+   "s": "klok",
+   "van": 15.62,
+   "tot": 16.2,
+   "elke": 0.06,
+   "vol": 0.2
+  },
+  {
+   "s": "chime",
+   "t": 16.5,
+   "vol": 0.3
+  },
+  {
+   "s": "swoosh",
+   "t": 17.85,
+   "klein": true
+  },
+  {
+   "s": "stempel",
+   "t": 17.95,
+   "vol": 0.5
+  },
+  {
+   "s": "check",
+   "t": 19.21,
+   "vol": 0.5
+  },
+  {
+   "s": "swoosh",
+   "t": 20.85,
+   "klein": true
+  },
+  {
+   "s": "ding",
+   "t": 22.55,
+   "hz": 1319,
+   "vol": 0.35
+  },
+  {
+   "s": "swoosh",
+   "t": 23.3
+  },
+  {
+   "s": "stempel",
+   "t": 26.05,
+   "vol": 0.7
+  },
+  {
+   "s": "ding",
+   "t": 26.1,
+   "hz": 1568,
+   "vol": 0.4
+  },
+  {
+   "s": "swoosh",
+   "t": 27.3,
+   "klein": true
+  },
+  {
+   "s": "klik",
+   "t": 28.6,
+   "vol": 0.9
+  },
+  {
+   "s": "ding",
+   "t": 28.68,
+   "hz": 1568,
+   "vol": 0.45
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reel: my 2026 (jaaroverzicht)</title>
+<style>
+/* Jaaroverzicht 2026 (12-12), zakelijke versie van Oussama's recaptekst. Zelfde recept als beter_fout (#49): Eric spreekt alles
+   in één opname in (stiltes max 0,24 s, tempo 1,08), alle beweging per frame in zet(t) op zijn woorden. Zwart met lime.
+   Hook (80): "Stop waiting for the perfect plan. I changed mine 4 times in 2026." Geen exacte aantallen, geen namen (wens Oussama). */
+@font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; color: #fff;
+  background: radial-gradient(ellipse 85% 55% at 50% 48%, #1E1E1C 0%, #0E0E0D 60%, #060606 100%); }
+.sc { position: absolute; inset: 0; opacity: 0; transform-origin: 540px 900px; }
+.kop { position: absolute; left: 60px; width: 960px; text-align: center; font: 900 84px/1.15 Inter; letter-spacing: -.04em; }
+.kop .w { display: inline-block; opacity: 0; }
+.g { color: #D4F53C; } .r { color: #FF4D4D; } .o { color: #FF9A4D; } .y { color: #D4F53C; }
+.groot { position: absolute; left: 0; right: 0; text-align: center; font: 900 300px/1 Inter; letter-spacing: -.06em; font-variant-numeric: tabular-nums; opacity: 0; }
+.klein { position: absolute; left: 0; right: 0; text-align: center; font: 800 36px Inter; letter-spacing: .14em; color: #8A8A85; opacity: 0; }
+.plan { position: absolute; left: 290px; width: 500px; padding: 26px 0; border-radius: 24px; background: #1A1A1A; border: 3px solid #2A2A2A; text-align: center; font: 900 54px Inter; letter-spacing: .06em; opacity: 0; }
+.plan i { position: absolute; left: 40px; right: 40px; top: 50%; height: 9px; margin-top: -4px; background: #FF4D4D; border-radius: 5px; transform-origin: left center; transform: scaleX(0); }
+.doel { position: absolute; left: 140px; width: 800px; padding: 22px 0; text-align: center; font: 900 66px Inter; letter-spacing: -.02em; opacity: 0; }
+.doel i { position: absolute; left: 60px; right: 60px; top: 50%; height: 8px; margin-top: -4px; background: #FF4D4D; border-radius: 4px; transform-origin: left center; transform: scaleX(0); }
+.klok { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font: 900 230px/1 Inter; font-variant-numeric: tabular-nums; letter-spacing: -.04em; opacity: 0; }
+.maan { position: absolute; left: 760px; top: 560px; font-size: 110px; opacity: 0; }
+.code { position: absolute; left: 110px; width: 860px; top: 1000px; padding: 34px 40px; border-radius: 26px; background: #141414; border: 3px solid #2A2A2A; font: 600 34px/1.6 ui-monospace, Consolas, monospace; color: #CFCFC8; opacity: 0; white-space: pre; }
+.code b { color: #D4F53C; font-weight: 600; } .code s { text-decoration: none; color: #8A8A85; }
+.cursor { display: inline-block; width: 18px; height: 36px; background: #D4F53C; vertical-align: -6px; }
+.browser { position: absolute; left: 150px; width: 780px; top: 640px; height: 760px; border-radius: 28px; background: #F4F3EE; overflow: hidden; opacity: 0; box-shadow: 0 40px 80px rgba(0,0,0,.5); }
+.browser .bar { height: 70px; background: #DCDBD4; display: flex; align-items: center; gap: 12px; padding-left: 26px; }
+.browser .bar span { width: 18px; height: 18px; border-radius: 50%; background: #B5B4AC; }
+.browser .url { margin-left: 24px; background: #fff; border-radius: 20px; padding: 8px 30px; font: 700 26px Inter; color: #0A0A0A; }
+.blok { position: absolute; border-radius: 14px; opacity: 0; }
+.belletje { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font-size: 200px; opacity: 0; }
+.ring { position: absolute; left: 540px; top: 1010px; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 6px solid #D4F53C; opacity: 0; }
+.stippen { position: absolute; left: 110px; width: 860px; display: grid; grid-template-columns: repeat(20, 1fr); gap: 12px; }
+.stippen i { width: 30px; height: 22px; border-radius: 8px 8px 8px 2px; background: #5A5A55; opacity: 0; }
+.kruisen { position: absolute; left: 90px; width: 900px; top: 820px; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
+.kruisen span { font: 900 110px/1 Inter; color: #FF4D4D; opacity: .0; width: 150px; text-align: center; }
+.balk { position: absolute; left: 140px; width: 800px; }
+.balk .lab { font: 800 34px Inter; letter-spacing: .12em; color: #8A8A85; margin-bottom: 18px; display: flex; justify-content: space-between; }
+.balk .bak { height: 90px; border-radius: 45px; background: #1A1A1A; overflow: hidden; }
+.balk .vul { height: 100%; border-radius: 45px; }
+.volg { position: absolute; left: 190px; width: 700px; top: 1180px; background: #fff; color: #0A0A0A; text-align: center; border-radius: 60px; padding: 34px; font: 900 50px Inter; opacity: 0; }
+.hand { position: absolute; font-size: 120px; opacity: 0; }
+.logo { position: absolute; left: 0; right: 0; top: 1560px; display: flex; justify-content: center; align-items: center; gap: 14px; font: 700 30px Inter; color: rgba(255,255,255,.75); }
+#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div style="display:none"><div id="camera"><div id="desk"></div></div></div>
+<div id="scenes"></div>
+<div class="logo"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#fff"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#D4F53C" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="#D4F53C"/><circle cx="36" cy="8" r="2.8" fill="#D4F53C"/></svg>@insightance.ai</div>
+<div id="flits"></div>
+<script src="_demo.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const k = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const uit = (p) => 1 - Math.pow(1 - p, 3);
+const veer = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos(p * 9.5);
+const pop = (el, t, a, van = 0.55, d = 0.28) => { const p = veer(k(t, a, d)); el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${van + (1 - van) * p})`; };
+const schuif = (el, t, a, dx = 0, dy = 40, d = 0.3) => { const p = uit(k(t, a, d)); el.style.opacity = t >= a ? p : 0; el.style.transform = `translate(${(1 - p) * dx}px, ${(1 - p) * dy}px)`; };
+const streep = (el, t, a) => { el.style.transform = `scaleX(${uit(k(t, a, 0.18))})`; };
+
+// scènes [start, eind, kop, kop-stijl]; |..|g = lime woord, |..|r = rood, ~ = regelbreuk
+const SC = {
+  a: [0, 4.4, "Stop waiting for the ~ |perfect plan.|g", "top:300px"],
+  b: [4.4, 7.15, "Between |night shifts|g ~ in the ER,", "top:300px"],
+  c: [7.15, 8.15, "Built my own ~ |website.|g", "top:300px"],
+  d: [8.15, 11.85, "Who needs me?", "top:300px;font-size:64px;color:#8A8A85"],
+  e: [11.85, 15.55, "Not because I ~ couldn't |choose.|r", "top:300px"],
+  f: [15.55, 17.85, "|Thousands|g of ~ messages.", "top:300px"],
+  g: [17.85, 20.85, "Most of it ~ didn't |work.|r", "top:300px"],
+  h: [20.85, 23.3, "I cut my hospital ~ hours in |half.|g", "top:300px"],
+  i: [23.3, 27.3, "My year ~ of |trying.|g", "top:300px"],
+  m: [27.3, 99, "Follow ~ |along.|g", "top:700px;font-size:110px"],
+};
+const PLANNEN = ["PLAN A", "PLAN B", "PLAN C", "PLAN D", "PLAN E"];
+const DOELEN = ["Webshops", "Trades", "Accountants", "Real estate", "Mortgage advisors"];
+const CODE = [["<b>def</b> help_business(owner):", 6.1], ["    task = owner.<b>busiest_task</b>()", 6.35], ["    <b>return</b> automate(task)", 6.6], ["<s># built after a night shift</s>", 6.85]];
+const inhoud = {
+  a: `${PLANNEN.map((p, i) => `<div class="plan${i === 4 ? " g" : ""}" id="ap${i}" style="top:${620 + i * 150}px">${p}${i < 4 ? "<i></i>" : ""}</div>`).join("")}`,
+  b: `<div class="klok" id="bk">03:00</div><div class="maan" id="bm">🌙</div><div class="code" id="bc">${CODE.map((_, i) => `<div id="bl${i}"></div>`).join("")}</div>`,
+  c: `<div class="browser" id="cb"><div class="bar"><span></span><span></span><span></span><div class="url">insightance.ai</div></div>
+      <div class="blok" id="c1" style="left:60px;top:130px;width:420px;height:56px;background:#0A0A0A"></div>
+      <div class="blok" id="c2" style="left:60px;top:210px;width:560px;height:56px;background:#0A0A0A"></div>
+      <div class="blok" id="c3" style="left:60px;top:310px;width:260px;height:70px;background:#D4F53C;border-radius:35px"></div>
+      <div class="blok" id="c4" style="left:60px;top:440px;width:200px;height:220px;background:#E4E3DC"></div>
+      <div class="blok" id="c5" style="left:290px;top:440px;width:200px;height:220px;background:#E4E3DC"></div>
+      <div class="blok" id="c6" style="left:520px;top:440px;width:200px;height:220px;background:#E4E3DC"></div></div>`,
+  d: `${DOELEN.map((x, i) => `<div class="doel${i === 4 ? " g" : ""}" id="dd${i}" style="top:${470 + i * 150}px">${x}${i < 4 ? "<i></i>" : ""}</div>`).join("")}`,
+  e: `<div class="belletje" id="eb">📞</div>${[0, 1, 2].map((i) => `<div class="ring" id="er${i}"></div>`).join("")}`,
+  f: `<div class="stippen" id="fs" style="top:640px">${"<i></i>".repeat(240)}</div>`,
+  g: `<div class="kruisen" id="gk">${"<span>✕</span>".repeat(8)}</div><div class="groot g" id="gv" style="top:1020px;font-size:260px">✓</div>`,
+  h: `<div class="balk" style="top:700px"><div class="lab"><span>HOSPITAL</span><span id="hp1">100%</span></div><div class="bak"><div class="vul" id="hv1" style="background:#8A8A85"></div></div></div>
+      <div class="balk" style="top:960px"><div class="lab"><span>MY BUSINESS</span><span id="hp2"></span></div><div class="bak"><div class="vul" id="hv2" style="background:#D4F53C"></div></div></div>`,
+  i: `<div class="groot" id="ij" style="top:720px;font-size:280px">2026</div>`,
+  m: `<div class="volg" id="mv">Follow @insightance.ai</div><div class="hand" id="mh" style="left:700px;top:1260px">👆</div>`,
+};
+// tweede kop: [wisselmoment, kop, stijl]
+const KOP2 = { a: [1.85, "I changed mine ~ |4 times|g in 2026.", "top:300px"], b: [5.95, "I taught myself ~ to |code.|g", "top:300px"],
+  e: [13.25, "I kept listening to who ~ actually had the |problem.|g", "top:300px;font-size:74px"], f: [16.45, "|Dozens|g of ~ replies.", "top:300px"],
+  g: [18.82, "What did, was enough ~ to keep |going.|g", "top:300px;font-size:76px"], i: [25.1, "Let's see what ~ |2027|g brings.", "top:300px"] };
+$("scenes").innerHTML = Object.entries(SC).map(([id, [, , kop, stijl]]) =>
+  `<div class="sc" id="${id}"><div class="kop" data-k="${kop}" style="${stijl}"></div>${KOP2[id] ? `<div class="kop k2" data-k="${KOP2[id][1]}" style="${KOP2[id][2]}"></div>` : ""}${inhoud[id]}</div>`).join("");
+
+// woorden van de kop: één voor één op Erics woorden
+const WOORDTIJD = { a: [0.32, 0.6, 0.85, 0.96, 1.05], a2: [1.92, 2.09, 2.37, 2.68, 3.38, 3.5],
+  b: [4.55, 4.73, 5.2, 5.27, 5.49], b2: [5.99, 6.08, 6.27, 6.53, 6.67], c: [7.28, 7.36, 7.47, 7.62], d: [8.2, 8.25, 8.3],
+  e: [11.96, 12.02, 12.24, 12.33, 12.67], e2: [13.3, 13.39, 13.52, 13.9, 14.04, 14.27, 14.64, 14.81, 14.95],
+  f: [15.64, 15.75, 15.88], f2: [16.48, 16.85, 16.99], g: [17.94, 18.11, 18.17, 18.24, 18.46], g2: [18.87, 19.21, 19.51, 19.74, 20.07, 20.22, 20.37],
+  h: [21.18, 21.33, 21.51, 21.64, 22.02, 22.38, 22.66], i: [24.16, 24.4, 24.59, 24.73], i2: [25.14, 25.57, 25.75, 25.92, 26.64], m: [27.43, 27.6] };
+const KOP = {};
+document.querySelectorAll(".kop").forEach((el) => {
+  const sid = el.closest(".sc").id, id = sid + (el.classList.contains("k2") ? "2" : ""), w = [];
+  el.dataset.k.split(/\s+/).forEach((d) => { if (d === "~") w.push({ br: 1 }); else { const m = d.match(/^\|(.+)\|([groy])$/); w.push(m ? { w: m[1], c: m[2] } : { w: d }); } });
+  const sam = []; for (let i = 0; i < w.length; i++) { const x = w[i]; if (x.w && x.w.startsWith("|")) { let s = x.w.slice(1), c; while (!c) { const n = w[++i]; const m = n.w.match(/^(.+)\|([groy])$/); if (m) { s += " " + m[1]; c = m[2]; } else s += " " + n.w; } sam.push({ w: s, c }); } else sam.push(x); }
+  el.innerHTML = sam.map((x) => x.br ? "<br>" : `<span class="w${x.c ? " " + x.c : ""}">${x.w}</span>`).join(" ");
+  const a = SC[sid][0], tijden = WOORDTIJD[id];
+  KOP[id] = [...el.querySelectorAll(".w")].map((s, i) => [s, tijden ? tijden[Math.min(i, tijden.length - 1)] : a + 0.04 + i * 0.07]);
+});
+
+function zet(t) {
+  Object.entries(SC).forEach(([id, [a, e]]) => {
+    const el = $(id), aan = t >= a && t < e; el.style.opacity = aan ? 1 : 0;
+    el.style.transform = `scale(${(1.05 - 0.05 * uit(k(t, a, 0.25))) * (1 + 0.02 * k(t, a, Math.min(e, 31) - a))})`;
+    [id, id + "2"].forEach((kid) => (KOP[kid] || []).forEach(([w, ta]) => pop(w, t, ta, 0.6, 0.22)));
+    if (KOP2[id]) el.querySelector(".kop").style.visibility = t >= KOP2[id][0] ? "hidden" : "visible";
+  });
+  const cut = Object.values(SC).map((x) => x[0]).filter((x) => x > 0).find((x) => t >= x && t < x + 0.06);
+  $("flits").style.opacity = cut !== undefined ? 0.12 * (1 - (t - cut) / 0.06) : 0;
+
+  // a: plannen schuiven in en worden een voor een doorgestreept op "changed mine four times", plan E blijft (lime)
+  PLANNEN.forEach((_, i) => { schuif($(`ap${i}`), t, i < 4 ? 0.5 + i * 0.12 : 2.95, i % 2 ? 300 : -300, 0, 0.3);
+    if (i < 4) { streep($(`ap${i}`).querySelector("i"), t, 2.1 + i * 0.3); $(`ap${i}`).style.opacity = t >= 2.1 + i * 0.3 + 0.2 ? 0.45 : $(`ap${i}`).style.opacity; } });
+  if (t >= 2.95) $("ap4").style.borderColor = "#D4F53C";
+  // b: nachtklok tikt door, maan; code typt zich op "code"
+  pop($("bk"), t, 4.5, 0.7, 0.3); { const m = Math.floor(Math.min(1, k(t, 4.6, 2.4)) * 47); $("bk").textContent = `03:${String(m).padStart(2, "0")}`; }
+  schuif($("bm"), t, 4.75, 0, -40); schuif($("bc"), t, 5.95, 0, 60);
+  CODE.forEach(([r, a], i) => { const plat = r.replace(/<[^>]+>/g, ""), n = Math.floor(plat.length * k(t, a, 0.22));
+    let teller = 0, uitv = ""; for (const stuk of r.split(/(<[^>]+>)/)) { if (stuk.startsWith("<")) { uitv += stuk; continue; } const neem = Math.max(0, Math.min(stuk.length, n - teller)); uitv += stuk.slice(0, neem); teller += stuk.length; }
+    const laatste = CODE.filter((c) => t >= c[1]).length - 1;
+    $(`bl${i}`).innerHTML = t >= a ? uitv + (i === laatste && Math.floor(t * 4) % 2 ? '<span class="cursor"></span>' : "") : ""; });
+  // c: browser verschijnt, blokken bouwen de pagina op
+  pop($("cb"), t, 7.2, 0.8, 0.3); [1, 2, 3, 4, 5, 6].forEach((n) => schuif($(`c${n}`), t, 7.35 + n * 0.09, 0, 30, 0.22));
+  // d: doelgroepen stapelen, de vorige wordt doorgestreept zodra de volgende komt
+  const DT = [8.26, 8.97, 9.48, 10.1, 10.69];
+  DOELEN.forEach((_, i) => { schuif($(`dd${i}`), t, DT[i] - 0.05, i % 2 ? 260 : -260, 0, 0.26);
+    if (i < 4) { streep($(`dd${i}`).querySelector("i"), t, DT[i + 1] - 0.05); if (t >= DT[i + 1] + 0.15) $(`dd${i}`).style.opacity = 0.35; } });
+  if (t >= 10.69) $("dd4").style.transform += ` scale(${1 + 0.08 * Math.sin(Math.min(1, k(t, 11.0, 0.4)) * Math.PI)})`;
+  // e: telefoon, ringen pulseren op "listening"
+  pop($("eb"), t, 12.0, 0.6, 0.3); if (t >= 12.67 && t < 13.2) $("eb").style.transform += ` rotate(${Math.sin((t - 12.67) * 40) * 6}deg)`;
+  [0, 1, 2].forEach((i) => { const p = ((t - 13.5 - i * 0.4) % 1.2 + 1.2) % 1.2 / 1.2; const aan = t >= 13.5 + i * 0.4;
+    $(`er${i}`).style.opacity = aan ? 0.8 * (1 - p) : 0; $(`er${i}`).style.transform = `scale(${0.6 + p * 1.2})`; });
+  // f: berichten stromen binnen (stippen), op "Dozens" worden er een paar lime, de rest dooft
+  const ANTW = new Set([3, 17, 26, 41, 55, 62, 78, 89, 97, 104, 118, 126, 139, 147, 158, 166, 173, 185, 192, 207, 214, 226, 233, 238]);
+  [...$("fs").children].forEach((d, i) => { const a = 15.62 + Math.floor(i / 20) * 0.06 + (i % 20) * 0.004; pop(d, t, a, 0, 0.18);
+    const ant = ANTW.has(i) && t >= 16.5 + (i % 7) * 0.03; d.style.background = ant ? "#D4F53C" : "#5A5A55"; if (t >= 16.5 && !ANTW.has(i)) d.style.opacity = 1 - 0.7 * k(t, 16.5, 0.3);
+    if (ant) d.style.transform = `scale(${1 + 0.5 * (1 - k(t, 16.5 + (i % 7) * 0.03, 0.25))})`; });
+  // g: rij kruisjes, dan één groot vinkje op "did"
+  [...$("gk").children].forEach((s, i) => pop(s, t, 17.95 + i * 0.07, 0.3, 0.2)); if (t >= 19.2) [...$("gk").children].forEach((s) => (s.style.opacity = 1 - 0.65 * k(t, 19.2, 0.3)));
+  pop($("gv"), t, 19.21, 0.2, 0.35);
+  // h: ziekenhuisbalk zakt naar 50%, bedrijfsbalk groeit op "half"
+  { const p = uit(k(t, 22.5, 0.6)); $("hv1").style.width = `${100 - 50 * p}%`; $("hp1").textContent = `${Math.round(100 - 50 * p)}%`;
+    $("hv2").style.width = `${12 + 38 * uit(k(t, 22.6, 0.7))}%`; $("hp2").textContent = t >= 22.6 ? "GROWING" : ""; }
+  // i: 2026 staat, klapt om naar 2027 (lime) op "twenty twenty-seven"
+  pop($("ij"), t, 23.4, 0.7, 0.3); { const om = t >= 26.05; $("ij").textContent = om ? "2027" : "2026"; $("ij").style.color = om ? "#D4F53C" : "#fff";
+    if (om) $("ij").style.transform = `scale(${1}) rotateX(${(1 - uit(k(t, 26.05, 0.3))) * 90}deg)`; }
+  // m: volgknop, duim tikt, knop wordt "Following"
+  pop($("mv"), t, 27.7, 0.6, 0.3); schuif($("mh"), t, 28.1, 120, 160, 0.35);
+  const tik = t >= 28.6; $("mv").textContent = tik ? "✓ Following" : "Follow @insightance.ai"; $("mv").style.background = tik ? "#D4F53C" : "#fff";
+  if (tik) $("mv").style.transform = `scale(${1 - 0.06 * (1 - k(t, 28.6, 0.25))})`;
+}
+document.fonts.ready.then(() => zet(0));
+animeer(31000, () => zet(window.__klok / 1000));
+window.__hook = function () {};
+zet(0);
+</script>
+</body></html>
