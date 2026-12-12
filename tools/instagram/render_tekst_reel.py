@@ -118,10 +118,16 @@ h1 span{{display:inline-block;animation:in {IN}s cubic-bezier(.2,.8,.2,1) both}}
 
 def stem_beats(spec):
     """De beats zoals Eric ze uitspreekt: alleen de grote tekst (zonder *sterretjes*, geen labels),
-    en daarna de vaste afsluiter als eigen zin (niet in beeld, de laatste beat blijft staan)."""
-    beats = [{"zegt": " ".join(b["tekst"].replace("*", "").split())} for b in spec["beats"]]
-    beats.append({"zegt": rsv.AFSLUITER, "uitspraak": "[warm] " + rsv.AFSLUITER})
+    en daarna de vaste afsluiter als eigen zin. Sinds 12-12 staat die ook in beeld als laatste beat
+    (Oussama: "je hoort hem wel, maar je ziet hem niet"); "afsluiter_in_beeld": false = oude gedrag.
+    Sneller tempo per video: "tempo" (Eric, standaard 1.2), "rust" (pauze na elke zin, standaard 1.0 s) en "min_scene" (standaard 3.0 s)."""
+    ms = {"min_scene": spec["min_scene"]} if "min_scene" in spec else {}
+    beats = [{"zegt": " ".join(b["tekst"].replace("*", "").split()), **ms} for b in spec["beats"]]
+    beats.append({"zegt": rsv.AFSLUITER, "uitspraak": "[warm] " + rsv.AFSLUITER, **ms})
     return rsv.regie(beats)
+
+
+AFSLUITER_BEELD = "You wanna know more? *Send me a DM.*"
 
 
 def render(spec, uit, stem=False, zonder_stem=False):
@@ -131,11 +137,14 @@ def render(spec, uit, stem=False, zonder_stem=False):
     frames.mkdir()
     scenes, audio, lijn = None, [], None
     if stem or zonder_stem:
-        stemspec = {**rsv.ERIC, **{k: spec[k] for k in ("seed", "rust") if k in spec}, "beats": stem_beats(spec)}
+        stemspec = {**rsv.ERIC, **{k: spec[k] for k in ("seed", "rust", "tempo") if k in spec}, "beats": stem_beats(spec)}
         scenes, audio, totaal, info = rsv.stemspoor(stemspec, uit, zonder_stem)
-        scenes = rsv.afsluiter_erbij(scenes)
+        if spec.get("afsluiter_in_beeld", True):
+            spec = {**spec, "beats": spec["beats"] + [{"label": "", "tekst": AFSLUITER_BEELD}]}
+        else:
+            scenes = rsv.afsluiter_erbij(scenes)
         lijn = {"scenes": [{**sc, "type": f"beat{n + 1}"} for n, sc in enumerate(scenes)], "stem": info}
-        rsv.controle(lijn, uit, spec.get("rust"))
+        rsv.controle(lijn, uit, spec.get("rust"), spec.get("min_scene"))
         doc, totaal = pagina(spec, scenes, totaal)
     else:
         doc, totaal = pagina(spec)

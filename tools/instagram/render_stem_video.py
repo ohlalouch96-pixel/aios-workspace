@@ -268,7 +268,7 @@ def stemcontrole(stukken):
 
 def min_scene(beat):
     """Een scène staat minstens MIN_SCENE in beeld, of langer als de beat dat vraagt ("min_duur", bv. een demo)."""
-    return max(MIN_SCENE, beat.get("min_duur", 0))
+    return max(beat.get("min_scene", MIN_SCENE), beat.get("min_duur", 0))
 
 
 def gehoord(wav, beats):
@@ -412,15 +412,15 @@ def tijdlijn(spec, uit, zonder_stem=False):
     return lijn, audio, totaal
 
 
-def controleer(lijn, min_rust=None):
+def controleer(lijn, min_rust=None, min_scene=None):
     """Regels uit de workflow: rust na elke zin en minimale scèneduur. Stopt bij een fout."""
     fouten = []
     print(f"{'scène':<10} {'in beeld':>9} {'rust na laatste woord':>22}")
     for n, sc in enumerate(lijn["scenes"]):
         rust = sc["dur"] - sc["woorden"][-1]["e"]
         print(f"{sc['type']:<10} {sc['dur']:>8.2f}s {rust:>21.2f}s")
-        if sc["dur"] < MIN_SCENE:
-            fouten.append(f"{sc['type']}: {sc['dur']:.2f}s in beeld, minimaal {MIN_SCENE}s")
+        if sc["dur"] < (min_scene or MIN_SCENE) - 0.02:
+            fouten.append(f"{sc['type']}: {sc['dur']:.2f}s in beeld, minimaal {min_scene or MIN_SCENE}s")
         if n < len(lijn["scenes"]) - 1 and rust < (min_rust or MIN_RUST) - 0.02:
             fouten.append(f"{sc['type']}: rust {rust:.2f}s, minimaal {min_rust or MIN_RUST}s")
     if fouten:
@@ -458,9 +458,9 @@ def render(spec, uit, zonder_stem=False):
     return video
 
 
-def controle(lijn, uit, min_rust=None):
+def controle(lijn, uit, min_rust=None, min_scene=None):
     """Regels controleren (stopt bij een fout), stemmeldingen tonen en alles bewaren in controle.json."""
-    controleer(lijn, min_rust)
+    controleer(lijn, min_rust, min_scene)
     for m in (lijn.get("stem") or {}).get("meldingen", []):
         print("Let op, stem:", m)
     (uit / "controle.json").write_text(json.dumps({"stem": lijn.get("stem"), "scenes": [
