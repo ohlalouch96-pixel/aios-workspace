@@ -13,7 +13,7 @@
 
 **Status 2026-12-12: heel januari staat ingepland.** Oussama heeft zelf alle content (incl. een reeks nieuwe, bredere onderwerpen naast de belinzichten: herkenbare momenten voor makelaars/hypotheekadviseurs, AI-weetjes zonder hype, persoonlijke verhalen, bouwervaringen) rechtstreeks in LinkedIn's planner gezet voor december én januari. Het oude plan hieronder (vanuit het Engelse archief vertalen) is daarmee niet meer nodig.
 
-**Eenmalige bonuspost, maandag 4 januari 2027, 12:00 (los van het vaste di/wo-ritme):** feestdagenrecap, zelfde tekst ook op Instagram (ander platform, andere chat).
+**Eenmalige bonuspost, maandag 4 januari 2027, 10:30 (los van het vaste di/wo-ritme):** feestdagenrecap, zelfde tekst ook op Instagram (ander platform, andere chat).
 ```
 Naast mijn diensten op de spoedeisende hulp bouw ik aan mijn eigen bedrijf.
 
