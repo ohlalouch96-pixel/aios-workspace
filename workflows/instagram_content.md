@@ -44,7 +44,7 @@ I build AI solutions for the problems that slow your business down. Curious what
 
 Boven de afsluiter staat een scheidingslijn `------------` (12 streepjes, eigen regel), zodat men ziet wat bij de post hoort en wat standaard is (22-11). Wordt automatisch toegevoegd door `wachtrij.volledige_caption`.
 
-Video's met stem: het eindscherm toont "Want to know more?" (netjes geschreven), Eric zegt "You wanna know more? Send me a DM." (spreektaal mag in de stem, niet in beeld; 22-11).
+Video's met stem: het eindscherm toont "Want to know more?" (netjes geschreven), Eric zegt "You wanna know more? Send me a DM." (spreektaal mag in de stem, niet in beeld; 22-11). Uitzondering tekstreels (`render_tekst_reel.py`, 12-12): daar staat de afsluiter als laatste beat letterlijk in beeld terwijl Eric hem zegt (Oussama: "je hoort hem wel, maar je ziet hem niet"). Tekstreels voelden met de standaardregels (1 s rust, 3 s per zin) te traag; goedgekeurd tempo in de spec: `"tempo": 1.3, "rust": 0.3, "min_scene": 1.5` (±16 s voor 6 zinnen).
 
 ## Hookstap (sinds 22-11, alle soorten posts)
 
