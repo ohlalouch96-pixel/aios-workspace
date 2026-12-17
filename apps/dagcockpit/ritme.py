@@ -33,9 +33,9 @@ CHATS = {
 TAKEN = [
     # linkedin_verversen/connecties/followups gepauzeerd 23-11: outreach (connectieverzoeken +
     # berichten opvolgen) staat op een lager pitje, weinig reacties, focus nu op de accountants-
-    # /administratiekantoren-coldcaller. LinkedIn-posten (linkedin_check + LINKEDIN_WEKELIJKS)
+    # /administratiekantoren-coldcaller. LinkedIn-posten (LINKEDIN_WEKELIJKS)
     # loopt gewoon door. Terugzetten zodra outreach weer wordt opgepakt.
-    {"id": "linkedin_check", "titel": "Posts evalueren", "chat": "LinkedIn", "ritme": "Donderdag", "dagen": {3}, "kort": "LinkedIn-check", "agenda": "LinkedIn-posts evalueren"},
+    # linkedin_check ("Posts evalueren", do) verwijderd 17-12 op verzoek van Oussama; LinkedIn-posten loopt door.
     # webshop_followups verwijderd 30-11: webshops afgebouwd, geen follow-ups meer.
     {"id": "instagram_post", "titel": "Post plaatsen / plannen", "chat": "Instagram", "ritme": "Dagelijks", "dagen": ALLE_DAGEN},
     {"id": "instagram_kwartier", "titel": "Kwartiertje reageren", "chat": "Instagram", "ritme": "Dagelijks", "dagen": ALLE_DAGEN},
@@ -53,7 +53,7 @@ TAKEN = [
 ]
 
 # Volgorde waarin een dag zijn label in de weekstrook krijgt (eerste die die dag valt wint).
-WEEKSTROOK_VOORRANG = ["content_maand", "instagram_klaarzetten", "ga4", "linkedin_check", "belronde"]
+WEEKSTROOK_VOORRANG = ["content_maand", "instagram_klaarzetten", "ga4", "belronde"]
 
 # LinkedIn-content die automatisch live gaat (ingepland in LinkedIn's planner).
 # Zie outputs/linkedin-content-serie.md voor de pijlers.
@@ -127,4 +127,4 @@ QUOTES = [
 ]
 
 # Vaste taken die ook in de tegel Binnenkort komen (naast de eenmalige herinneringen).
-BINNENKORT_VAST = ["ga4", "linkedin_check", "content_maand", "instagram_klaarzetten"]
+BINNENKORT_VAST = ["ga4", "content_maand", "instagram_klaarzetten"]
