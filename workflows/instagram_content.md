@@ -61,7 +61,7 @@ Bron: de open-source Instagram Agent Skill (MIT, Jake Schincariol). `tools/insta
    - 5 tot 12 woorden.
 
    Voorbeeld met score 80: "Stop typing the same welcome email twice."
-5. Hoofdletters: carrousel-covers in HOOFDLETTERS (A). Reels en schetsen in gewone zinsopbouw (B).
+5. Hoofdletters: carrousel-covers in HOOFDLETTERS (A). Reels en losse afbeeldingen in gewone zinsopbouw (B).
 6. Waar de hook komt:
    - carrousel: de cover;
    - tekst-reel: beat 1;
@@ -86,7 +86,7 @@ Oussama checkt de hook daarna zelf in Telegram. Bij een proef altijd vooraf zegg
 - Carrousel 1080×1350 via `tools/instagram/render_carrousel.py` (stijl goedgekeurd 04-11, zie `outputs/instagram-stijl/_overzicht-v2.png`).
   Cover: groot vet Inter, kernwoord in accentkleur. Binnenslides licht met label-pil en markering. Cijferslide: groot Playfair-cijfer. Myth Check: aanhalingsteken + Playfair-citaat.
 - **Kleurregel (aangepast 15-11, Oussama: te veel blauw):** navy ongeveer 1 op de 3 of minder, nooit twee blauwige posts achter elkaar (navy, blauw en wit tellen als blauw), verder steeds de kleur die het langst niet gebruikt is (zwart-lime, groen, creme, rood, paars). Demo-reels hebben een vaste kleur per demo; na een blauwige post kiest de agent een niet-blauwe demo. `wachtrij.kies_kleur` kiest volgens deze regel.
-- **Out of the box mag ook.** Niet alles hoeft een carrousel. Af en toe een losse afbeelding in een heel andere stijl, bijvoorbeeld de handgeschreven notitiekaart op een bureau (`tools/instagram/render_kaart.py`: Venn-diagram of splitsing). The Fork gebruikt deze kaart. Wissel ook de ondergrond af: bureau, kantoor, ipad, scherm, krant (zwart-wit), whiteboard, servet (café). En wissel de schets zelf af: venn, fork, lijst (afvinken), voor_na, stappen, grafiek, loop (kringloop). Nooit twee keer achter elkaar dezelfde ondergrond of schets; nieuwe ondergronden mogen erbij (alle kanten op).
+- **Losse afbeelding (kaart), strakke stijl sinds 19-12.** `tools/instagram/render_kaart.py` tekent geen schets op een ondergrond (servet, scherm, whiteboard, ...) meer: Oussama keurde bij #58 en #60 de caption goed maar vond het beeld "te simpel". Nu: donkere kleurenset volgens de kleurregel (`wachtrij.kies_kleur`), grote titel met *kernwoord* in de accentkleur, panelen/kaarten met iconen, vaste logokleuren. Zelfde 7 diagramtypes en velden (venn, fork, lijst, voor_na, stappen, grafiek, loop), dus de agent schrijft hetzelfde. Wissel de diagramtypes af. Wordt een beeld toch afgewezen: met de hand een strak beeld in dezelfde stijl maken, caption laten staan.
 - Nooit de oude zwart-gouden LinkedIn-afbeeldingen. Elke post krijgt nieuw beeld.
 - **Logo altijd in de vaste merkkleuren (19-11):** op donker witte streep + boog #9DBBE3, op licht navy streep #17345F + boog #3D6AA8. Nooit de accentkleur van de kleurenset; Oussama wil herkenbaar blijven. `render_carrousel.logo()` regelt dit voor carrousels en tekst-reels.
 - Reels 1080×1920, geen muziek (Oussama voegt die zelf toe als hij wil). Tekst-reel: `tools/instagram/render_tekst_reel.py` (beats van 2-4 sec, 12-16 sec totaal, levert ook cover.jpg). Rendert ±1 min per reel; vereist imageio-ffmpeg.
@@ -101,7 +101,7 @@ Elke werkdag één beeldpost om 11:30 (sinds 01-12, was 14:00) en één reel om 
 | Carrousel | Automation Simplified, Myth Check, anonieme cases | 2 à 3 per week |
 | Reel | Fictieve demo-schermopname (bewijs) of bewegende tekst | samen ±2 à 3 per week, demo's vaker dan tekst |
 | Actualiteit | AI-nieuws, dubbel gecheckt | ±1 per week |
-| Losse afbeelding | The Fork | **GESTOPT sinds 28-11** (slechtst scorende serie, Oussama). #30 in de week van 30-11 was de laatste. Een losse afbeelding is nu altijd een schets (venn, lijst, voor/na, stappen, grafiek, loop). Vervanger nog te bedenken. |
+| Losse afbeelding | The Fork | **GESTOPT sinds 28-11** (slechtst scorende serie, Oussama). #30 in de week van 30-11 was de laatste. Een losse afbeelding is nu altijd een strak diagram (venn, lijst, voor/na, stappen, grafiek, loop; sinds 19-12 geen schets meer). Vervanger nog te bedenken. |
 | Story-tekst | The Other Shift, achter de schermen | voorstel, Oussama zet het op een eigen foto |
 | Bouwen in het openbaar | Oussama's eigen week: wat hij deed en leerde (serie BUILDING IN PUBLIC) | 1 per week, zie hieronder |
 

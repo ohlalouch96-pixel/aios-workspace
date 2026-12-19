@@ -52,7 +52,6 @@ LIMIET, WAARSCHUWING = 20.0, 15.0
 CONCEPTEN = WORKSPACE_ROOT / ".tmp" / "instagram" / "concepten"
 VERBODEN = ["mhl", "ftuk", "millenaar", "peijnenburg", "installatieservice"]  # nooit klantnamen
 DEMOS = ["offerte", "dashboard", "calculatie", "factuur", "whatsapp", "klantenservice", "rekentool"]
-SCENES = ["bureau", "kantoor", "ipad", "scherm", "krant", "whiteboard", "servet"]
 DIAGRAMMEN = ["venn", "fork", "lijst", "voor_na", "stappen", "grafiek", "loop"]
 # mix per week (±5 posts): ongeveer half informatie, half bewijs
 MIX = {"carrousel": 0.30, "demo_reel": 0.18, "stem_video": 0.14, "tekst_reel": 0.10, "kaart": 0.12, "actualiteit": 0.09, "story": 0.07}
@@ -310,7 +309,7 @@ HOOK_PLEK = {
     "tekst_reel": "the first text on screen, visible from frame 1",
     "demo_reel": "the big text above the screen recording, visible from frame 1",
     "stem_video": "the on-screen headline of the first beat: use ONLY words from 'lijn', in the same order (the voice says 'lijn')",
-    "kaart": "the title of the hand-drawn sketch",
+    "kaart": "the title of the diagram image",
 }
 
 
@@ -466,7 +465,7 @@ def prompt_tekst_reel(rij, aantal, tags):
 
 
 def prompt_kaart(rij, diagram, aantal, tags):
-    return (f"Turn this into ONE hand-drawn style sketch image, diagram type '{diagram}'.\n{bron_tekst(rij)}\n\n"
+    return (f"Turn this into ONE clean, modern diagram image (bold title, panels and icons, not a sketch), diagram type '{diagram}'.\n{bron_tekst(rij)}\n\n"
             "Fill only the fields this diagram uses, keep every label very short (max ~6 words), leave the rest empty:\n"
             "venn: titel, links, rechts, midden | fork: titel, keuze_a, uitkomst_a (2 items), keuze_b, uitkomst_b | lijst: titel, items (3-5, ok=false for the odd one out) | "
             "voor_na: titel, links_kop, links_lijst (3), rechts_kop, rechts_lijst (3) | stappen: titel, stappen (3-4) | grafiek: titel, lijn ('stijgend' or 'dalend'), notitie, x, y | "
@@ -721,7 +720,7 @@ def maak(conn, soort=None, zonder_stem=False):
                 aantal, tags = 0, []
             hook = kies_hook(conn, "kaart", bron_tekst(rij)) if HOOKSTAP_AAN else None
             spec = schrijf(conn, "kaart", prompt_kaart(rij, diagram, aantal, tags) + hook_instructie(hook, "kaart"), aantal, tags, hook=hook)
-            scene = laatst_gebruikt(conn, "kaart", SCENES)
+            scene = wachtrij.kies_kleur(conn)  # 19-12: strakke stijl in een kleurenset (kleurregel), geen schets-ondergrond meer
             map_ = nieuwe_map(spec["onderwerp"])
             render("kaart", spec, None, map_, scene)
             pid = opslaan(conn, "kaart", spec, scene, map_, bron_id=rij[0])
