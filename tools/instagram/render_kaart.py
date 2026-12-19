@@ -198,7 +198,7 @@ def vlak(spec):
     """Het tekenvlak (900x860): titel bovenaan, schets eronder."""
     makers = {"venn": venn, "fork": fork, "lijst": lijst, "voor_na": voor_na, "stappen": stappen, "grafiek": grafiek, "loop": loop}
     inhoud = makers[spec["type"]](spec)
-    return f'<div class="vlak"><div class="titel">{html.escape(spec["titel"])}</div><div class="schets">{inhoud}</div></div>'
+    return f'<div class="vlak"><div class="titel">{html.escape(spec["titel"].replace("*", ""))}</div><div class="schets">{inhoud}</div></div>'
 
 
 def nep_tekst(regels, breedte, seed):
