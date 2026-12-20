@@ -238,8 +238,12 @@ def weekplanning(conn, vandaag=None, bewaar=True):
     vol, vaste = volle_dagen(), vaste_tijden()
     is_reel = lambda r: r[1] in REELS  # noqa: E731
     std_tijd = lambda r: vaste.get(r[0]) or (TIJD_REEL if is_reel(r) else TIJD_BEELD)  # noqa: E731
-    over = [r for r in rijen if r[4] not in vol]  # door Oussama zelf op een volle dag gezet: blijft daar
     week = {d.isoformat() for d in dagen}
+    # quote-reels (20-12): extraatje om de 2 weken op dinsdag 13:00, bovenop de twee vaste plekken; nemen geen plek in
+    is_quote = lambda r: _thema(r[1], r[7]) == "QUOTE"  # noqa: E731
+    extra = [r for r in rijen if is_quote(r) and r[4] in week]
+    rijen = [r for r in rijen if not is_quote(r)]
+    over = [r for r in rijen if r[4] not in vol]  # door Oussama zelf op een volle dag gezet: blijft daar
     vast = [r for r in over if r[4] in week]  # vooraf op een dag van deze week gezet (bv. robotvideo di 1-12 11:30)
     later = max(week) if week else ""
     over = [r for r in over if r not in vast and not (r[4] and r[4] > later)]  # al op een latere week gezet: daar laten (25-11)
@@ -314,6 +318,12 @@ def weekplanning(conn, vandaag=None, bewaar=True):
                 conn.execute("UPDATE instagram_posts SET gepland_op = ? WHERE id = ?", (dag.isoformat(), pid))
                 if tijd != std_tijd(r) and not eigen:
                     nieuwe_tijden[pid] = tijd
+    for r in extra:  # extra quote-reel onder zijn dag zetten
+        dag = date.fromisoformat(r[4])
+        kop = f"<b>{DAGEN[dag.weekday()]} {dag.day} {MAANDEN[dag.month - 1]}</b>"
+        if kop in regels:
+            wacht = " ⏳ <i>nog goedkeuren</i>" if r[2] == "concept" else ""
+            regels.insert(regels.index(kop) + 2, f"   <b>{vaste.get(r[0], '13:00')}</b> · #{r[0]} Quote-reel (extra){wacht}\n      {html.escape((r[3] or '')[:70])}")
     if bewaar and nieuwe_tijden != vaste:
         TIJDEN_BESTAND.write_text(json.dumps({str(k): v for k, v in nieuwe_tijden.items()}), encoding="utf-8")
     eind = maandag + timedelta(days=4)
