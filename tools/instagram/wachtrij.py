@@ -83,6 +83,8 @@ def volledige_caption(caption, hashtags, soort):
     """Caption zoals hij op Instagram komt: tekst, vaste afsluiter, hashtags. The Fork: alleen de tekst."""
     if soort == "fork":
         return caption.strip()
+    if soort == "quote":  # quote-reel (20-12): alleen de zin van Oussama, geen afsluiter; hashtags alleen als hij ze zelf wil
+        return f"{caption.strip()}\n\n{' '.join(hashtags)}".strip()
     if soort == "vondst":  # weekendstory: geen caption, alleen het beeld plaatsen
         return "Story: geen caption nodig. Plaats het beeld en zet eventueel de bron als linksticker erbij."
     if soort in ("advertentie", "openbaar") or "Follow @insightance.ai" in caption:  # eigen volg-oproep (29-11): geen DM-afsluiter erbij  # advertentie eindigt op "Follow for more", bouwen-in-het-openbaar op een vraag: geen DM-afsluiter

@@ -43,7 +43,8 @@ from wachtrij import verbind, volledige_caption  # noqa: E402
 SOORT_LABEL = {"carrousel": "Carrousel", "kaart": "Losse afbeelding", "fork": "The Fork", "tekst_reel": "Reel · bewegende tekst",
                "demo_reel": "Reel · demo", "stem_video": "Reel · video met stem", "actualiteit": "Actualiteit",
                "story": "Story-tekst", "advertentie": "Advertentie · reel",
-               "openbaar": "Losse post · bouwen in het openbaar", "vondst": "Weekendstory · AI find of the week"}
+               "openbaar": "Losse post · bouwen in het openbaar", "vondst": "Weekendstory · AI find of the week",
+               "quote": "Quote-reel (extra)"}
 
 
 class Bot:
@@ -149,7 +150,7 @@ def stuur(bot, conn, post_id):
 
 PER_DAG = 2  # sinds 24-11 twee posts per werkdag (was 1 om 14:00): één beeldpost en één reel, nooit twee reels op een dag
 TIJD_BEELD, TIJD_REEL = "11:30", "19:00"  # 01-12: beeldpost naar 11:30 (Oussama: 14:00 voelde te laat, nu ochtend al zichtbaar); 19:00 = avond NL/VK + lunch VS
-REELS = {"tekst_reel", "demo_reel", "stem_video"}
+REELS = {"tekst_reel", "demo_reel", "stem_video", "quote"}
 DAGEN = ["ma", "di", "wo", "do", "vr", "za", "zo"]
 MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 
@@ -240,7 +241,7 @@ def weekplanning(conn, vandaag=None, bewaar=True):
     std_tijd = lambda r: vaste.get(r[0]) or (TIJD_REEL if is_reel(r) else TIJD_BEELD)  # noqa: E731
     week = {d.isoformat() for d in dagen}
     # quote-reels (20-12): extraatje om de 2 weken op dinsdag 13:00, bovenop de twee vaste plekken; nemen geen plek in
-    is_quote = lambda r: _thema(r[1], r[7]) == "QUOTE"  # noqa: E731
+    is_quote = lambda r: r[1] == "quote" or _thema(r[1], r[7]) == "QUOTE"  # noqa: E731
     extra = [r for r in rijen if is_quote(r) and r[4] in week]
     rijen = [r for r in rijen if not is_quote(r)]
     over = [r for r in rijen if r[4] not in vol]  # door Oussama zelf op een volle dag gezet: blijft daar

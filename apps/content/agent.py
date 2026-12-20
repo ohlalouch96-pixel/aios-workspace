@@ -808,7 +808,7 @@ def verwerk(conn):
                 conn.commit()
                 continue
             render("stem_video", spec, kleur, map_)
-        elif soort not in ("story", "demo_reel"):  # bij een demo verandert alleen de tekst, de video blijft
+        elif soort not in ("story", "demo_reel", "quote"):  # bij een demo (en quote-reel) verandert alleen de tekst, het beeld blijft
             for f in list(map_.glob("slide-*.png")) + list(map_.glob("*.mp4")) + list(map_.glob("kaart.png")):
                 f.unlink()
             render({"fork": "kaart"}.get(soort, soort), spec, kleur, map_, kleur if soort in ("kaart", "fork") else None)
