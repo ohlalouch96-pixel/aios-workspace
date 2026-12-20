@@ -173,7 +173,8 @@ const cursor = (k, pos) => `<span style="position:absolute;${pos}">
 // Tijdstip waarop item n verschijnt: op het woord uit s.op[n] als Eric dat zegt, anders gelijk verdeeld over de scène.
 const tijd = (s, n, d) => {
   const aantal = (s.items || []).length + 1;
-  return wt(s, ((s.op || [])[n] || '').toLowerCase().replace(/[^a-z0-9']/g, ''), .5 + n * Math.max(.35, (d * .75 - .5) / aantal));
+  const v = wt(s, ((s.op || [])[n] || '').toLowerCase().replace(/[^a-z0-9']/g, ''), .5 + n * Math.max(.35, (d * .75 - .5) / aantal));
+  return Math.min(v, Math.max(.4 + n * .2, d - 1.4));  // 20-12: ook bij snel tempo helemaal in beeld vóór de scène wegglijdt
 };
 const IN = .7, UIT = .3;  // duur van in- en uitfaden (s); rustig genoeg om met je ogen te volgen
 
