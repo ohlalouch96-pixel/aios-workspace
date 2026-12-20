@@ -55,6 +55,8 @@ DEMOS = ["offerte", "dashboard", "calculatie", "factuur", "whatsapp", "klantense
 DIAGRAMMEN = ["venn", "fork", "lijst", "voor_na", "stappen", "grafiek", "loop"]
 # mix per week (±5 posts): ongeveer half informatie, half bewijs
 MIX = {"carrousel": 0.30, "demo_reel": 0.18, "stem_video": 0.14, "tekst_reel": 0.10, "kaart": 0.12, "actualiteit": 0.09, "story": 0.07}
+# 20-12 (Oussama: #55 "te langzaam, veel sneller"): Eric 1,35x, 0,35 s rust, scène minimaal 1,8 s (±18 s i.p.v. 24 s)
+SNEL_TEMPO = {"tempo": 1.35, "rust": 0.35, "min_scene": 1.8}
 STEM_MIN_TEGOED = 700  # ElevenLabs-tekens nodig voor een video met stem (één opname ±450 + marge)
 STEM_SCENES = ["hook", "telefoon", "chat", "agenda", "inbox", "document", "dashboard", "checklist", "notificaties", "eind"]
 STEM_TAGS = {"[confident]", "[curious]", "[warm]", "[excited]", "[long pause]"}  # [understated]/[softly] laten Eric wegzakken
@@ -614,7 +616,7 @@ def video_spec(spec, kleur):
     """Van Claudes concept naar de spec van render_stem_video (vaste stem, tempo en regels)."""
     import render_stem_video
     beats = render_stem_video.regie([{"zegt": b["zegt"], "uitspraak": b["uitspraak"], "scene": b["scene"]} for b in spec["beats"]], tags=False)
-    uit = {"onderwerp": spec.get("onderwerp", ""), **render_stem_video.ERIC, "kleurenset": kleur, "beats": beats}
+    uit = {"onderwerp": spec.get("onderwerp", ""), **render_stem_video.ERIC, **SNEL_TEMPO, "kleurenset": kleur, "beats": beats}
     if spec.get("seed") is not None:
         uit["seed"] = spec["seed"]
     return uit
