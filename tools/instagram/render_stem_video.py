@@ -433,8 +433,10 @@ def render(spec, uit, zonder_stem=False):
     frames = uit / "_frames"
     shutil.rmtree(frames, ignore_errors=True)
     frames.mkdir()
+    if spec.get("min_scene"):  # sneller tempo (20-12): kortere minimale scèneduur voor alle beats
+        spec = {**spec, "beats": [{**b, "min_scene": spec["min_scene"]} for b in spec["beats"]]}
     lijn, audio, totaal = tijdlijn(spec, uit, zonder_stem)
-    controle(lijn, uit, spec.get("rust"))
+    controle(lijn, uit, spec.get("rust"), spec.get("min_scene"))
     cover_t = lijn["scenes"][0]["dur"] - 0.3
     with sync_playwright() as p:
         try:
@@ -522,7 +524,7 @@ def main():
     if args.alleen_stem:
         uit.mkdir(parents=True, exist_ok=True)
         lijn, _, _ = tijdlijn(spec, uit)
-        controleer(lijn, spec.get("rust"))
+        controleer(lijn, spec.get("rust"), spec.get("min_scene"))
         mp3 = uit / "stem.mp3"
         subprocess.run([FFMPEG, "-y", "-v", "error", "-i", str(uit / "stem.wav"), "-af", f"adelay={int(BEGIN * 1000)}",
                         "-b:a", "192k", str(mp3)], check=True)
