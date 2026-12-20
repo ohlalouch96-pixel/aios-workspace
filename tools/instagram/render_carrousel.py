@@ -54,14 +54,11 @@ KLEUREN = {
 
 
 def logo(bar, curve, size=40):
-    """Logo altijd identiek (besluit 19-11, aangescherpt 20-12: "het logo blijft hetzelfde"): witte I met lichtblauwe boog.
-    Altijd op hetzelfde kleine navy vlakje, op elke ondergrond; 'bar' en 'curve' worden genegeerd."""
-    svg = (f'<svg width="{size}" height="{size}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#FFFFFF"/>'
-           f'<path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#9DBBE3" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-           f'<circle cx="8" cy="36" r="2.8" fill="#9DBBE3"/><circle cx="36" cy="8" r="2.8" fill="#9DBBE3"/></svg>')
-    pad = round(size * .18)
-    return (f'<span style="display:inline-flex;background:#17345F;border-radius:{round(size * .28)}px;padding:{pad}px;'
-            f'vertical-align:middle;line-height:0">{svg}</span>')
+    """Logo altijd in de originele navy merkkleuren, op elke ondergrond (besluit Oussama 20-12): navy streep #17345F
+    met boog #3D6AA8, zoals op de website. Geen vakje, geen witte of andere variant; 'bar' en 'curve' worden genegeerd."""
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#17345F"/>'
+            f'<path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#3D6AA8" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+            f'<circle cx="8" cy="36" r="2.8" fill="#3D6AA8"/><circle cx="36" cy="8" r="2.8" fill="#3D6AA8"/></svg>')
 
 
 def css(k):

@@ -215,7 +215,7 @@ def pagina(spec, kleur):
     serie = "THE FORK" if spec.get("type") == "fork" else "AUTOMATION SIMPLIFIED"
     inhoud = MAKERS[spec["type"]](spec)
     from render_carrousel import logo as merklogo
-    logo = merklogo("#FFFFFF", None, 40)  # 20-12: overal hetzelfde logo op navy vlakje
+    logo = merklogo("#FFFFFF", None, 40)  # 20-12: overal hetzelfde navy logo (originele kleuren)
     return (f'<html><head><meta charset="utf-8"><style>{css(k)}</style></head><body><div class="s" style="--tg:{tg}px;--it:{it}px">'
             f'<div class="top">{serie}</div><h1>{accent(titel)}</h1><div class="inhoud">{inhoud}</div>'
             f'<div class="logo">{logo}@insightance.ai</div></div></body></html>')
