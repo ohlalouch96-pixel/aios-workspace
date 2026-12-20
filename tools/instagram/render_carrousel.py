@@ -54,14 +54,14 @@ KLEUREN = {
 
 
 def logo(bar, curve, size=40):
-    """Logo altijd in de vaste merkkleuren (besluit 19-11: herkenbaar blijven, nooit de accentkleur van de set).
-    'bar' bepaalt alleen of de ondergrond donker is (lichte tekstkleur) of licht; 'curve' wordt genegeerd."""
-    h = bar.lstrip("#")
-    licht = sum(int(h[i:i + 2], 16) for i in (0, 2, 4)) / 3 > 140 if len(h) == 6 else False
-    bar, curve = ("#FFFFFF", "#9DBBE3") if licht else ("#17345F", "#3D6AA8")
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="{bar}"/>'
-            f'<path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="{curve}" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-            f'<circle cx="8" cy="36" r="2.8" fill="{curve}"/><circle cx="36" cy="8" r="2.8" fill="{curve}"/></svg>')
+    """Logo altijd identiek (besluit 19-11, aangescherpt 20-12: "het logo blijft hetzelfde"): witte I met lichtblauwe boog.
+    Altijd op hetzelfde kleine navy vlakje, op elke ondergrond; 'bar' en 'curve' worden genegeerd."""
+    svg = (f'<svg width="{size}" height="{size}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#FFFFFF"/>'
+           f'<path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#9DBBE3" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+           f'<circle cx="8" cy="36" r="2.8" fill="#9DBBE3"/><circle cx="36" cy="8" r="2.8" fill="#9DBBE3"/></svg>')
+    pad = round(size * .18)
+    return (f'<span style="display:inline-flex;background:#17345F;border-radius:{round(size * .28)}px;padding:{pad}px;'
+            f'vertical-align:middle;line-height:0">{svg}</span>')
 
 
 def css(k):
@@ -74,8 +74,8 @@ def css(k):
 .top{{top:80px}} .bot{{bottom:76px}}
 .brand{{display:flex;align-items:center;gap:14px;letter-spacing:.02em}}
 .mid{{position:absolute;left:90px;right:90px;top:50%;transform:translateY(-50%)}}
-.dark{{background:{k['cbg']};color:{k['cfg']}}} .dark .top,.dark .bot{{color:{k['cfg']};opacity:.8}}
-.light{{background:{k['ibg']};color:{k['ifg']}}} .light .top,.light .bot{{color:{k['ifg']};opacity:.75}}
+.dark{{background:{k['cbg']};color:{k['cfg']}}} .dark .top{{color:{k['cfg']};opacity:.8}} .dark .bot{{color:color-mix(in srgb,{k['cfg']} 80%,transparent)}}
+.light{{background:{k['ibg']};color:{k['ifg']}}} .light .top{{color:{k['ifg']};opacity:.75}} .light .bot{{color:color-mix(in srgb,{k['ifg']} 75%,transparent)}}
 h1{{font-family:Inter;font-weight:800;line-height:1.0;letter-spacing:-.035em}}
 h1 em{{font-style:normal;color:{k['acc']}}}
 .q{{font:700 220px/0.6 Playfair;color:{k['acc']};height:110px}}

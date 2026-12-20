@@ -108,7 +108,7 @@ h1 span{{display:inline-block;animation:in {IN}s cubic-bezier(.2,.8,.2,1) both}}
 .lab{{display:inline-block;font:700 30px Inter;letter-spacing:.16em;text-transform:uppercase;color:{k['cbg']};background:{k['acc']};padding:14px 26px;border-radius:40px;margin-bottom:40px;animation:in {IN}s ease-out both}}
 @keyframes in{{from{{opacity:0;transform:translateY(46px)}}to{{opacity:1;transform:none}}}}
 @keyframes weg{{from{{opacity:1;transform:none}}to{{opacity:0;transform:translateY(-60px)}}}}
-.bot{{position:absolute;left:90px;right:90px;top:1480px;display:flex;align-items:center;gap:16px;font:600 30px Inter;opacity:.85}}
+.bot{{position:absolute;left:90px;right:90px;top:1480px;display:flex;align-items:center;gap:16px;font:600 30px Inter}}
 """
     body = (f'<div class="s"><div class="glow"></div><div class="top"><span>{html.escape(spec["serie"])}</span></div>'
             f'<div class="balk"><i></i></div>{"".join(beats)}'

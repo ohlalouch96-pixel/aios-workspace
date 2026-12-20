@@ -214,9 +214,8 @@ def pagina(spec, kleur):
     tg, it = (104, 400) if lengte <= 24 else (88, 420) if lengte <= 42 else (74, 430)
     serie = "THE FORK" if spec.get("type") == "fork" else "AUTOMATION SIMPLIFIED"
     inhoud = MAKERS[spec["type"]](spec)
-    logo = ('<svg width="40" height="40" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#fff"/>'
-            '<path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#9DBBE3" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-            '<circle cx="8" cy="36" r="2.8" fill="#9DBBE3"/><circle cx="36" cy="8" r="2.8" fill="#9DBBE3"/></svg>')  # vaste merkkleuren op donker (19-11)
+    from render_carrousel import logo as merklogo
+    logo = merklogo("#FFFFFF", None, 40)  # 20-12: overal hetzelfde logo op navy vlakje
     return (f'<html><head><meta charset="utf-8"><style>{css(k)}</style></head><body><div class="s" style="--tg:{tg}px;--it:{it}px">'
             f'<div class="top">{serie}</div><h1>{accent(titel)}</h1><div class="inhoud">{inhoud}</div>'
             f'<div class="logo">{logo}@insightance.ai</div></div></body></html>')
