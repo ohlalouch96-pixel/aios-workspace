@@ -198,6 +198,12 @@ def weekstrook(conn, vandaag):
     return {"dagen": dagen, "titel": f"Week {week} · {bereik}"}
 
 
+def li_geldig(p, d):
+    """Geldt deze wekelijkse LinkedIn-post op datum d? (optionele velden vanaf/tot)"""
+    iso = d.isoformat()
+    return iso >= p.get("vanaf", "0000") and iso <= p.get("tot", "9999")
+
+
 def content_week(conn, vandaag):
     """LinkedIn- en Instagram-posts van deze week (ma-zo) per dag, met handmatig vinkje en aantal."""
     maandag = vandaag - timedelta(days=vandaag.weekday())
@@ -207,7 +213,8 @@ def content_week(conn, vandaag):
     li_posts = {}
     for p in ritme.LINKEDIN_WEKELIJKS:
         d = maandag + timedelta(days=p["dag"])
-        li_posts.setdefault(d, []).append((p["tijd"], p["pijler"]))
+        if li_geldig(p, d):
+            li_posts.setdefault(d, []).append((p["tijd"], p["pijler"]))
     for p in ritme.LINKEDIN_LOS:
         d = date.fromisoformat(p["datum"])
         if maandag <= d <= zondag:
@@ -401,7 +408,7 @@ def index():
         notitie=notitie["tekst"] if notitie else "",
         vorige_notitie=(kort(date.fromisoformat(vorige["datum"])), vorige["tekst"]) if vorige else None,
         vandaag_iso=vandaag.isoformat(), chats=list(ritme.CHATS),
-        iconen=ICONEN, ritme_taken=ritme.TAKEN, linkedin_ritme=ritme.LINKEDIN_WEKELIJKS, dagen_kort=DAGEN_KORT,
+        iconen=ICONEN, ritme_taken=ritme.TAKEN, linkedin_ritme=[p for p in ritme.LINKEDIN_WEKELIJKS if li_geldig(p, vandaag)], dagen_kort=DAGEN_KORT,
     )
     conn.close()
     return html

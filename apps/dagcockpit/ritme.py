@@ -65,9 +65,12 @@ WEEKSTROOK_VOORRANG = ["content_maand", "instagram_klaarzetten", "ga4", "belrond
 # Dag verschoven 21-12 (besluit Oussama): woensdag -> donderdag, vanaf de week van
 # 4 januari 2027 (Tue 5 jan + Thu 7 jan). Week 22/23 dec (kerstavond) en week 29 dec/
 # 31 dec (oudjaarsavond) blijven/bleven uitzonderingen, zie content-serie.md.
+# "vanaf"/"tot" (JJJJ-MM-DD, optioneel): post geldt alleen in die periode.
+# Besluit 21-12: 2026 nog di + wo, vanaf januari 2027 di + do.
 LINKEDIN_WEKELIJKS = [
     {"dag": 1, "tijd": "10:30", "pijler": "Kantoreninzicht"},   # dinsdag, Post 1: uit de belgesprekken
-    {"dag": 3, "tijd": "11:00", "pijler": "Persoonlijk"},        # donderdag, Post 2: persoonlijk/vertaald
+    {"dag": 2, "tijd": "11:00", "pijler": "Persoonlijk", "tot": "2026-12-31"},    # woensdag t/m 2026
+    {"dag": 3, "tijd": "11:00", "pijler": "Persoonlijk", "vanaf": "2027-01-01"},  # donderdag vanaf 2027
 ]
 
 # Instagram: standaard aantal ingeplande posts per dag (per dag aan te passen in de cockpit).
