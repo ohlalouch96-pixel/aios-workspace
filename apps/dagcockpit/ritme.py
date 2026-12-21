@@ -46,7 +46,8 @@ TAKEN = [
     # Hypotheekadviseurs sinds 08-12: tweede niche naast accountants, belronde ook optioneel.
     {"id": "hypotheek_belronde", "titel": "Belronde", "chat": "Hypotheekadviseurs", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "toon_altijd": True, "optioneel": True},
     {"id": "ga4", "titel": "Websitecijfers (GA4)", "chat": "Website", "ritme": "Maandag", "dagen": {0}, "kort": "Websitecijfers", "agenda": "Websitecijfers (GA4)"},
-    {"id": "instagram_klaarzetten", "titel": "Instagram-content volgende week inplannen", "chat": "Instagram-content", "ritme": "Zaterdag", "dagen": {5}, "kort": "Instagram inplannen", "vanaf": "2026-11-21", "agenda": "Instagram-content volgende week inplannen"},
+    # Verplaatst van zaterdag naar zondag op 21-12 (verzoek Oussama).
+    {"id": "instagram_klaarzetten", "titel": "Instagram-content volgende week inplannen", "chat": "Instagram-content", "ritme": "Zondag", "dagen": {6}, "kort": "Instagram inplannen", "vanaf": "2026-11-21", "agenda": "Instagram-content volgende week inplannen"},
     {"id": "content_maand", "titel": "Content volgende maand klaarzetten (LinkedIn + Telegram)", "chat": "Content", "ritme": "Laatste zaterdag", "dagen": "laatste_zaterdag", "kort": "Content klaarzetten", "agenda": "LinkedIn-content volgende maand klaarzetten",
      # 26-12 vervalt: januari wordt op za 9-1 ingepland (losse afspraak in de Agenda).
      "overslaan": {"2026-12-26"}},
