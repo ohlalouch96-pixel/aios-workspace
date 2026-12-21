@@ -707,6 +707,9 @@ nav.menu{gap:8px;padding:14px 14px}.menu .link{min-height:28px}.menuknop{min-hei
 .agenda .agendalijst .taak{min-height:26px;padding:3px 8px}
 .agenda .agendalijst .taak label{font-size:12.5px;line-height:1.25}
 @media (max-width:900px){.zijkant > .agenda{position:static}}
+/* Quote onderaan in donkere balk, stijl C (21-12) */
+.quotebalk{background:var(--navy);border:1px solid #C9A961;border-radius:14px;padding:8px 28px;text-align:center}
+.quotebalk .quote{margin:0;padding:0;text-align:center;font-size:21px;line-height:1.35;color:#C9A961}
 </style>
 </head>
 <body>
@@ -777,7 +780,6 @@ nav.menu{gap:8px;padding:14px 14px}.menu .link{min-height:28px}.menuknop{min-hei
       <div class="datum">{{ datum_kop }}</div>
       <h1>{{ groet }}, Oussama Hlalouch</h1>
     </div>
-    <p class="quote">&ldquo;{{ quote }}&rdquo;</p>
     <div class="rechts">
       <div class="ring">
         <svg width="52" height="52" viewBox="0 0 52 52" role="img" aria-label="{{ klaar }} van {{ totaal }} klaar">
@@ -835,6 +837,7 @@ nav.menu{gap:8px;padding:14px 14px}.menu .link{min-height:28px}.menuknop{min-hei
         </div>
       </section>
 
+      <div class="quotebalk"><p class="quote">&ldquo;{{ quote }}&rdquo;</p></div>
     </div>
 
     <div class="zijkant">
