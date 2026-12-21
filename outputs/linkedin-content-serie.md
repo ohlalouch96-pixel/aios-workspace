@@ -1,7 +1,7 @@
 # LinkedIn Content Strategie — Insightance
 
 > **Vanaf 8-12-2026 (besluit Oussama 30-11): LinkedIn in het Nederlands, 2x per week.**
-> Dinsdag 10:30 = Post 1, een inzicht uit de onderzoeksgesprekken (accountants/administratiekantoren, vanaf eind nov ook hypotheekadviseurs). Woensdag 11:00 = Post 2, persoonlijk of een eerder Engelse post natuurlijk vertaald (nooit woord voor woord).
+> Dinsdag 10:30 = Post 1, een inzicht uit de onderzoeksgesprekken (accountants/administratiekantoren, vanaf eind nov ook hypotheekadviseurs). Donderdag 11:00 = Post 2, persoonlijk of een eerder Engelse post natuurlijk vertaald (nooit woord voor woord). **Dag verschoven 21-12-2026 (besluit Oussama): was woensdag, wordt donderdag, vanaf de week van 4 januari 2027** (meer spreiding over de week), zie statusnotitie hieronder voor de overgangsweken.
 > Reden: Engelse posts, 3-4x/week, leverden weinig weergaven/likes/gesprekken op. De doelgroep is Nederlandse ondernemers, Engels voelt voor hen al snel "ver van mijn bed". LinkedIn is geen leadbron maar het visitekaartje: vertrouwen opbouwen zodra iemand na een belletje gaat opzoeken wie Oussama is.
 > De oude vier Engelse pijlers (zie onder, vanaf "Archief") zijn gestopt per 30-11-2026, niet verwijderd. Nog wel ingepland en blijft staan: alles t/m de week van 1-3 dec (zie Archief voor de laatste live posts).
 > Instagram (@insightance.ai) blijft gewoon Engels, dat is een andere doelgroep (internationale webshops) en verandert niet mee.
@@ -10,6 +10,8 @@
 ---
 
 ## Nieuw: Nederlandse opzet (vanaf 8-12-2026)
+
+**Status 2026-12-21: ritmedag verschoven naar donderdag.** Besluit Oussama: tweede post verhuist van woensdag naar donderdag, voor meer spreiding over de week. Overgang: week 21-27 dec bleef dinsdag+woensdag (22+23 dec, donderdag was kerstavond). Week 28 dec-3 jan: alleen dinsdag 29 dec, donderdag 31 dec (oudjaarsavond) bewust overgeslagen, zelfde logica als eerder bij Automation Simplified. Vanaf de week van 4 januari 2027 schoon ritme: dinsdag + donderdag (dus 5 en 7 jan). Let op: de content die al vooruit in LinkedIn's planner stond op woensdagen in januari moet Oussama zelf verplaatsen naar de donderdag van die week, dat kan niet vanuit hier.
 
 **Status 2026-12-12: heel januari staat ingepland.** Oussama heeft zelf alle content (incl. een reeks nieuwe, bredere onderwerpen naast de belinzichten: herkenbare momenten voor makelaars/hypotheekadviseurs, AI-weetjes zonder hype, persoonlijke verhalen, bouwervaringen) rechtstreeks in LinkedIn's planner gezet voor december én januari. Het oude plan hieronder (vanuit het Engelse archief vertalen) is daarmee niet meer nodig.
 
