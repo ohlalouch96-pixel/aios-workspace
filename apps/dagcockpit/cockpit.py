@@ -229,7 +229,7 @@ def content_week(conn, vandaag):
         li = opgeslagen.get((iso, "linkedin"))
         linkedin.append({"iso": iso, "posts": posts, "aantal": len(posts), "klaar": bool(li and li["klaar"])})
         ig = opgeslagen.get((iso, "instagram"))
-        aantal = ig["aantal"] if ig and ig["aantal"] is not None else ritme.INSTAGRAM_STANDAARD_AANTAL
+        aantal = ig["aantal"] if ig and ig["aantal"] is not None else getattr(ritme, "INSTAGRAM_STANDAARD_PER_DAG", {}).get(d.weekday(), ritme.INSTAGRAM_STANDAARD_AANTAL)
         postdag = d.weekday() in getattr(ritme, "INSTAGRAM_POSTDAGEN", set(range(7)))
         # Buiten de postdagen (weekend): stories i.p.v. posts (sinds 28-11), aantal zelf te kiezen.
         een, meer = ("post", "posts") if postdag else ("story", "stories")

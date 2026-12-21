@@ -15,7 +15,6 @@ ALLE_DAGEN = {0, 1, 2, 3, 4, 5, 6}
 CHATS = {
     "LinkedIn": "blauw",
     "Instagram": "paars",
-    "Installatiebedrijven en makelaars": "oranje",
     "Accountants en administratiekantoren": "blauw",
     "Hypotheekadviseurs": "oranje",
     "Website": "paars",
@@ -41,8 +40,8 @@ TAKEN = [
     {"id": "instagram_kwartier", "titel": "Kwartiertje reageren", "chat": "Instagram", "ritme": "Dagelijks", "dagen": ALLE_DAGEN},
     # ondernemers_followups verwijderd 24-11: geen follow-ups meer naar installatiebedrijven/makelaars.
     # Belrondes optioneel sinds 30-11: tellen alleen mee in de voortgang als ze afgevinkt zijn.
-    {"id": "belronde", "titel": "Belronde", "chat": "Installatiebedrijven en makelaars", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "kort": "Belronde", "toon_altijd": True, "optioneel": True},
-    {"id": "accountants_belronde", "titel": "Belronde", "chat": "Accountants en administratiekantoren", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "toon_altijd": True, "optioneel": True},
+    # belronde installatiebedrijven en makelaars verwijderd 21-12 (tegel weg op verzoek Oussama).
+    {"id": "accountants_belronde", "titel": "Belronde", "chat": "Accountants en administratiekantoren", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "kort": "Belronde", "toon_altijd": True, "optioneel": True},
     # Hypotheekadviseurs sinds 08-12: tweede niche naast accountants, belronde ook optioneel.
     {"id": "hypotheek_belronde", "titel": "Belronde", "chat": "Hypotheekadviseurs", "ritme": "Ma t/m vr", "dagen": {0, 1, 2, 3, 4}, "toon_altijd": True, "optioneel": True},
     {"id": "ga4", "titel": "Websitecijfers (GA4)", "chat": "Website", "ritme": "Maandag", "dagen": {0}, "kort": "Websitecijfers", "agenda": "Websitecijfers (GA4)"},
@@ -54,7 +53,7 @@ TAKEN = [
 ]
 
 # Volgorde waarin een dag zijn label in de weekstrook krijgt (eerste die die dag valt wint).
-WEEKSTROOK_VOORRANG = ["content_maand", "instagram_klaarzetten", "ga4", "belronde"]
+WEEKSTROOK_VOORRANG = ["content_maand", "instagram_klaarzetten", "ga4", "accountants_belronde"]
 
 # LinkedIn-content die automatisch live gaat (ingepland in LinkedIn's planner).
 # Zie outputs/linkedin-content-serie.md voor de pijlers.
@@ -76,6 +75,9 @@ LINKEDIN_WEKELIJKS = [
 # Instagram: standaard aantal ingeplande posts per dag (per dag aan te passen in de cockpit).
 # Wekelijks op zaterdag klaargezet, eerste keer za 21-11-2026.
 INSTAGRAM_STANDAARD_AANTAL = 1
+# Standaard per weekdag (0 = ma ... 6 = zo), sinds 21-12: ma-vr 2 posts, za 1 story, zo 2 stories.
+# Wat Oussama zelf per dag kiest in de cockpit gaat altijd voor.
+INSTAGRAM_STANDAARD_PER_DAG = {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 1, 6: 2}
 # Dagen waarop Instagram post (ma-vr sinds 24-11). Andere dagen (weekend): stories, aantal zelf te kiezen (sinds 28-11).
 INSTAGRAM_POSTDAGEN = {0, 1, 2, 3, 4}
 
