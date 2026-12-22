@@ -80,6 +80,21 @@ REGIO = {
     "LELYSTAD", "ALMERE BUITEN", "ALMERE HAVEN", "ALMERE STAD", "ALMERE POORT",
 }
 
+# Ronde 4 (22-12-2026): Utrecht en omgeving + Leiden/Den Haag (--regio utrecht-zh).
+REGIO_UTRECHT_ZH = {
+    "UTRECHT", "AMERSFOORT", "ZEIST", "NIEUWEGEIN", "HOUTEN", "IJSSELSTEIN", "WOERDEN",
+    "MAARSSEN", "MAARSSENBROEK", "DE BILT", "BILTHOVEN", "BUNNIK", "VLEUTEN", "DE MEERN",
+    "VIANEN", "MONTFOORT", "BREUKELEN", "SOEST", "SOESTERBERG", "BAARN", "LEUSDEN",
+    "DRIEBERGEN-RIJSENBURG", "DOORN", "VEENENDAAL", "WIJK BIJ DUURSTEDE", "MIJDRECHT",
+    "WILNIS", "VINKEVEEN", "NIEUWERSLUIS", "HOOGLAND",
+    "LEIDEN", "LEIDERDORP", "OEGSTGEEST", "VOORSCHOTEN", "KATWIJK", "NOORDWIJK", "LISSE",
+    "HILLEGOM", "SASSENHEIM", "NOORDWIJKERHOUT", "WARMOND", "ALPHEN AAN DEN RIJN",
+    "WASSENAAR", "DEN HAAG", "'S-GRAVENHAGE", "S-GRAVENHAGE", "SCHEVENINGEN", "RIJSWIJK",
+    "VOORBURG", "LEIDSCHENDAM", "NOOTDORP", "PIJNACKER", "ZOETERMEER", "DELFT",
+    "WATERINGEN", "NAALDWIJK", "MONSTER", "HONSELERSDIJK", "DE LIER", "BERKEL EN RODENRIJS",
+}
+REGIOS = {"amsterdam": REGIO, "utrecht-zh": REGIO_UTRECHT_ZH}
+
 # Banken, verzekeraars, franchiseketens en grote groepen: niet bellen.
 KETENS = re.compile(
     r"rabo|abn|\bing\b|hypotheker|van bruggen|huis ?& ?hypotheek|hypotheekshop|veldsink|"
@@ -169,7 +184,7 @@ def cmd_seh(args):
             cache[_norm(x["name"])] = x.get("url", "")
     per_kantoor = collections.defaultdict(list)
     for r in alle:
-        if r["plaats"].upper() in REGIO and r["kantoor"]:
+        if r["plaats"].upper() in REGIOS[args.regio] and r["kantoor"]:
             per_kantoor[_norm(r["kantoor"])].append(r)
     cands, weg = [], collections.Counter()
     for k, advs in per_kantoor.items():
@@ -235,9 +250,14 @@ def streng(url):
     return None
 
 
-def check(c):
+def check(c, alleen06=False):
     """Website checken; valt terug op SEH-gegevens als de site niets geeft."""
-    if c.get("url"):
+    if not c.get("url") and alleen06 and (c.get("seh_telefoon") or "").replace(" ", "").startswith("06"):
+        # Ronde 3-afspraak: geen website maar wel een 06 uit het register = bellen, grootte checken bij bellen.
+        r = {"name": c["name"], "url": "", "city": c.get("city", ""), "bron": c.get("bron", ""),
+             "status": "qualified", "email": "", "telefoon": "", "mobiel": False, "eigenaar": "",
+             "grootte": "onbekend", "groot": False, "zonder_site": True}
+    elif c.get("url"):
         r = sa.check_one(c)
         if r["status"] == "qualified" or r.get("reason", "").startswith("geen telefoon"):
             reden = streng(c["url"])
@@ -321,6 +341,8 @@ def build_row(r):
         notities.append("Telefoon is mobiel (06).")
     if r.get("groot"):
         notities.append("Let op: mogelijk groter kantoor, check vóór bellen.")
+    if r.get("zonder_site"):
+        notities.append("Geen website: grootte niet gecontroleerd, check bij bellen.")
     return [r["name"], r["city"], r["url"], r.get("eigenaar", ""), r.get("telefoon", ""),
             r.get("email", ""), r.get("grootte", ""), "", "", "", "", " ".join(notities)]
 
@@ -348,7 +370,7 @@ def cmd_verify(args):
 
     results = []
     with ThreadPoolExecutor(args.workers) as ex:
-        for fut in as_completed([ex.submit(check, c) for c in nieuw]):
+        for fut in as_completed([ex.submit(check, c, args.alleen06) for c in nieuw]):
             results.append(fut.result())
 
     qualified, seen_e = [], set()
@@ -361,6 +383,9 @@ def cmd_verify(args):
             continue
         if r["groot"]:
             r.update(status="dropped", reason="te groot volgens site")
+            continue
+        if args.alleen06 and not r.get("mobiel"):
+            r.update(status="dropped", reason="geen 06-nummer")
             continue
         if e:
             seen_e.add(e)
@@ -411,10 +436,13 @@ def main():
     s = sub.add_parser("seh")
     s.add_argument("--output", default=str(WORKSPACE_ROOT / ".tmp" / "hyp_candidates.json"))
     s.add_argument("--pauze", type=float, default=1.5, help="seconden tussen profielverzoeken")
+    s.add_argument("--regio", choices=sorted(REGIOS), default="amsterdam")
     v = sub.add_parser("verify")
     v.add_argument("candidates_file")
     v.add_argument("--append", action="store_true")
     v.add_argument("--max", type=int, default=0)
+    v.add_argument("--alleen06", action="store_true",
+                   help="alleen kantoren met een 06-nummer; zonder website mag dan ook (grootte niet gecontroleerd)")
     v.add_argument("--workers", type=int, default=6)
     v.add_argument("--output", default=str(WORKSPACE_ROOT / ".tmp" / "source_hyp_results.json"))
     args = ap.parse_args()
