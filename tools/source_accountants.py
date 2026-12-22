@@ -75,7 +75,7 @@ PERSOON_OMGEKEERD_RE = re.compile(
 )
 IK_BEN_RE = re.compile(r"(?i:mijn naam is|ik ben|my name is)\s+" + NAAM)
 PLACEHOLDER_RE = re.compile(
-    r"john@doe|jouw@|your@|naam@|voorbeeld@|email@email|info@domein|support@jouwweb|@bedrijf.nl|123456|(\d)\1{5}", re.I
+    r"john@doe|jouw@|your@|naam@|user@domain|@domain\.com|@example\.|voorbeeld@|email@email|info@domein|support@jouwweb|@bedrijf.nl|123456|(\d)\1{5}", re.I
 )
 EIGENAAR_RE = re.compile(r"eigena|directeur|directrice|oprichte|vennoot|managing partner", re.I)
 EMAIL_HASH_RE = re.compile(r"^[0-9a-f]{20,}@")  # versleuteld/anti-spam adres, onbruikbaar
@@ -86,6 +86,36 @@ NAAM_STOPWOORDEN = {
     "google", "maps", "jaarrekeningen", "aangifte", "inkomstenbelasting", "boekhouder",
     "besloten", "grondlegger", "directie", "algemeen", "accountant", "advies",
 }
+NAAM_RUIS = re.compile(
+    r"\b(administratiekantoor|administratiebureau|administraties?|administratief|boekhoudkantoor|"
+    r"boekhouding|boekhouders?|accountantskantoor|accountants?|belastingadvies|belastingadviseurs?|"
+    r"kantoor|advies|adviseurs?|financi[eë]n|financial|services|diensten|b\.?\s?v\.?|v\.?o\.?f\.?|"
+    r"en|&|de|het|the)\b",
+    re.I,
+)
+
+
+FREEMAIL = {"gmail.com", "hotmail.com", "outlook.com", "live.nl", "live.com", "hotmail.nl",
+            "outlook.nl", "ziggo.nl", "kpnmail.nl", "planet.nl", "icloud.com", "yahoo.com", "xs4all.nl"}
+
+
+def naam_kern(naam):
+    """Kern van een kantoornaam voor dedup: 'Administratiekantoor Jansen B.V.' -> 'jansen'."""
+    k = NAAM_RUIS.sub(" ", naam.lower())
+    k = re.sub(r"[^a-z0-9à-ÿ]", "", k)
+    return k if len(k) >= 4 else naam.lower().strip()
+
+
+def tel_kern(tel):
+    """Alleen cijfers, +31/0031 -> 0. Leeg bij te kort."""
+    d = re.sub(r"\D", "", tel or "")
+    if d.startswith("0031"):
+        d = "0" + d[4:]
+    elif d.startswith("31") and len(d) == 11:
+        d = "0" + d[2:]
+    return d if len(d) >= 9 else ""
+
+
 AANTAL_RE = re.compile(
     r"(?:team\s+van|met)\s+(\d{1,3})\s+(?:medewerkers|collega'?s|professionals|mensen|specialisten)|"
     r"(\d{1,3})\s+(?:medewerkers|collega'?s|professionals)\b",
@@ -153,6 +183,8 @@ def check_one(c):
     combined = "\n".join(pages)
 
     email = extract_email(PLACEHOLDER_RE.sub(" ", combined))
+    if email:
+        email = re.sub(r"^(%20|\s)+", "", email)
     if email and (PLACEHOLDER_RE.search(email) or EMAIL_HASH_RE.search(email)):
         email = None
     telefoon, mobiel = None, False
@@ -207,17 +239,24 @@ def get_existing(service, sheet_id):
     rng = f"{SH}A:F"
     assert rng.startswith(SH)
     rows = service.spreadsheets().values().get(spreadsheetId=sheet_id, range=rng).execute().get("values", [])
-    names, domains, emails = set(), set(), set()
+    names, domains, emails, phones = set(), set(), set(), set()
     for row in rows[1:]:
         row = row + [""] * (6 - len(row))
         if row[0].strip():
             names.add(row[0].strip().lower())
+            names.add(naam_kern(row[0]))
         d = normalize_domain(row[2])
         if d:
             domains.add(d)
-        if row[5].strip():
-            emails.add(row[5].strip().lower())
-    return names, domains, emails, len(rows)
+        # E-mailcel kan meerdere adressen bevatten ("a@x.nl / b@x.nl")
+        for e in re.findall(r"[\w.+\-]+@[\w\-]+\.[\w.\-]+", row[5].lower()):
+            emails.add(e)
+            if e.split("@", 1)[1] not in FREEMAIL:
+                domains.add(e.split("@", 1)[1])  # maildomein telt ook als website-domein
+        for t in re.split(r"[/,;]| of ", row[4]):
+            if tel_kern(t):
+                phones.add(tel_kern(t))
+    return names, domains, emails, phones, len(rows)
 
 
 def build_row(r):
@@ -247,18 +286,22 @@ def main():
     if args.append:
         ensure_tab(service, sheet_id)
     try:
-        names, domains, emails, n_rows = get_existing(service, sheet_id)
+        names, domains, emails, phones, n_rows = get_existing(service, sheet_id)
     except Exception:
-        names, domains, emails, n_rows = set(), set(), set(), 0  # tab bestaat nog niet (dry-run)
+        if args.append:
+            raise  # nooit schrijven zonder dedup-basis
+        names, domains, emails, phones, n_rows = set(), set(), set(), set(), 0
 
     nieuw, dubbel = [], []
     seen_n, seen_d = set(), set()
     for c in cands:
         n, d = c["name"].strip().lower(), normalize_domain(c.get("url", ""))
-        if n in names or n in seen_n or (d and (d in domains or d in seen_d)):
+        k = naam_kern(c["name"])
+        if n in names or k in names or n in seen_n or k in seen_n or (d and (d in domains or d in seen_d)):
+            c["reden_dubbel"] = "naam of website staat al in sheet (of dubbel in invoer)"
             dubbel.append(c)
             continue
-        seen_n.add(n)
+        seen_n.update({n, k})
         if d:
             seen_d.add(d)
         nieuw.append(c)
@@ -269,16 +312,22 @@ def main():
         for fut in as_completed([ex.submit(check_one, c) for c in nieuw]):
             results.append(fut.result())
 
-    qualified, seen_e = [], set()
+    qualified, seen_e, seen_t = [], set(), set()
     for r in results:
         if r["status"] != "qualified":
             continue
         e = r["email"].lower()
-        if e and (e in emails or e in seen_e):
-            r.update(status="dropped", reason="e-mailadres staat al in de sheet")
+        t = tel_kern(r.get("telefoon", ""))
+        if e and (e in emails or e in seen_e or (e.split("@", 1)[1] in domains and e.split("@", 1)[1] not in FREEMAIL)):
+            r.update(status="dropped", reason="e-mailadres of maildomein staat al in de sheet")
+            continue
+        if t and (t in phones or t in seen_t):
+            r.update(status="dropped", reason="telefoonnummer staat al in de sheet")
             continue
         if e:
             seen_e.add(e)
+        if t:
+            seen_t.add(t)
         qualified.append(r)
     dropped = [r for r in results if r["status"] == "dropped"]
 
