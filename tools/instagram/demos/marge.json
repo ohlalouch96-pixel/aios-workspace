@@ -1,0 +1,164 @@
+{
+ "demo": "marge",
+ "kleurenset": "groen",
+ "hook": "Stop quoting jobs without knowing your profit.",
+ "stappen": [
+  {
+   "doe": "wacht",
+   "s": 20.9
+  }
+ ],
+ "stem": ".tmp/instagram/marge_stem.wav",
+ "muziek_mix": [],
+ "geluid": [
+  {
+   "s": "swoosh",
+   "t": 2.5,
+   "vol": 0.2
+  },
+  {
+   "s": "swoosh",
+   "t": 5.95,
+   "vol": 0.2
+  },
+  {
+   "s": "swoosh",
+   "t": 7.95,
+   "vol": 0.2
+  },
+  {
+   "s": "swoosh",
+   "t": 10.5,
+   "vol": 0.2
+  },
+  {
+   "s": "swoosh",
+   "t": 14.0,
+   "vol": 0.2
+  },
+  {
+   "s": "swoosh",
+   "t": 16.6,
+   "vol": 0.2
+  },
+  {
+   "s": "swoosh",
+   "t": 18.2,
+   "vol": 0.2
+  },
+  {
+   "s": "ding",
+   "t": 0.2,
+   "hz": 1047,
+   "vol": 0.3
+  },
+  {
+   "s": "klok",
+   "van": 1.9,
+   "tot": 2.4,
+   "elke": 0.12,
+   "vol": 0.2
+  },
+  {
+   "s": "plop",
+   "t": 4.08,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 4.76,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 5.3,
+   "vol": 0.3
+  },
+  {
+   "s": "klok",
+   "van": 6.2,
+   "tot": 7.4,
+   "elke": 0.1,
+   "vol": 0.2
+  },
+  {
+   "s": "check",
+   "t": 7.4,
+   "vol": 0.4
+  },
+  {
+   "s": "klap",
+   "t": 8.31,
+   "vol": 0.3
+  },
+  {
+   "s": "klap",
+   "t": 8.9,
+   "vol": 0.3
+  },
+  {
+   "s": "stempel",
+   "t": 10.32,
+   "vol": 0.7
+  },
+  {
+   "s": "klik",
+   "t": 10.9,
+   "vol": 0.5
+  },
+  {
+   "s": "klik",
+   "t": 11.35,
+   "vol": 0.5
+  },
+  {
+   "s": "klok",
+   "van": 12.55,
+   "tot": 13.4,
+   "elke": 0.07,
+   "vol": 0.25
+  },
+  {
+   "s": "kassa",
+   "t": 13.45,
+   "vol": 0.4
+  },
+  {
+   "s": "plop",
+   "t": 14.2,
+   "vol": 0.3
+  },
+  {
+   "s": "plop",
+   "t": 14.45,
+   "vol": 0.3
+  },
+  {
+   "s": "ding",
+   "t": 16.0,
+   "hz": 1319,
+   "vol": 0.4
+  },
+  {
+   "s": "klik",
+   "t": 16.9,
+   "vol": 0.9
+  },
+  {
+   "s": "chime",
+   "t": 16.95,
+   "vol": 0.35
+  },
+  {
+   "s": "klik",
+   "t": 19.7,
+   "vol": 0.9
+  },
+  {
+   "s": "ding",
+   "t": 19.78,
+   "hz": 1568,
+   "vol": 0.45
+  }
+ ]
+}

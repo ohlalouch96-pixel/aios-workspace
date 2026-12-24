@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reel: stop quoting without knowing your profit</title>
+<style>
+/* Vervanger van #70 (24-12): Oussama vond de schermopname van de calculatietool "statisch, saai". Zelfde onderwerp
+   (marge kennen vóór de offerte, fictieve dakdekker), nu als Eric-uitlegvideo in het recept van #31/#49.
+   Fictieve bedragen die kloppen: offerte $4,800 = materiaal 2,600 + uren 1,200 + 1,000 extra; materiaal +500 en
+   2 uur extra (+500) = winst 0. Calculator: kosten $4,160 x 25% marge = prijs $5,200, winst $1,040. Logo navy (20-12). */
+@font-face { font-family: Inter; font-weight: 100 900; src: url('../fonts/inter-latin.woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; color: #fff;
+  background: radial-gradient(ellipse 85% 55% at 50% 48%, #1D4A3A 0%, #153B2E 58%, #0B2219 100%); }
+.sc { position: absolute; inset: 0; opacity: 0; transform-origin: 540px 900px; }
+.kop { position: absolute; left: 60px; width: 960px; text-align: center; font: 900 84px/1.15 Inter; letter-spacing: -.04em; }
+.kop .w { display: inline-block; opacity: 0; }
+.g { color: #B6F36B; } .r { color: #FF5A4F; } .y { color: #FFD84D; }
+.kaart { position: absolute; background: #fff; color: #153B2E; border-radius: 34px; box-shadow: 0 40px 80px rgba(0,0,0,.4); opacity: 0; }
+.offerte { left: 190px; width: 700px; top: 720px; padding: 44px 50px; }
+.offerte small { display: block; font: 800 28px Inter; letter-spacing: .16em; color: #6E8A7D; }
+.offerte b { display: block; font: 900 150px/1.05 Inter; letter-spacing: -.04em; margin-top: 8px; }
+.offerte .pw { margin-top: 18px; font: 800 40px Inter; display: flex; justify-content: space-between; border-top: 3px dashed #DCE5DF; padding-top: 22px; }
+.wolk { position: absolute; left: 140px; width: 800px; top: 640px; height: 640px; border-radius: 300px; background: rgba(255,255,255,.07); border: 3px dashed #2A5C49; opacity: 0; }
+.gok { position: absolute; left: 230px; width: 620px; padding: 26px 34px; border-radius: 26px; background: #1D4A3A; border: 2px solid #2A5C49; font: 800 42px Inter; display: flex; justify-content: space-between; opacity: 0; }
+.gok i { font-style: normal; color: #FFD84D; }
+.dak { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 260px; opacity: 0; }
+.bar { position: absolute; left: 160px; width: 760px; height: 60px; border-radius: 30px; background: #0E2A20; overflow: hidden; opacity: 0; }
+.bar i { display: block; height: 100%; background: #B6F36B; border-radius: 30px; }
+.blab { position: absolute; left: 0; right: 0; text-align: center; font: 800 36px Inter; letter-spacing: .14em; color: #9DB5A8; opacity: 0; }
+.stapel { position: absolute; left: 200px; width: 680px; top: 640px; height: 820px; }
+.blok { position: absolute; left: 0; right: 0; border-radius: 22px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; font: 800 38px Inter; opacity: 0; transition: none; }
+.calc { left: 150px; width: 780px; top: 640px; padding: 20px 0 30px; }
+.calc .hd { padding: 26px 40px; font: 900 34px Inter; color: #153B2E; border-bottom: 2px solid #EEF2EF; }
+.calc .rij { display: flex; justify-content: space-between; align-items: center; padding: 26px 40px; border-bottom: 2px solid #EEF2EF; font: 700 38px Inter; }
+.calc .rij span:first-child { color: #6E8A7D; font-size: 30px; font-weight: 800; letter-spacing: .06em; }
+.calc .wv { min-width: 230px; text-align: right; }
+.slider { width: 230px; height: 14px; border-radius: 7px; background: #E3EADD; position: relative; }
+.slider i { position: absolute; left: 0; top: 0; height: 100%; background: #3E9B4F; border-radius: 7px; }
+.slider b { position: absolute; top: -14px; width: 42px; height: 42px; border-radius: 50%; background: #3E9B4F; margin-left: -21px; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+.winst { margin: 26px 40px 0; padding: 28px 34px; border-radius: 24px; background: #B6F36B; color: #153B2E; display: flex; justify-content: space-between; align-items: center; font: 900 46px Inter; opacity: 0; }
+.twee { position: absolute; left: 110px; right: 110px; top: 760px; display: flex; gap: 30px; }
+.twee .kaart { position: relative; flex: 1; padding: 40px 36px; }
+.twee small { display: block; font: 800 26px Inter; letter-spacing: .14em; color: #6E8A7D; }
+.twee b { display: block; font: 900 92px/1.1 Inter; letter-spacing: -.03em; margin-top: 12px; }
+.knop { position: absolute; left: 240px; width: 600px; top: 900px; background: #B6F36B; color: #153B2E; text-align: center; border-radius: 60px; padding: 40px; font: 900 56px Inter; opacity: 0; }
+.volg { position: absolute; left: 190px; width: 700px; top: 1180px; background: #fff; color: #153B2E; text-align: center; border-radius: 60px; padding: 34px; font: 900 50px Inter; opacity: 0; }
+.hand { position: absolute; font-size: 120px; opacity: 0; }
+.logo { position: absolute; left: 0; right: 0; top: 1560px; display: flex; justify-content: center; align-items: center; gap: 14px; font: 700 30px Inter; color: rgba(255,255,255,.8); }
+#flits { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div style="display:none"><div id="camera"><div id="desk"></div></div></div>
+<div id="scenes"></div>
+<div class="logo"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#17345F"/><path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#3D6AA8" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="8" cy="36" r="2.8" fill="#3D6AA8"/><circle cx="36" cy="8" r="2.8" fill="#3D6AA8"/></svg>@insightance.ai</div>
+<div id="flits"></div>
+<script src="_demo.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const k = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+const uit = (p) => 1 - Math.pow(1 - p, 3);
+const veer = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos(p * 9.5);
+const pop = (el, t, a, van = 0.55, d = 0.28) => { const p = veer(k(t, a, d)); el.style.opacity = t >= a ? 1 : 0; el.style.transform = `scale(${van + (1 - van) * p})`; };
+const schuif = (el, t, a, dx = 0, dy = 40, d = 0.3) => { const p = uit(k(t, a, d)); el.style.opacity = t >= a ? p : 0; el.style.transform = `translate(${(1 - p) * dx}px, ${(1 - p) * dy}px)`; };
+const geld = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+const SC = {
+  a: [0, 2.5, "Stop quoting jobs ~ without knowing your |profit.|g", "top:300px"],
+  b: [2.5, 5.95, "Priced in his |head.|y", "top:300px"],
+  c: [5.95, 7.95, "Sounds fine. ~ Until the job is |done.|r", "top:300px"],
+  d: [7.95, 10.5, "Materials went up. ~ Two extra |hours.|r", "top:300px"],
+  e: [10.5, 14.0, "He enters the |measurements,|g ~ picks the |material.|g", "top:300px;font-size:76px"],
+  f: [14.0, 16.6, "Profit first. ~ |Price|g second.", "top:300px"],
+  g: [16.6, 18.2, "One |click.|g", "top:300px;font-size:110px"],
+  m: [18.2, 99, "Follow for AI ~ without the |hype.|g", "top:700px;font-size:96px"],
+};
+const inhoud = {
+  a: `<div class="kaart offerte" id="ao"><small>QUOTE · ROOF REPAIR</small><b>$4,800</b><div class="pw"><span>Your profit</span><span id="aq" class="r">?</span></div></div>`,
+  b: `<div class="wolk" id="bw"></div>
+      <div class="gok" id="bg0" style="top:760px"><span>Materials</span><i>~ $2,600</i></div>
+      <div class="gok" id="bg1" style="top:900px"><span>Hours</span><i>~ $1,200</i></div>
+      <div class="gok" id="bg2" style="top:1040px"><span>A little extra</span><i>~ $1,000</i></div>`,
+  c: `<div class="dak" id="cd">🏠</div><div class="bar" id="cb" style="top:1120px"><i id="cbi"></i></div><div class="blab" id="cl" style="top:1210px">JOB DONE ✓</div>`,
+  d: `<div class="stapel" id="ds">
+        <div class="blok" id="d1" style="background:#E3EADD;color:#153B2E"><span>Materials</span><span id="d1v">$2,600</span></div>
+        <div class="blok" id="d2" style="background:#CFE0D6;color:#153B2E"><span>Hours</span><span id="d2v">$1,200</span></div>
+        <div class="blok" id="d3" style="background:#B6F36B;color:#153B2E"><span>Profit</span><span id="d3v">$1,000</span></div>
+      </div><div class="blab" id="dl" style="top:1460px">THE QUOTE STAYS $4,800</div>`,
+  e: `<div class="kaart calc" id="ec"><div class="hd">🧮 Job calculator · Roof repair</div>
+      <div class="rij"><span>ROOF AREA</span><span class="wv" id="e1"></span></div>
+      <div class="rij"><span>MATERIAL</span><span class="wv" id="e2"></span></div>
+      <div class="rij"><span>MARGIN</span><span class="wv" style="display:flex;align-items:center;gap:22px;justify-content:flex-end"><span class="slider"><i id="e3i"></i><b id="e3b"></b></span><span id="e3">0%</span></span></div>
+      <div class="winst" id="ew"><span>Your profit</span><span id="ewv">$0</span></div></div>`,
+  f: `<div class="twee"><div class="kaart" id="f1"><small>YOU SEE</small><b class="g" style="color:#3E9B4F">$1,040</b><small style="margin-top:10px">PROFIT</small></div>
+      <div class="kaart" id="f2"><small>CUSTOMER SEES</small><b id="f2v">—</b><small style="margin-top:10px">PRICE</small></div></div>`,
+  g: `<div class="knop" id="gk">Send quote →</div><div class="hand" id="gh" style="left:700px;top:1000px">👆</div>`,
+  m: `<div class="volg" id="mv">Follow @insightance.ai</div><div class="hand" id="mh" style="left:700px;top:1260px">👆</div>`,
+};
+const KOP2 = { b: [4.0, "Materials, hours, ~ a little |extra.|y", "top:300px"], d: [9.5, "The profit? |Gone.|r", "top:300px"], e: [11.95, "And sets his |margin.|g", "top:300px"] };
+$("scenes").innerHTML = Object.entries(SC).map(([id, [, , kop, stijl]]) =>
+  `<div class="sc" id="${id}"><div class="kop" data-k="${kop}" style="${stijl}"></div>${KOP2[id] ? `<div class="kop k2" data-k="${KOP2[id][1]}" style="${KOP2[id][2]}"></div>` : ""}${inhoud[id]}</div>`).join("");
+
+const WOORDTIJD = { a: [0.28, 0.49, 0.81, 1.25, 1.6, 1.85, 2.01], b: [3.06, 3.3, 3.54, 3.76], b2: [4.08, 4.76, 5.22, 5.28, 5.48],
+  c: [6.06, 6.19, 6.75, 7.0, 7.09, 7.27, 7.43], d: [8.16, 8.31, 8.47, 8.76, 8.89, 9.16], d2: [9.58, 9.77, 10.32], e: [10.6, 10.75, 10.9, 11.14, 11.29, 11.35], e2: [12.0, 12.19, 12.34],
+  f: [14.12, 14.45, 15.74, 16.07], g: [16.76, 16.83], m: [18.31, 18.42, 18.72, 19.26, 19.44, 19.55] };
+const KOP = {};
+document.querySelectorAll(".kop").forEach((el) => {
+  const sid = el.closest(".sc").id, id = sid + (el.classList.contains("k2") ? "2" : ""), w = [];
+  el.dataset.k.split(/\s+/).forEach((d) => { if (d === "~") w.push({ br: 1 }); else { const m = d.match(/^\|(.+)\|([gry])$/); w.push(m ? { w: m[1], c: m[2] } : { w: d }); } });
+  const sam = []; for (let i = 0; i < w.length; i++) { const x = w[i]; if (x.w && x.w.startsWith("|")) { let s = x.w.slice(1), c; while (!c) { const n = w[++i]; const m = n.w.match(/^(.+)\|([gry])$/); if (m) { s += " " + m[1]; c = m[2]; } else s += " " + n.w; } sam.push({ w: s, c }); } else sam.push(x); }
+  el.innerHTML = sam.map((x) => x.br ? "<br>" : `<span class="w${x.c ? " " + x.c : ""}">${x.w}</span>`).join(" ");
+  const a = SC[sid][0], tijden = WOORDTIJD[id];
+  KOP[id] = [...el.querySelectorAll(".w")].map((s, i) => [s, tijden ? tijden[Math.min(i, tijden.length - 1)] : a + 0.04 + i * 0.07]);
+});
+
+function zet(t) {
+  Object.entries(SC).forEach(([id, [a, e]]) => {
+    const el = $(id), aan = t >= a && t < e; el.style.opacity = aan ? 1 : 0;
+    el.style.transform = `scale(${(1.05 - 0.05 * uit(k(t, a, 0.25))) * (1 + 0.02 * k(t, a, Math.min(e, 22) - a))})`;
+    [id, id + "2"].forEach((kid) => (KOP[kid] || []).forEach(([w, ta]) => pop(w, t, ta, 0.6, 0.22)));
+    if (KOP2[id]) el.querySelector(".kop").style.visibility = t >= KOP2[id][0] ? "hidden" : "visible";
+  });
+  const cut = Object.values(SC).map((x) => x[0]).filter((x) => x > 0).find((x) => t >= x && t < x + 0.06);
+  $("flits").style.opacity = cut !== undefined ? 0.12 * (1 - (t - cut) / 0.06) : 0;
+
+  // a: offerte, winst "?" knippert
+  pop($("ao"), t, 0.15, 0.8, 0.3); $("aq").style.opacity = t >= 1.9 ? 0.4 + 0.6 * Math.abs(Math.sin((t - 1.9) * 7)) : 0.25;
+  // b: gedachtewolk, drie schattingen op Erics woorden
+  pop($("bw"), t, 2.6, 0.85, 0.35); [4.08, 4.76, 5.3].forEach((a, i) => schuif($(`bg${i}`), t, a, 0, 40, 0.25));
+  // c: klus loopt, voortgangsbalk vol, "job done"
+  pop($("cd"), t, 6.0, 0.6, 0.3); $("cb").style.opacity = t >= 6.1 ? 1 : 0; $("cbi").style.width = `${100 * uit(k(t, 6.2, 1.2))}%`; schuif($("cl"), t, 7.4, 0, 20);
+  // d: kosten groeien, winst smelt naar $0
+  { const top = 0, h = 760, tot = 4800, mat = 2600 + 500 * uit(k(t, 8.31, 0.4)), uren = 1200 + 500 * uit(k(t, 8.9, 0.4)), w = Math.max(0, tot - mat - uren);
+    const blokken = [["d1", mat], ["d2", uren], ["d3", w]]; let y = top;
+    blokken.forEach(([id, v], i) => { const hh = h * v / tot; $(id).style.top = `${y}px`; $(id).style.height = `${Math.max(hh, 0)}px`; $(id).style.opacity = t >= 8.0 + i * 0.08 ? (id === "d3" && hh < 4 ? 0 : 1) : 0; y += hh + (hh > 2 ? 8 : 0); });
+    $("d1v").textContent = geld(mat); $("d2v").textContent = geld(uren); $("d3v").textContent = geld(w);
+    $("d3").style.background = w < 600 ? "#FF5A4F" : "#B6F36B"; $("d3").style.color = w < 600 ? "#fff" : "#153B2E"; schuif($("dl"), t, 8.1, 0, 20);
+    if (t >= 10.32) { $("d3").style.opacity = 1; $("d3").style.height = "70px"; $("d3").style.top = `${y}px`; $("d3v").textContent = "$0"; } }
+  // e: calculator vult zich, marge-schuif, winst telt op
+  pop($("ec"), t, 10.55, 0.85, 0.3);
+  $("e1").textContent = t >= 10.9 ? "120 m²" : ""; $("e2").textContent = t >= 11.35 ? "Clay tiles" : "";
+  { const p = uit(k(t, 12.1, 0.6)); $("e3").textContent = `${Math.round(25 * p)}%`; $("e3i").style.width = `${50 * p}%`; $("e3b").style.left = `${50 * p}%`; }
+  pop($("ew"), t, 12.5, 0.8, 0.3); $("ewv").textContent = geld(1040 * uit(k(t, 12.55, 0.9)));
+  // f: jij ziet de winst, de klant pas daarna de prijs
+  pop($("f1"), t, 14.2, 0.7, 0.3); pop($("f2"), t, 14.45, 0.7, 0.3); $("f2v").textContent = t >= 16.0 ? "$5,200" : "—";
+  if (t >= 16.0) $("f2").style.transform = `scale(${1 + 0.08 * (1 - k(t, 16.0, 0.3))})`;
+  // g: knop, duim tikt op "click", wordt "Sent"
+  pop($("gk"), t, 16.65, 0.7, 0.25); schuif($("gh"), t, 16.7, 120, 160, 0.2);
+  const klik = t >= 16.9; $("gk").textContent = klik ? "✓ Quote sent" : "Send quote →"; $("gk").style.background = klik ? "#fff" : "#B6F36B";
+  if (klik) $("gk").style.transform = `scale(${1 - 0.06 * (1 - k(t, 16.9, 0.25))})`;
+  // m: volgknop
+  pop($("mv"), t, 18.6, 0.6, 0.3); schuif($("mh"), t, 19.1, 120, 160, 0.35);
+  const tik = t >= 19.7; $("mv").textContent = tik ? "✓ Following" : "Follow @insightance.ai"; $("mv").style.background = tik ? "#B6F36B" : "#fff";
+  if (tik) $("mv").style.transform = `scale(${1 - 0.06 * (1 - k(t, 19.7, 0.25))})`;
+}
+document.fonts.ready.then(() => zet(0));
+animeer(22000, () => zet(window.__klok / 1000));
+window.__hook = function () {};
+zet(0);
+</script>
+</body></html>
