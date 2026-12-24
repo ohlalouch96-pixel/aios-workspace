@@ -211,3 +211,4 @@ Bij elke nieuwe versie:
   4. Nobody talks about how many "not now"s it takes to get one "yes".
   5. Night shifts taught me one thing about business: if it can go wrong at 3 AM, write the protocol at 3 PM.
   6. Most business owners don't need AI. They need one less thing that depends on them.
+- **Onderwerpen op pauze (24-12):** facturen/betalingsherinneringen en cart recovery (Oussama: "daar praten we iedere post over"). `wachtrij.ONDERWERP_PAUZE` filtert bronnen, diensten (Abandoned Cart Email Agent, AI Invoicing System) en demo's (factuur, rekentool); de prompt verbiedt ze ook als voorbeeld. Pauze opheffen = regel aanpassen in `tools/instagram/wachtrij.py`.
