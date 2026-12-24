@@ -18,6 +18,7 @@ Gebruik (CLI):
 import argparse
 import json
 import random
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -140,6 +141,15 @@ def recente_hashtags(conn, n=3):
     return [json.loads(r[0]) for r in rows]
 
 
+# Onderwerpen op pauze (besluit Oussama 24-12: "invoices en cart recovery, dat is nou wel klaar, daar praten we iedere post over").
+# Geen bron, dienst of demo die hierover gaat; ook niet als voorbeeld in teksten. Weghalen = pauze voorbij.
+ONDERWERP_PAUZE = re.compile(r"invoice|factuur|facturen|abandon|\bcart\b|winkelwagen|checkout|unpaid|late payment|betalingsherinner", re.I)
+
+
+def op_pauze(*teksten):
+    return bool(ONDERWERP_PAUZE.search(" ".join(str(t or "") for t in teksten)))
+
+
 def volgende(conn, pijler=None):
     """Een willekeurig onderwerp dat nog niet gebruikt is (geen vaste volgorde, besluit 20-11; de bron bevat zowel
     geplaatste als nog geplande LinkedIn-posts). Zonder pijler: de carrousel-pijler die het langst niet aan de beurt was."""
@@ -149,10 +159,11 @@ def volgende(conn, pijler=None):
             if p in laatst:
                 laatst[p] = pid
         pijler = min(laatst, key=laatst.get)
-    return conn.execute("""
+    rijen = conn.execute("""
         SELECT id, pijler, titel, tekst FROM instagram_bron
         WHERE pijler = ? AND id NOT IN (SELECT bron_id FROM instagram_posts WHERE bron_id IS NOT NULL AND status != 'overgeslagen')
-        ORDER BY RANDOM() LIMIT 1""", (pijler,)).fetchone()
+        ORDER BY RANDOM()""", (pijler,)).fetchall()
+    return next((r for r in rijen if not op_pauze(r[2], r[3])), None)
 
 
 def opslaan(conn, spec_pad):

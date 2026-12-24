@@ -43,7 +43,8 @@ def gebruikt(conn):
 
 
 def volgende(conn):
-    alle, telling = diensten(), gebruikt(conn)
+    from wachtrij import op_pauze
+    alle, telling = [d for d in diensten() if not op_pauze(d["naam"], d.get("wat"))], gebruikt(conn)  # onderwerpen op pauze overslaan (24-12)
     laatst = conn.execute("SELECT dienst FROM instagram_posts WHERE dienst IS NOT NULL AND status != 'overgeslagen' ORDER BY id DESC LIMIT 1").fetchone()
     vorige_cat = next((d["categorie"] for d in alle if laatst and d["naam"] == laatst[0]), None)
     minst = min(telling.get(d["naam"], 0) for d in alle)

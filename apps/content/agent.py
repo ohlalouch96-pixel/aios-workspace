@@ -218,6 +218,7 @@ def taalregels(aantal, verboden_tags):
     return (f"Hashtags: exactly {aantal}, relevant to this specific post, varied (not a fixed set). Do NOT use any of these from the previous post: "
             f"{', '.join(verboden_tags) or 'none'}. Caption: first sentence must stop the scroll (allowed to challenge, never untrue); then at most two short paragraphs (together max ~35 words; as short as possible, Oussama wants no walls of text) "
             "and one closing question or nudge. Keep it compact, no wall of text. Every sentence must follow logically from the one before: never refer to 'they', 'them' or a group that was not clearly introduced first. This also applies to slides and reel beats, read in order. Do NOT write the fixed sign-off line or the hashtags inside the caption; they are added automatically. "
+            "Never use invoices, payment reminders, late payments or abandoned carts / cart recovery as topic or example (the audience has seen enough of those); pick other everyday tasks. "
             "Music: one short line with the type and mood of background music that fits this content and colour, e.g. 'calm lo-fi beat, search: lofi chill'; empty string for images.")
 
 
@@ -697,8 +698,9 @@ def maak(conn, soort=None, zonder_stem=False):
         pid = opslaan(conn, "stem_video", spec, kleur, map_)
     elif soort == "demo_reel":
         recent = wachtrij.recente_kleuren(conn, 1)
-        opties = [d for d in DEMOS if not (recent and recent[0] in wachtrij.BLAUWIG and wachtrij.echte_kleur(d) in wachtrij.BLAUWIG)]
-        demo = laatst_gebruikt(conn, "demo_reel", opties or DEMOS)  # demo's hebben een vaste kleur: geen blauw na blauw
+        demos = [d for d in DEMOS if not wachtrij.op_pauze(d, (TOOLS / "demos" / f"{d}.json").read_text(encoding="utf-8"))]  # pauze-onderwerpen (24-12)
+        opties = [d for d in demos if not (recent and recent[0] in wachtrij.BLAUWIG and wachtrij.echte_kleur(d) in wachtrij.BLAUWIG)]
+        demo = laatst_gebruikt(conn, "demo_reel", opties or demos)  # demo's hebben een vaste kleur: geen blauw na blauw
         hook = kies_hook(conn, "demo_reel", "Source (a screen-recording demo, fictional business, real capability):\n"
                          + (TOOLS / "demos" / f"{demo}.json").read_text(encoding="utf-8")) if HOOKSTAP_AAN else None
         spec = schrijf(conn, "demo_reel", prompt_demo(demo, aantal, tags) + hook_instructie(hook, "demo_reel"), aantal, tags, hook=hook)
