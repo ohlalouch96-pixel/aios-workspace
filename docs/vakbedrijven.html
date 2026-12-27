@@ -1039,13 +1039,40 @@
   </section>
 </main>
 
-<footer>
+<style>
+  /* footer in kolommen (27-12-2026); btw-nummer e.d. als extra <span class="foot-reg"> in .foot-legal */
+  footer.fcol { padding-block: 56px 30px; }
+  .fcol a { color: rgba(255,255,255,.85); text-decoration: none; transition: color .2s; }
+  .fcol a:hover { color: #fff; }
+  .fcol-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
+  .fcol-brand .logo { display: inline-flex; }
+  .fcol-tag { margin: 14px 0 0; max-width: 250px; line-height: 1.55; color: rgba(255,255,255,.65); }
+  .fcol-h { margin: 0 0 14px; font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #9DBBE3; }
+  .fcol ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .fcol-off { color: rgba(255,255,255,.5); }
+  .fcol-soon { font-size: 11px; color: #9DBBE3; border: 1px solid rgba(157,187,227,.4); border-radius: 20px; padding: 1px 8px; margin-left: 6px; }
+  .fcol-bot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding-top: 20px; margin-top: 32px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: rgba(255,255,255,.55); }
+  .fcol-bot .foot-legal { display: inline-flex; flex-wrap: wrap; row-gap: 2px; }
+  .fcol-bot .foot-legal > span + span::before { content: "\00a0\00b7\00a0"; }
+  .fcol-bot a { color: rgba(255,255,255,.6); } .fcol-bot a:hover { color: #fff; text-decoration: underline; }
+  @media (max-width: 820px) {
+    .fcol-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; } .fcol-brand { grid-column: 1 / -1; }
+    .fcol-bot { flex-direction: column; text-align: center; gap: 10px; }
+    .fcol-bot .foot-legal { justify-content: center; }
+    .fcol-bot .foot-legal > span:first-child { flex-basis: 100%; }
+    .fcol-bot .foot-legal > span:first-child + span::before { content: none; }
+  }
+</style>
+<footer class="fcol">
   <div class="wrap">
-    <div class="foot-top">
-      <span class="logo" data-bar="#FFFFFF" data-curve="#9DBBE3"><span>Insightance</span></span>
-      <div class="foot-links"><a href="mailto:info@insightance.ai">info@insightance.ai</a><a href="https://wa.me/31653340362?text=Hoi%20Oussama%2C%20ik%20zag%20je%20website%20en%20ben%20benieuwd%20wat%20je%20voor%20mijn%20bedrijf%20kunt%20doen%2C%20bijvoorbeeld%20met%20offertes." target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/oussama-hlalouch-49915514a" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/insightance.ai" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="fcol-grid">
+      <div class="fcol-brand"><a href="index.html" aria-label="Insightance, naar de homepage"><span class="logo" data-bar="#FFFFFF" data-curve="#9DBBE3"><span>Insightance</span></span></a><p class="fcol-tag" data-i18n>AI-systemen die het handmatige werk uit je bedrijf halen.</p></div>
+      <div><p class="fcol-h" data-i18n>Diensten</p><ul><li><a href="automations.html">Automations</a></li><li><a href="resultaten.html"><span data-i18n>Resultaten</span></a></li><li><a href="demo.html">Demo</a></li></ul></div>
+      <div><p class="fcol-h" data-i18n>Voor wie</p><ul><li><a href="webshops.html"><span data-i18n>Voor webshops</span></a></li><li><a href="vakbedrijven.html"><span data-i18n>Voor vakbedrijven</span></a></li></ul></div>
+      <div><p class="fcol-h" data-i18n>Lezen</p><ul><li><a href="artikelen.html"><span data-i18n>Artikelen</span></a></li><li><span class="fcol-off">Blog</span><span class="fcol-soon" data-i18n>binnenkort</span></li></ul></div>
+      <div><p class="fcol-h">Contact</p><ul><li><a href="mailto:info@insightance.ai"><span data-i18n>E-mail</span></a></li><li><a href="https://wa.me/31653340362?text=Hoi%20Oussama%2C%20ik%20zag%20je%20website%20en%20ben%20benieuwd%20wat%20je%20voor%20mijn%20bedrijf%20kunt%20doen%2C%20bijvoorbeeld%20met%20offertes." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.linkedin.com/in/oussama-hlalouch-49915514a" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/insightance.ai" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     </div>
-    <div class="foot-bot"><span class="foot-legal"><span>© 2026 Insightance · Amsterdam</span><span class="foot-reg">KvK 42220238</span><span class="foot-reg">Btw NL005595038B50</span></span><nav class="foot-pages" aria-label="Footer"><a href="index.html">Home</a><a href="automations.html">Automations</a><a href="resultaten.html" data-i18n>Resultaten</a><a href="demo.html">Demo</a><a href="webshops.html" data-i18n>Voor webshops</a><a href="vakbedrijven.html" data-i18n>Voor vakbedrijven</a><a href="artikelen.html" data-i18n>Artikelen</a><a href="privacybeleid.html" data-i18n>Privacybeleid</a></nav></div>
+    <div class="fcol-bot"><span class="foot-legal"><span>© 2026 Insightance · Amsterdam</span><span class="foot-reg">KvK 42220238</span><span class="foot-reg">Btw NL005595038B50</span></span><a href="privacybeleid.html" data-i18n>Privacybeleid</a></div>
   </div>
 </footer>
 
