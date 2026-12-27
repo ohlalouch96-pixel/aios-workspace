@@ -47,7 +47,7 @@
 
 ## Moodboard: 5 jaar vooruit
 
-**Status:** Gepland op 2026-12-29, direct na de jaarevaluatie (staat in de dagcockpit). Eerder geparkeerd sinds 2026-11-16
+**Status:** Gepland op 2026-12-28 (verplaatst 27-12, op 29-12 geen tijd), direct na de jaarevaluatie (staat in de dagcockpit). Eerder geparkeerd sinds 2026-11-16
 **Idee van Oussama:** Een moodboard voor op de desktop (bureaubladachtergrond) dat 5 jaar vooruit visualiseert waar hij wil staan.
 **Thema's (eerste opzet, mag uitgebreid worden):**
 - Fysiek
@@ -58,14 +58,6 @@
 1. Samen de thema's aanscherpen en per thema bepalen hoe het er over 5 jaar uitziet.
 2. Per thema beelden/woorden kiezen.
 3. Indeling bepalen en het moodboard maken als desktopachtergrond.
-
----
-
-## Trainingsapp (trainingsschema's)
-
-**Status:** Geparkeerd sinds 2026-11-19 ("voor later")
-**Idee van Oussama:** Het trainingsschema staat nu in de notities op zijn telefoon. Een eigen app bouwen voor de trainingen, op dezelfde manier als de bucketlist-app die hij samen met zijn vriendin heeft gemaakt.
-**Wat er moet gebeuren:** Eerst bepalen wat de app moet kunnen (schema's per dag, gewichten en herhalingen bijhouden, voortgang zien). Daarna bouwen, met de bucketlist-app als voorbeeld.
 
 ---
 
