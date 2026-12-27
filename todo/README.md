@@ -154,7 +154,7 @@
 
 ## AVG: verwerkersovereenkomst regelen
 
-**Status:** Loopt sinds 2026-12-07. Stap 1 klaar: model + invulbijlagen + uitleg in outputs/avg/ (Word). Nog: Hetzner AV-Vertrag (8-12), laten checken door vriendin, per klant invullen zodra er echte gegevens langskomen.
+**Status:** KLAAR sinds 2026-12-08. Model verwerkersovereenkomst + algemene voorwaarden + uitleg in outputs/avg/, Hetzner-verwerkersovereenkomst afgesloten (8-12), check door vriendin niet meer nodig (besluit 8-12). Alleen nog: per klant invullen zodra er echte gegevens langskomen, en het privacybeleid nalopen bij de website-metamorfose.
 **Trigger om op te pakken:** zodra een klant ja zegt (besloten 06-12-2026), dan meteen regelen vóór de levering.
 **Waarom geparkeerd:** Kwam naar voren bij de privacyvraag in de FAQ van het website-redesign. Nu geen tijd, wel nodig.
 **Wat er moet gebeuren:**
