@@ -8,6 +8,14 @@
 
 ---
 
+## 2026-12-27
+
+### Website: nieuwe footer en blauwe lijn in artikelen
+
+- Footer op alle 9 pagina's in kolommen (gekozen uit 3 voorbeelden): Diensten, Voor wie, Lezen (Artikelen + "Blog binnenkort"), Contact (E-mail, WhatsApp, LinkedIn, Instagram); logo linkt naar home; NL/EN vertaald
+- Mobiel: alles gecentreerd, onderregel © / KvK / Btw / Privacybeleid in het midden
+- Artikel "Stukken najagen" heeft nu de blauwe lijn in de rechtermarge (leesbalk, buigt in het slotblok); herbruikbaar voor nieuwe artikelen via `docs/artikel-lijn.js`
+
 ## 2026-12-09
 
 ### Juridisch pakket en sjablonen voor de eerste klant
