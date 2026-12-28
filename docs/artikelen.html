@@ -105,7 +105,13 @@
   .foot-pages { display: flex; flex-wrap: wrap; gap: 6px 20px; }
   .foot-pages a { color: rgba(255,255,255,.75); text-decoration: none; }
   .foot-pages a:hover { color: #fff; text-decoration: underline; }
-  @media (max-width: 560px) { .back { display: none; } .ahero { padding-top: 44px; } .cta { padding: 26px; } }
+  @media (max-width: 560px) { .ahero { padding-top: 44px; } .cta { padding: 26px; } }
+  /* bovenbalk zoals de landingspagina's: op mobiel/tablet geen knop, alleen "← Terug" */
+  .back { display: inline-flex; align-items: center; gap: 8px; transition: color .2s; }
+  .back span { transition: transform .25s; } .back:hover span { transform: translateX(-3px); }
+  .back .short { display: none; font-style: normal; }
+  @media (max-width: 820px) { .nav-cta { display: none; } }
+  @media (max-width: 560px) { .back b { display: none; } .back .short { display: inline; } }
 
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding-block: 8px 80px; }
   .card { display: grid; gap: 12px; align-content: start; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); text-decoration: none; transition: border-color .25s, transform .25s var(--ease), box-shadow .25s; }
@@ -133,8 +139,8 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="./" data-bar="#17345F" data-curve="#3D6AA8"><span>Insightance</span></a>
-    <a class="back" href="./">← Terug naar homepage</a>
-    <a class="btn sm" href="./#contact">Plan een gesprek</a>
+    <a class="back" href="./"><span>←</span><b>Terug naar homepage</b><i class="short">Terug</i></a>
+    <a class="btn sm nav-cta" href="./#contact">Plan een gesprek</a>
   </div>
 </header>
 
