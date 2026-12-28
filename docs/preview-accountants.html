@@ -57,14 +57,6 @@
     },
     {
      "@type": "Question",
-     "name": "Werkt het echt via WhatsApp?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Ja. Veel ondernemers reageren sneller op een appje dan op een mail. Je kiest zelf per klant of het via WhatsApp, mail of allebei gaat."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "Wat als een klant na een paar herinneringen nog steeds niet reageert?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -266,6 +258,13 @@
   .cta .wa { color: #fff; font-weight: 600; font-size: 15px; }
   @media (max-width: 900px) { .hero-in, .calc { grid-template-columns: minmax(0,1fr); } .three, .flow { grid-template-columns: minmax(0,1fr); } }
   @media (max-width: 560px) { .sec { padding-block: 52px; } .rows li { flex-direction: column; align-items: flex-start; gap: 6px; } .st { text-align: left; } .steps li { padding-left: 66px; } .steps li::before { left: 16px; } .cta { padding: 26px; } .out b { font-size: 44px; } }
+  .fict { display: inline-block; margin-bottom: 12px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); background: var(--soft); border: 1px dashed var(--line); border-radius: 100px; padding: 4px 10px; }
+  .readcard { display: grid; gap: 8px; margin-top: 26px; padding: 24px 26px; border-radius: 18px; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--bright); text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; }
+  .readcard:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -24px rgba(31,94,255,.6); }
+  .rc-tag { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--bright); }
+  .readcard b { font-family: var(--serif); font-size: 22px; color: var(--navy); font-weight: 600; line-height: 1.25; }
+  .rc-txt { font-size: 15.5px; color: var(--muted); }
+  .rc-go { font-size: 15px; font-weight: 600; color: var(--bright); }
 </style>
 </head>
 <body>
@@ -295,11 +294,12 @@
       <div class="hero-copy">
         <div class="eyebrow">Voor administratiekantoren</div>
         <h1>Nooit meer achter ontbrekende stukken aan</h1>
-        <p class="lead">Insightance bouwt voor jouw kantoor een systeem dat per klant ziet wat er nog ontbreekt, zelf vriendelijk navraagt via WhatsApp of mail, en jou alleen een seintje geeft als je echt moet bellen.</p>
+        <p class="lead">Elk kwartaal dagen kwijt aan mailen, appen en bellen voor ontbrekende stukken? Wij bouwen een systeem dat per klant bijhoudt wat er mist en zelf navraagt via WhatsApp of mail. Jij belt alleen nog de paar klanten die echt niet reageren.</p>
         <div class="acts"><a class="btn" href="./#contact">Plan een gesprek</a><small>30 minuten · Vrijblijvend</small></div>
-        <p class="basis">Gebaseerd op gesprekken met 31 administratiekantoren in Noord-Holland en Flevoland.</p>
+        <p class="basis">Gebaseerd op gesprekken met tientallen administratiekantoren in Noord-Holland en Flevoland.</p>
       </div>
       <div class="board" aria-label="Voorbeeld van het overzicht">
+        <span class="fict">Fictief voorbeeld</span>
         <div class="board-top"><b>Btw Q4 2026</b><span>Deadline 31 januari</span></div>
         <div class="board-bar"><i style="width:62%"></i></div>
         <div class="board-sum"><span><b>18</b> van 29 compleet</span><span>11 nog bezig</span></div>
@@ -310,7 +310,6 @@
           <li><span class="nm">Hoveniersbedrijf Groen</span><span class="st wait">Mist bankafschrift dec · via WhatsApp</span></li>
           <li><span class="nm">Taxi Amstel</span><span class="st call">3x geen reactie · bellen</span></li>
         </ul>
-        <small class="board-note">Voorbeeld met verzonnen klanten</small>
       </div>
     </div>
   </section>
@@ -339,7 +338,7 @@
         <li><h3>Via WhatsApp of mail</h3><p>Via het kanaal waar je klant echt op reageert. Wat hij terugstuurt, komt automatisch bij de juiste klant en periode terecht.</p></li>
         <li><h3>Een seintje als je moet bellen</h3><p>Na twee of drie herinneringen zonder reactie krijg jij een melding. Jij belt alleen nog de paar klanten die het nodig hebben.</p></li>
       </ol>
-      <p class="more"><a href="stukken-najagen.html">Lees het hele verhaal in ons artikel: waarom herinneringen alleen niet werken →</a></p>
+      <a class="readcard" href="stukken-najagen.html"><span class="rc-tag">Artikel · 5 minuten lezen</span><b>Waarom herinneringen alleen niet werken (en wat wel)</b><span class="rc-txt">Wat tientallen administratiekantoren ons vertelden over het najagen van stukken, en welke aanpak wel werkt.</span><span class="rc-go">Lees het artikel →</span></a>
     </div>
   </section>
 
@@ -396,7 +395,6 @@
       <h2>Je vragen beantwoord</h2>
       <div class="faq">
         <details><summary>Moet ik overstappen op een ander boekhoudpakket?</summary><p>Nee. Je blijft werken in het pakket dat je al hebt. Het systeem koppelt daaraan, of werkt met een export als een directe koppeling niet kan.</p></details>
-        <details><summary>Werkt het echt via WhatsApp?</summary><p>Ja. Veel ondernemers reageren sneller op een appje dan op een mail. Je kiest zelf per klant of het via WhatsApp, mail of allebei gaat.</p></details>
         <details><summary>Wat als een klant na een paar herinneringen nog steeds niet reageert?</summary><p>Dan krijg jij een seintje om zelf te bellen. Het systeem blijft niet eindeloos doorsturen; het persoonlijke contact blijft bij jou.</p></details>
         <details><summary>Is het veilig, en hoe zit het met de AVG?</summary><p>Je werkt met gegevens van je klanten, dus dat moet goed geregeld zijn. We sluiten een verwerkersovereenkomst af, de gegevens staan op een beveiligde server en alleen wat nodig is voor het navragen wordt gebruikt.</p></details>
         <details><summary>Wat kost het?</summary><p>Dat hangt af van het aantal klanten, je pakket en hoeveel kanalen er gekoppeld worden. In het kennismakingsgesprek kijken we wat je nodig hebt en krijg je daarna een duidelijke prijs, zonder verrassingen.</p></details>
@@ -480,5 +478,6 @@
     reken();
   })();
 </script>
+<script src="artikel-lijn.js"></script>
 </body>
 </html>

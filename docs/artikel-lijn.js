@@ -1,9 +1,10 @@
 /* Rode draad (blauwe lijn) voor artikelen. Voeg in een artikel vlak voor </body> toe: <script src="artikel-lijn.js"></script>
    Verwacht: <main> met de kop .ahero, de tekstkolom .col en (optioneel) het blauwe slotblok .cta.
+   Werkt ook op landingspagina's met .hero + .narrow-secties (bv. accountants).
    De lijn loopt alleen in de lege rechtermarge, nooit door tekst, tekent mee met lezen (leesbalk)
    en buigt onderaan het blauwe blok in. Alleen op brede schermen (vanaf 1100px). */
 (function () {
-  var main = document.querySelector('main'), col = document.querySelector('main .col'), hero = document.querySelector('.ahero');
+  var main = document.querySelector('main'), col = document.querySelector('main .col') || document.querySelector('main .narrow'), hero = document.querySelector('.ahero') || document.querySelector('main .hero');
   if (!main || !col || !hero) return;
   var css = document.createElement('style');
   css.textContent = '.dataline{position:absolute;top:0;left:0;pointer-events:none;z-index:3;overflow:visible}' +
