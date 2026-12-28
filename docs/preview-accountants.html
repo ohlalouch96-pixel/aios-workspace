@@ -265,6 +265,78 @@
   .readcard b { font-family: var(--serif); font-size: 22px; color: var(--navy); font-weight: 600; line-height: 1.25; }
   .rc-txt { font-size: 15.5px; color: var(--muted); }
   .rc-go { font-size: 15px; font-weight: 600; color: var(--bright); }
+
+  /* mini-dashboard */
+  .dash { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: grid; gap: 16px; box-shadow: 0 40px 80px -48px rgba(23,52,95,.55), 0 2px 0 rgba(255,255,255,.8) inset; }
+  .dash::before { content: ""; position: absolute; inset: -1px; border-radius: 22px; padding: 1px; background: linear-gradient(140deg, rgba(31,94,255,.55), rgba(201,213,228,0) 45%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .d-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .d-head > div:first-child { display: grid; gap: 2px; }
+  .d-head b { font-family: var(--serif); font-size: 21px; color: var(--navy); font-weight: 600; }
+  .d-head small { font-size: 13px; color: var(--faint); }
+  .fict { justify-self: start; margin-bottom: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); border: 1px dashed var(--line); border-radius: 100px; padding: 3px 9px; }
+  .d-count { text-align: center; background: var(--navy); color: #fff; border-radius: 14px; padding: 10px 14px; min-width: 92px; }
+  .d-count b { display: block; font-family: var(--serif); font-size: 30px; line-height: 1; color: #fff; }
+  .d-count small { font-size: 11.5px; color: var(--mid-on-dark); }
+  .d-main { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 18px; align-items: center; }
+  .ring { position: relative; width: 120px; height: 120px; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .r-bg { fill: none; stroke: var(--tint); stroke-width: 12; }
+  .r-fg { fill: none; stroke: var(--bright); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 314.16; stroke-dashoffset: 314.16; transition: stroke-dashoffset 1.4s var(--ease); }
+  .r-txt { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .r-txt b { font-family: var(--serif); font-size: 28px; color: var(--navy); line-height: 1; }
+  .r-txt small { font-size: 12px; color: var(--faint); }
+  .kpis { display: grid; gap: 8px; }
+  .kpi { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; background: var(--soft); }
+  .kpi b { font-size: 20px; font-weight: 700; min-width: 28px; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 13.5px; color: var(--muted); }
+  .kpi.ok b { color: #1E7A45; } .kpi.wait b { color: #B07300; } .kpi.call b { color: #C23B3B; }
+  .kpi.ok { box-shadow: inset 3px 0 0 #2FAE68; } .kpi.wait { box-shadow: inset 3px 0 0 #F0A93A; } .kpi.call { box-shadow: inset 3px 0 0 #E25C5C; }
+  .feed { border-top: 1px solid var(--line); padding-top: 14px; }
+  .f-title { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: #2FAE68; box-shadow: 0 0 0 0 rgba(47,174,104,.6); animation: livep 1.8s infinite; }
+  @keyframes livep { 0% { box-shadow: 0 0 0 0 rgba(47,174,104,.55); } 100% { box-shadow: 0 0 0 9px rgba(47,174,104,0); } }
+  .feed ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .feed li { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+  .feed li.new { animation: slidein .6s var(--ease) both; }
+  @keyframes slidein { from { opacity: 0; transform: translateY(-8px); background: var(--tint); } to { opacity: 1; transform: none; } }
+  .feed .ft { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .feed .ft b { color: var(--navy); font-weight: 600; }
+  .ch { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 100px; }
+  .ch.wa { background: #E3F5EA; color: #1E7A45; } .ch.ml { background: var(--tint); color: var(--bright); }
+  .tm { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .d-alert { display: flex; gap: 10px; align-items: center; padding: 11px 14px; border-radius: 12px; background: #FDEDED; color: #8E2B2B; font-size: 13.5px; }
+  .d-alert b { color: #8E2B2B; }
+  .d-alert .dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #E25C5C; animation: blinkd 1.4s ease-in-out infinite; }
+  @keyframes blinkd { 50% { opacity: .3; } }
+  @media (max-width: 560px) { .d-main { grid-template-columns: 96px minmax(0,1fr); gap: 12px; } .ring { width: 96px; height: 96px; } .r-txt b { font-size: 22px; } .feed li .tm { display: none; } .feed li { grid-template-columns: auto minmax(0,1fr); } }
+  @media (prefers-reduced-motion: reduce) { .live, .d-alert .dot, .feed li.new { animation: none; } .r-fg { transition: none; } }
+
+  /* herkenningstegels met meer pit, gelijk aan de homepage */
+  .three div { position: relative; overflow: hidden; display: grid; gap: 8px; align-content: start; padding: 26px; border-radius: 20px; }
+  .three div::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--bright), var(--mid)); transform: scaleX(.18); transform-origin: left; transition: transform .45s var(--ease); }
+  .three div:hover::after { transform: scaleX(1); }
+  .three .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--tint); color: var(--bright); margin-bottom: 6px; transition: background .3s, color .3s, transform .35s var(--ease); }
+  .three .ic svg { width: 20px; height: 20px; }
+  .three div:hover .ic { background: var(--bright); color: #fff; transform: rotate(-6deg) scale(1.05); }
+  .three h3 { margin-bottom: 0; }
+
+  /* oplichten bij aanwijzen, zoals op de homepage */
+  .three div, .steps li, .flow li, .fields, .pk span { transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s, background .35s; }
+  .three div:hover, .steps li:hover, .flow li:hover { transform: translateY(-4px); box-shadow: 0 26px 44px -30px rgba(23,52,95,.45); border-color: #C5D4EA; }
+  .flow li { background: var(--white); }
+  .flow li:hover { background: var(--white); }
+  .pk span:hover { border-color: var(--bright); color: var(--bright); transform: translateY(-2px); }
+  .steps li::before { transition: background .3s, transform .35s var(--ease); }
+  .steps li:hover::before { background: var(--bright); transform: scale(1.08); }
+
+  /* compacte link naar het artikel */
+  .readlink { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 18px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--navy); font-weight: 600; font-size: 15.5px; line-height: 1.35; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+  .readlink small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--bright); margin-bottom: 2px; }
+  .rl-ic { flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--tint); color: var(--bright); }
+  .rl-ic svg { width: 19px; height: 19px; }
+  .readlink i { margin-left: auto; font-style: normal; color: var(--bright); transition: transform .3s var(--ease); }
+  .readlink:hover { border-color: var(--bright); transform: translateY(-2px); box-shadow: 0 16px 30px -24px rgba(31,94,255,.6); }
+  .readlink:hover i { transform: translateX(4px); }
 </style>
 </head>
 <body>
@@ -298,18 +370,28 @@
         <div class="acts"><a class="btn" href="./#contact">Plan een gesprek</a><small>30 minuten · Vrijblijvend</small></div>
         <p class="basis">Gebaseerd op gesprekken met tientallen administratiekantoren in Noord-Holland en Flevoland.</p>
       </div>
-      <div class="board" aria-label="Voorbeeld van het overzicht">
-        <span class="fict">Fictief voorbeeld</span>
-        <div class="board-top"><b>Btw Q4 2026</b><span>Deadline 31 januari</span></div>
-        <div class="board-bar"><i style="width:62%"></i></div>
-        <div class="board-sum"><span><b>18</b> van 29 compleet</span><span>11 nog bezig</span></div>
-        <ul class="rows">
-          <li><span class="nm">Bakkerij Van Dam</span><span class="st ok">Compleet</span></li>
-          <li><span class="nm">Klusbedrijf Peters</span><span class="st wait">Mist 2 stukken · herinnering verstuurd</span></li>
-          <li><span class="nm">Studio Lina</span><span class="st ok">Compleet</span></li>
-          <li><span class="nm">Hoveniersbedrijf Groen</span><span class="st wait">Mist bankafschrift dec · via WhatsApp</span></li>
-          <li><span class="nm">Taxi Amstel</span><span class="st call">3x geen reactie · bellen</span></li>
-        </ul>
+      <div class="dash" aria-label="Fictief voorbeeld van het overzicht">
+        <div class="d-head">
+          <div><span class="fict">Fictief voorbeeld</span><b id="d-q">Btw-aangifte Q4 2026</b><small id="d-dl">Deadline 31 januari 2027</small></div>
+          <div class="d-count"><b id="d-days">34</b><small>dagen te gaan</small></div>
+        </div>
+        <div class="d-main">
+          <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="r-bg"/><circle cx="60" cy="60" r="50" class="r-fg" id="d-ring"/></svg><div class="r-txt"><b id="d-pct">62%</b><small>compleet</small></div></div>
+          <div class="kpis">
+            <div class="kpi ok"><b id="d-ok">18</b><span>Compleet</span></div>
+            <div class="kpi wait"><b id="d-wait">9</b><span>Herinnering loopt</span></div>
+            <div class="kpi call"><b>2</b><span>Bellen</span></div>
+          </div>
+        </div>
+        <div class="feed">
+          <div class="f-title"><span class="live"></span>Vandaag binnengekomen</div>
+          <ul id="d-feed">
+            <li><span class="ch wa">WhatsApp</span><span class="ft"><b>Hoveniersbedrijf Groen</b> bankafschrift december</span><span class="tm">09:12</span></li>
+            <li><span class="ch ml">Mail</span><span class="ft"><b>Bakkerij Van Dam</b> 3 inkoopfacturen</span><span class="tm">08:47</span></li>
+            <li><span class="ch wa">WhatsApp</span><span class="ft"><b>Studio Lina</b> bonnetje tankstation</span><span class="tm">08:05</span></li>
+          </ul>
+        </div>
+        <div class="d-alert"><span class="dot"></span><span><b>Taxi Amstel</b> reageert na 3 herinneringen niet. Tijd om te bellen.</span></div>
       </div>
     </div>
   </section>
@@ -320,9 +402,9 @@
       <h2>Je bent boekhouder, geen deurwaarder</h2>
       <p class="intro">Elk kwartaal hetzelfde: de deadline komt eraan en een deel van je klanten heeft nog niets aangeleverd. In onze gesprekken met administratiekantoren kwamen steeds dezelfde drie oorzaken terug.</p>
       <div class="three">
-        <div><h3>Administratie is een moetje</h3><p>Ondernemers zijn met hun eigen werk bezig. De boekhouding schuift naar achteren tot de deadline in zicht komt.</p></div>
-        <div><h3>Alles komt overal binnen</h3><p>Mail, WhatsApp, het portaal, cloudopslag. Eén kantoor telde vijf kanalen, en alles moet daarna nog bij de juiste klant terechtkomen.</p></div>
-        <div><h3>Geen overzicht van wat mist</h3><p>Wie niet in één oogopslag ziet wat er per klant ontbreekt, blijft wachten, zoeken en uiteindelijk bellen.</p></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Administratie is een moetje</h3><p>Ondernemers zijn met hun eigen werk bezig. De boekhouding schuift naar achteren tot de deadline in zicht komt.</p></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Alles komt overal binnen</h3><p>Mail, WhatsApp, het portaal, cloudopslag. Eén kantoor telde vijf kanalen, en alles moet daarna nog bij de juiste klant terechtkomen.</p></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Geen overzicht van wat mist</h3><p>Wie niet in één oogopslag ziet wat er per klant ontbreekt, blijft wachten, zoeken en uiteindelijk bellen.</p></div>
       </div>
       <div class="quote">"Dan kunnen ze tien herinneringen krijgen, maar dan gebeurt het gewoon niet."<small>Eigenaar van een administratiekantoor in Amsterdam</small></div>
     </div>
@@ -338,7 +420,7 @@
         <li><h3>Via WhatsApp of mail</h3><p>Via het kanaal waar je klant echt op reageert. Wat hij terugstuurt, komt automatisch bij de juiste klant en periode terecht.</p></li>
         <li><h3>Een seintje als je moet bellen</h3><p>Na twee of drie herinneringen zonder reactie krijg jij een melding. Jij belt alleen nog de paar klanten die het nodig hebben.</p></li>
       </ol>
-      <a class="readcard" href="stukken-najagen.html"><span class="rc-tag">Artikel · 5 minuten lezen</span><b>Waarom herinneringen alleen niet werken (en wat wel)</b><span class="rc-txt">Wat tientallen administratiekantoren ons vertelden over het najagen van stukken, en welke aanpak wel werkt.</span><span class="rc-go">Lees het artikel →</span></a>
+      <a class="readlink" href="stukken-najagen.html"><span class="rl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg></span><span><small>Lees ook · 5 minuten</small>Waarom herinneringen alleen niet werken (en wat wel)</span><i aria-hidden="true">→</i></a>
     </div>
   </section>
 
@@ -479,5 +561,43 @@
   })();
 </script>
 <script src="artikel-lijn.js"></script>
+<script>
+  // mini-dashboard: eerstvolgende btw-deadline, voortgangsring en nieuwe binnenkomers
+  (function () {
+    const $ = id => document.getElementById(id);
+    if (!$('d-ring')) return;
+    const nu = new Date(); nu.setHours(0,0,0,0);
+    const MND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+    let dl = null, q = 0, jr = 0;
+    for (let y = nu.getFullYear(); y <= nu.getFullYear() + 1 && !dl; y++) {
+      for (const [m, d, kw, dj] of [[0,31,4,-1],[3,30,1,0],[6,31,2,0],[9,31,3,0]]) {
+        const t = new Date(y, m, d);
+        if (t >= nu) { dl = t; q = kw; jr = y + dj; break; }
+      }
+    }
+    const dagen = Math.round((dl - nu) / 864e5);
+    $('d-q').textContent = 'Btw-aangifte Q' + q + ' ' + jr;
+    $('d-dl').textContent = 'Deadline ' + dl.getDate() + ' ' + MND[dl.getMonth()] + ' ' + dl.getFullYear();
+    $('d-days').textContent = dagen;
+    const totaal = 29; let ok = 18, wacht = 9;
+    const zetRing = () => { const p = ok / totaal; $('d-ring').style.strokeDashoffset = 314.16 * (1 - p); $('d-pct').textContent = Math.round(p * 100) + '%'; $('d-ok').textContent = ok; $('d-wait').textContent = wacht; };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(() => setTimeout(zetRing, 300));
+    if (reduce) return;
+    const nieuw = [['wa','WhatsApp','Klusbedrijf Peters','factuur Bouwmarkt De Graaf'],['ml','Mail','Fysio Oost','bankafschrift december'],['wa','WhatsApp','Café De Hoek','kassabonnen december']];
+    let i = 0;
+    const tik = () => {
+      if (i >= nieuw.length) return;
+      const [c, cn, wie, wat] = nieuw[i++];
+      const li = document.createElement('li'); li.className = 'new';
+      const t = new Date(); const tm = String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+      li.innerHTML = '<span class="ch ' + c + '">' + cn + '</span><span class="ft"><b>' + wie + '</b> ' + wat + '</span><span class="tm">' + tm + '</span>';
+      const ul = $('d-feed'); ul.prepend(li); if (ul.children.length > 3) ul.lastElementChild.remove();
+      if (wacht > 0) { ok++; wacht--; } zetRing();
+      setTimeout(tik, 4200);
+    };
+    setTimeout(tik, 3200);
+  })();
+</script>
 </body>
 </html>
