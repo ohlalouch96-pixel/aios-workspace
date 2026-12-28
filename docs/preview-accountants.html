@@ -339,34 +339,29 @@
   .readlink:hover i { transform: translateX(4px); }
 
   [hidden] { display: none !important; }
-  .testbar .tb { font: 600 12px/1 var(--sans); margin-left: 6px; padding: 5px 10px; border-radius: 100px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; }
-  .testbar .tb.on { background: #fff; color: var(--navy); }
-  /* eenvoudig overzicht (variant B) */
-  .dash2 { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 22px 22px 18px; display: grid; gap: 16px; box-shadow: 0 34px 70px -46px rgba(23,52,95,.5); max-width: 460px; justify-self: end; width: 100%; }
-  .t2-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .t2-head div { display: grid; }
-  .t2-head b { font-family: var(--serif); font-size: 20px; color: var(--navy); font-weight: 600; }
-  .t2-head small { font-size: 12px; color: var(--faint); }
-  .t2-days { font-size: 13px; color: var(--muted); background: var(--tint); border-radius: 100px; padding: 6px 12px; white-space: nowrap; }
-  .t2-days b { color: var(--navy); }
-  .t2-prog { display: grid; gap: 8px; font-size: 13.5px; color: var(--muted); }
-  .t2-prog b { color: var(--navy); }
-  .t2-bar { height: 8px; border-radius: 8px; background: var(--tint); overflow: hidden; }
-  .t2-bar i { display: block; height: 100%; border-radius: 8px; background: var(--bright); transition: width 1s var(--ease); }
-  .t2-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .t2-rows li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; background: var(--soft); font-size: 14px; }
-  .t2-nm { font-weight: 600; color: var(--navy); }
-  .t2-st { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 100px; white-space: nowrap; transition: background .4s, color .4s; }
-  .t2-st.ok { background: #E3F5EA; color: #1E7A45; } .t2-st.wait { background: #FFF3DC; color: #8A5A00; } .t2-st.call { background: #FDE6E6; color: #A33030; }
-  .t2-rows li.flash { animation: flash2 1.2s var(--ease); }
-  @keyframes flash2 { 0% { background: #E3F5EA; } 100% { background: var(--soft); } }
-  @media (max-width: 900px) { .dash2 { justify-self: start; } }
-  @media (max-width: 420px) { .t2-rows li { flex-direction: column; align-items: flex-start; gap: 6px; } .t2-head { flex-direction: column; align-items: flex-start; } }
+
+  /* compacter dashboard (28-12): kleiner geheel, kleinere ring en tellers, meer ruimte voor binnenkomers */
+  .dash { max-width: 440px; width: 100%; justify-self: end; padding: 18px; gap: 12px; }
+  .d-head b { font-size: 18px; }
+  .d-count { min-width: 78px; padding: 8px 10px; border-radius: 12px; }
+  .d-count b { font-size: 24px; }
+  .d-main { grid-template-columns: 84px minmax(0,1fr); gap: 14px; }
+  .ring { width: 84px; height: 84px; }
+  .r-txt b { font-size: 20px; } .r-txt small { font-size: 10.5px; }
+  .kpis { gap: 5px; }
+  .kpi { padding: 5px 10px; gap: 10px; border-radius: 10px; }
+  .kpi b { font-size: 15px; min-width: 22px; } .kpi span { font-size: 12.5px; }
+  .feed { padding-top: 12px; }
+  .feed ul { gap: 7px; }
+  .feed li { font-size: 13px; }
+  .d-alert { font-size: 13px; padding: 10px 12px; }
+  @media (max-width: 900px) { .dash { justify-self: start; } }
+  @media (max-width: 560px) { .d-main { grid-template-columns: 76px minmax(0,1fr); } .ring { width: 76px; height: 76px; } }
 </style>
 </head>
 <body>
 
-<div class="testbar"><b>Voorbeeld</b> · Deze pagina is nog niet live en niet vindbaar in Google. · Beeld bovenaan: <button type="button" class="tb on" data-v="b">Nieuw (eenvoudig)</button><button type="button" class="tb" data-v="a">Vorige (dashboard)</button></div>
+<div class="testbar"><b>Voorbeeld</b> · Deze pagina is nog niet live en niet vindbaar in Google.</div>
 
 <template id="logo-svg">
   <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
@@ -395,17 +390,7 @@
         <div class="acts"><a class="btn" href="./#contact">Plan een gesprek</a><small>30 minuten · Vrijblijvend</small></div>
         <p class="basis">Gebaseerd op gesprekken met tientallen administratiekantoren in Noord-Holland en Flevoland.</p>
       </div>
-      <div class="dash2" id="dash2" aria-label="Fictief voorbeeld van het overzicht">
-        <div class="t2-head"><div><b id="b2-q">Btw-aangifte Q4</b><small>Fictief voorbeeld</small></div><span class="t2-days"><b id="b2-days">34</b> dagen tot de deadline</span></div>
-        <div class="t2-prog"><div class="t2-bar"><i id="b2-bar" style="width:62%"></i></div><span><b id="b2-ok">18</b> van 29 klanten compleet</span></div>
-        <ul class="t2-rows">
-          <li><span class="t2-nm">Bakkerij Van Dam</span><span class="t2-st ok">✓ Compleet</span></li>
-          <li id="b2-flip"><span class="t2-nm">Klusbedrijf Peters</span><span class="t2-st wait">Mist 2 stukken · appje verstuurd</span></li>
-          <li><span class="t2-nm">Studio Lina</span><span class="t2-st ok">✓ Compleet</span></li>
-          <li><span class="t2-nm">Taxi Amstel</span><span class="t2-st call">Geen reactie · bellen</span></li>
-        </ul>
-      </div>
-      <div class="dash" hidden aria-label="Fictief voorbeeld van het overzicht">
+      <div class="dash" aria-label="Fictief voorbeeld van het overzicht">
         <div class="d-head">
           <div><span class="fict">Fictief voorbeeld</span><b id="d-q">Btw-aangifte Q4 2026</b><small id="d-dl">Deadline 31 januari 2027</small></div>
           <div class="d-count"><b id="d-days">34</b><small>dagen te gaan</small></div>
@@ -421,12 +406,14 @@
         <div class="feed">
           <div class="f-title"><span class="live"></span>Vandaag binnengekomen</div>
           <ul id="d-feed">
+            <li><span class="ch ml">Mail</span><span class="ft"><b>Fysio Oost</b> bankafschrift december</span><span class="tm">10:31</span></li>
+            <li><span class="ch wa">WhatsApp</span><span class="ft"><b>Café De Hoek</b> kassabonnen december</span><span class="tm">09:58</span></li>
             <li><span class="ch wa">WhatsApp</span><span class="ft"><b>Hoveniersbedrijf Groen</b> bankafschrift december</span><span class="tm">09:12</span></li>
             <li><span class="ch ml">Mail</span><span class="ft"><b>Bakkerij Van Dam</b> 3 inkoopfacturen</span><span class="tm">08:47</span></li>
             <li><span class="ch wa">WhatsApp</span><span class="ft"><b>Studio Lina</b> bonnetje tankstation</span><span class="tm">08:05</span></li>
           </ul>
         </div>
-        <div class="d-alert"><span class="dot"></span><span><b>Taxi Amstel</b> reageert na 3 herinneringen niet. Tijd om te bellen.</span></div>
+        <div class="d-alert"><span class="dot"></span><span><b>Bel Taxi Amstel:</b> 3 herinneringen zonder reactie, mist nog 5 facturen van november en december.</span></div>
       </div>
     </div>
   </section>
@@ -619,7 +606,7 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     requestAnimationFrame(() => setTimeout(zetRing, 300));
     if (reduce) return;
-    const nieuw = [['wa','WhatsApp','Klusbedrijf Peters','factuur Bouwmarkt De Graaf'],['ml','Mail','Fysio Oost','bankafschrift december'],['wa','WhatsApp','Café De Hoek','kassabonnen december']];
+    const nieuw = [['wa','WhatsApp','Klusbedrijf Peters','factuur Bouwmarkt De Graaf'],['ml','Mail','Garage Bos','2 inkoopfacturen'],['wa','WhatsApp','Kapsalon Mila','pinbonnen december']];
     let i = 0;
     const tik = () => {
       if (i >= nieuw.length) return;
@@ -627,31 +614,11 @@
       const li = document.createElement('li'); li.className = 'new';
       const t = new Date(); const tm = String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
       li.innerHTML = '<span class="ch ' + c + '">' + cn + '</span><span class="ft"><b>' + wie + '</b> ' + wat + '</span><span class="tm">' + tm + '</span>';
-      const ul = $('d-feed'); ul.prepend(li); if (ul.children.length > 3) ul.lastElementChild.remove();
+      const ul = $('d-feed'); ul.prepend(li); if (ul.children.length > 5) ul.lastElementChild.remove();
       if (wacht > 0) { ok++; wacht--; } zetRing();
       setTimeout(tik, 4200);
     };
     setTimeout(tik, 3200);
-  })();
-</script>
-<script>
-  (function () {
-    const $ = id => document.getElementById(id);
-    // dagen tot de eerstvolgende btw-deadline (zelfde berekening als het dashboard)
-    const nu = new Date(); nu.setHours(0,0,0,0); let dl = null, q = 0;
-    for (let y = nu.getFullYear(); y <= nu.getFullYear() + 1 && !dl; y++) for (const [m, d, kw] of [[0,31,4],[3,30,1],[6,31,2],[9,31,3]]) { const t = new Date(y, m, d); if (t >= nu) { dl = t; q = kw; break; } }
-    $('b2-q').textContent = 'Btw-aangifte Q' + q; $('b2-days').textContent = Math.round((dl - nu) / 864e5);
-    // na een paar seconden levert Klusbedrijf Peters aan
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => {
-      const li = $('b2-flip'), st = li.querySelector('.t2-st');
-      st.className = 't2-st ok'; st.textContent = '✓ Compleet · via WhatsApp'; li.classList.add('flash');
-      $('b2-ok').textContent = 19; $('b2-bar').style.width = Math.round(19 / 29 * 100) + '%';
-    }, 3500);
-    // testknop: wissel tussen beide beelden (alleen in het voorbeeld)
-    document.querySelectorAll('.testbar .tb').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('.testbar .tb').forEach(x => x.classList.toggle('on', x === b));
-      const a = b.dataset.v === 'a'; document.querySelector('.dash').hidden = !a; $('dash2').hidden = a;
-    }));
   })();
 </script>
 </body>
