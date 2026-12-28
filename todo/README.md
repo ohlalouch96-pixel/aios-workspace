@@ -34,7 +34,7 @@
 
 ## Jaarevaluatie 2026 en doelen 2027
 
-**Status:** Gepland op 2026-12-28 (staat in de dagcockpit), elk jaar aan het einde van het jaar herhalen
+**Status:** Gepland op 2026-12-31 (verplaatst 28-12, staat in de dagcockpit), elk jaar aan het einde van het jaar herhalen
 **Idee van Oussama:** Elk jaar terugkijken op het hele jaar en vooruitkijken naar het nieuwe jaar.
 **Terugkijken:**
 - Wat is er allemaal gedaan, en hoe?
@@ -47,7 +47,7 @@
 
 ## Moodboard: 5 jaar vooruit
 
-**Status:** Gepland op 2026-12-28 (verplaatst 27-12, op 29-12 geen tijd), direct na de jaarevaluatie (staat in de dagcockpit). Eerder geparkeerd sinds 2026-11-16
+**Status:** Gepland op 2026-12-31 (verplaatst 27-12 en 28-12), direct na de jaarevaluatie (staat in de dagcockpit). Eerder geparkeerd sinds 2026-11-16
 **Idee van Oussama:** Een moodboard voor op de desktop (bureaubladachtergrond) dat 5 jaar vooruit visualiseert waar hij wil staan.
 **Thema's (eerste opzet, mag uitgebreid worden):**
 - Fysiek
