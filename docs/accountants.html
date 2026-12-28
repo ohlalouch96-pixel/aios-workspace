@@ -360,6 +360,23 @@
   .hero-in { max-width: 1100px; grid-template-columns: minmax(0,1fr) 440px; gap: 56px; }
   .hero-in .dash { justify-self: start; }
   @media (max-width: 900px) { .hero-in { grid-template-columns: minmax(0,1fr); } }
+
+  [hidden] { display: none !important; }
+  /* rekentool: geen pijltjes in de getalvelden */
+  .fields input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+  .fields input[type=number]::-webkit-outer-spin-button, .fields input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  /* artikeltegel: titel eerst, dan auteur en leestijd */
+  .readcard2 { display: grid; gap: 10px; margin-top: 26px; padding: 24px 26px; border-radius: 18px; background: var(--white); border: 1px solid #CFDDF2; box-shadow: 0 18px 40px -34px rgba(23,52,95,.6); text-decoration: none; position: relative; overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
+  .readcard2::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--bright), var(--mid)); }
+  .rc2-tag { justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bright); background: var(--tint); border-radius: 100px; padding: 4px 10px; }
+  .readcard2 b { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 24px); line-height: 1.25; color: var(--navy); font-weight: 600; }
+  .rc2-meta { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .rc2-meta img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .rc2-meta strong { color: var(--navy); font-weight: 600; }
+  .rc2-go { font-size: 15px; font-weight: 600; color: var(--bright); }
+  .rc2-go i { font-style: normal; display: inline-block; transition: transform .3s var(--ease); }
+  .readcard2:hover { transform: translateY(-3px); border-color: var(--bright); box-shadow: 0 24px 44px -30px rgba(31,94,255,.6); }
+  .readcard2:hover .rc2-go i { transform: translateX(4px); }
 </style>
 </head>
 <body>
@@ -443,7 +460,7 @@
         <li><h3>Via WhatsApp of mail</h3><p>Via het kanaal waar je klant echt op reageert. Wat hij terugstuurt, komt automatisch bij de juiste klant en periode terecht.</p></li>
         <li><h3>Een seintje als je moet bellen</h3><p>Na twee of drie herinneringen zonder reactie krijg jij een melding. Jij belt alleen nog de paar klanten die het nodig hebben.</p></li>
       </ol>
-      <a class="readlink" href="stukken-najagen.html"><span class="rl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg></span><span><small>Artikel · 5 minuten lezen</small>Waarom herinneringen alleen niet werken (en wat wel)</span><i aria-hidden="true">→</i></a>
+      <a class="readcard2" href="stukken-najagen.html"><span class="rc2-tag">Artikel</span><b>Waarom herinneringen alleen niet werken (en wat wel)</b><span class="rc2-meta"><img src="images/oussama.webp" alt="" onerror="this.remove()"><span>Door <strong>Oussama Hlalouch</strong>, Insightance · 5 minuten lezen</span></span><span class="rc2-go">Lees het artikel <i>→</i></span></a>
     </div>
   </section>
 
@@ -464,7 +481,7 @@
           <small>Per kwartaal kwijt aan najagen</small>
           <b id="uren">9 uur</b>
           <span id="euro">Dat is € 675 aan tijd per kwartaal, € 2.700 per jaar.</span>
-          <p>Het systeem neemt het grootste deel van dit werk over. Wat overblijft, zijn de paar telefoontjes waar je echt het verschil maakt.</p>
+          <p>Het systeem neemt het grootste deel van dit werk over. Jij belt alleen nog de enkele klant die na een paar herinneringen nog steeds niet reageert.</p>
           <a class="btn" href="./#contact">Bespreek wat het jou oplevert</a>
         </div>
       </div>
@@ -489,7 +506,7 @@
       <ol class="flow">
         <li><b>Kennismaken</b><p>In 30 minuten kijken we hoe je nu stukken opvraagt, welk pakket je gebruikt en waar de meeste tijd in zit.</p></li>
         <li><b>Inrichten</b><p>Wij bouwen het systeem en stemmen het af op jouw kantoor: welke stukken per klant, welke toon, welk kanaal. Jij keurt alles goed voordat er iets naar klanten gaat.</p></li>
-        <li><b>Het draait</b><p>Het systeem doet het navragen, jij houdt het overzicht. Werkt iets niet zoals je wilt, dan passen we het aan.</p></li>
+        <li><b>Het draait</b><p>Het systeem doet het navragen, jij houdt het overzicht. We begeleiden je tot alles soepel loopt. Wil je daarna dat we het blijven bijhouden en uitbreiden, dan kan dat met een los onderhoudsabonnement.</p></li>
       </ol>
     </div>
   </section>
