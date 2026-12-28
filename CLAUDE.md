@@ -122,6 +122,10 @@ These are how you know your AIOS is working:
 │   ├── automations.html     # Automatiseringen pagina
 │   ├── resultaten.html      # Resultaten / case studies
 │   ├── offerte-maker.html   # Offerte tool
+│   ├── accountants.html     # Landingspagina administratiekantoren (stukken automatisch opvragen, rekentool)
+│   ├── artikelen.html       # Overzicht artikelen (kennisbank); nieuwe artikelen hier als tegel toevoegen
+│   ├── stukken-najagen.html # Artikel: stukken najagen bij klanten (vast artikelformat)
+│   ├── artikel-lijn.js      # Blauwe lijn (rode draad) voor artikelen en landingspagina's
 │   ├── consent.js           # Cookiemelding + Google Analytics 4 (laadt pas na akkoord), op alle pagina's
 │   ├── images/              # Afbeeldingen voor de website
 │   ├── _index.md            # Documentatie-index
