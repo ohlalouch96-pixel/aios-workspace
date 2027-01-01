@@ -54,11 +54,15 @@ KLEUREN = {
 
 
 def logo(bar, curve, size=40):
-    """Logo altijd in de originele navy merkkleuren, op elke ondergrond (besluit Oussama 20-12): navy streep #17345F
-    met boog #3D6AA8, zoals op de website. Geen vakje, geen witte of andere variant; 'bar' en 'curve' worden genegeerd."""
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="#17345F"/>'
-            f'<path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="#3D6AA8" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-            f'<circle cx="8" cy="36" r="2.8" fill="#3D6AA8"/><circle cx="36" cy="8" r="2.8" fill="#3D6AA8"/></svg>')
+    """Logo in vaste merkkleuren, afgestemd op de ondergrond (besluit Oussama 01-01-2027, navy op navy viel weg):
+    donkere ondergrond = witte streep met lichtblauwe boog #9DBBE3; lichte ondergrond = navy streep #17345F met boog #3D6AA8.
+    'bar' is de tekstkleur op die plek en bepaalt alleen licht/donker; 'curve' wordt genegeerd. Nooit de accentkleur, geen vakje."""
+    h = bar.lstrip("#")
+    lichte_tekst = len(h) == 6 and sum(int(h[i:i + 2], 16) for i in (0, 2, 4)) / 3 > 140
+    bar, curve = ("#FFFFFF", "#9DBBE3") if lichte_tekst else ("#17345F", "#3D6AA8")
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 44 44" fill="none"><rect x="19" y="6" width="6" height="32" rx="1" fill="{bar}"/>'
+            f'<path d="M8 36 Q14 28 22 22 Q30 16 36 8" stroke="{curve}" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+            f'<circle cx="8" cy="36" r="2.8" fill="{curve}"/><circle cx="36" cy="8" r="2.8" fill="{curve}"/></svg>')
 
 
 def css(k):
