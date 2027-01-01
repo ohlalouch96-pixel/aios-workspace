@@ -17,7 +17,7 @@
 
 **Status 2027-01-01: recap al gepost op 30-12-2026** (eerder dan gepland, Oussama koos ervoor om hem nog in het oude jaar te plaatsen, zelfde tekst ook op Instagram). De bonusslot van maandag 4 januari 2027, 10:30 staat daardoor open; wordt nu gebruikt voor een korte vooruitblik-post (zie hieronder), niet meer voor de recap.
 
-**Bonuspost, maandag 4 januari 2027, 10:30 — DEFINITIEF.** Zelfde "3 dingen in 2027"-concept als de Instagram-carrousel van diezelfde dag, maar eigen LinkedIn-invalshoek (niet vertaald): minder concreet over locaties/niches dan Instagram, wel de schurende vraag bij het systemen-punt. Geen vaste hashtags, geen link nodig.
+**Bonuspost, maandag 4 januari 2027, 11:30 (verschoven van 10:30, besluit Oussama 01-01: eerste maandag na 2 weken vakantie, mensen zitten dan nog in hun inbox) — DEFINITIEF.** Zelfde "3 dingen in 2027"-concept als de Instagram-carrousel van diezelfde dag, maar eigen LinkedIn-invalshoek (niet vertaald): minder concreet over locaties/niches dan Instagram, wel de schurende vraag bij het systemen-punt. Geen vaste hashtags, geen link nodig.
 ```
 Drie dingen waar ik aan ga werken in 2027.
 
