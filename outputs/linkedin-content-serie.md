@@ -15,7 +15,21 @@
 
 **Status 2026-12-12: heel januari staat ingepland.** Oussama heeft zelf alle content (incl. een reeks nieuwe, bredere onderwerpen naast de belinzichten: herkenbare momenten voor makelaars/hypotheekadviseurs, AI-weetjes zonder hype, persoonlijke verhalen, bouwervaringen) rechtstreeks in LinkedIn's planner gezet voor december én januari. Het oude plan hieronder (vanuit het Engelse archief vertalen) is daarmee niet meer nodig.
 
-**Eenmalige bonuspost, maandag 4 januari 2027, 10:30 (los van het vaste di/wo-ritme):** feestdagenrecap, zelfde tekst ook op Instagram (ander platform, andere chat).
+**Status 2027-01-01: recap al gepost op 30-12-2026** (eerder dan gepland, Oussama koos ervoor om hem nog in het oude jaar te plaatsen, zelfde tekst ook op Instagram). De bonusslot van maandag 4 januari 2027, 10:30 staat daardoor open; wordt nu gebruikt voor een korte vooruitblik-post (zie hieronder), niet meer voor de recap.
+
+**Bonuspost, maandag 4 januari 2027, 10:30 — DEFINITIEF.** Zelfde "3 dingen in 2027"-concept als de Instagram-carrousel van diezelfde dag, maar eigen LinkedIn-invalshoek (niet vertaald): minder concreet over locaties/niches dan Instagram, wel de schurende vraag bij het systemen-punt. Geen vaste hashtags, geen link nodig.
+```
+Drie dingen waar ik aan ga werken in 2027.
+Minder proberen, meer afmaken.
+
+- Ik werk twee dagen per week als verpleegkundige op de spoedeisende hulp. Dit jaar moet mijn bedrijf maandelijks minstens evenveel opleveren als deze twee diensten.
+- Dit voorjaar werk ik vanuit twee continenten. Als mijn eigen systemen dat niet aankunnen zonder mij, waarom zou dat bij jou dan wel werken?
+- De afgelopen maanden deed ik van alles tegelijk. Ik probeerde dingen uit en leerde gaandeweg. Dit jaar ga ik mij toespitsen op specifieke niches.
+
+2027 is begonnen.
+```
+
+**Archief — feestdagenrecap (gepost 30-12-2026):** was oorspronkelijk gepland voor maandag 4 januari, zelfde tekst ook op Instagram (ander platform, andere chat).
 ```
 Naast mijn diensten op de spoedeisende hulp bouw ik aan mijn eigen bedrijf.
 
