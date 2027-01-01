@@ -20,14 +20,14 @@
 **Bonuspost, maandag 4 januari 2027, 10:30 — DEFINITIEF.** Zelfde "3 dingen in 2027"-concept als de Instagram-carrousel van diezelfde dag, maar eigen LinkedIn-invalshoek (niet vertaald): minder concreet over locaties/niches dan Instagram, wel de schurende vraag bij het systemen-punt. Geen vaste hashtags, geen link nodig.
 ```
 Drie dingen waar ik aan ga werken in 2027.
-Minder proberen, meer afmaken.
 
-- Ik werk twee dagen per week als verpleegkundige op de spoedeisende hulp. Dit jaar moet mijn bedrijf maandelijks minstens evenveel opleveren als deze twee diensten.
-- Dit voorjaar werk ik vanuit twee continenten. Als mijn eigen systemen dat niet aankunnen zonder mij, waarom zou dat bij jou dan wel werken?
+- Ik werk nog parttime op de spoedeisende hulp. Dit jaar moet mijn bedrijf maandelijks minstens evenveel opleveren als deze diensten.
+- Dit voorjaar werk ik niet vanuit huis, maar vanuit twee andere continenten. Als mijn eigen systemen dat niet aankunnen zonder mij, waarom zou dat bij jou dan wel werken?
 - De afgelopen maanden deed ik van alles tegelijk. Ik probeerde dingen uit en leerde gaandeweg. Dit jaar ga ik mij toespitsen op specifieke niches.
 
 2027 is begonnen.
 ```
+(definitieve versie, Oussama's eigen laatste redactieslag 01-01-2027)
 
 **Archief — feestdagenrecap (gepost 30-12-2026):** was oorspronkelijk gepland voor maandag 4 januari, zelfde tekst ook op Instagram (ander platform, andere chat).
 ```
